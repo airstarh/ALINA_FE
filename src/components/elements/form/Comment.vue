@@ -169,7 +169,7 @@
         <!--##################################################-->
         <!--region EDITOR-->
         <div class="mt-5">&nbsp;</div>
-        <div :class="['alina-comment-editor', { 'mt-5': level == 1 }]">
+        <div :class="['alina-comment-editor', {'mt-5': level == 1}]">
           <BorgEditor
             v-model="body"
             @ready="pageRecalcIframeHeight()" />
@@ -177,7 +177,8 @@
             <div class="col">
               <button
                 @click="
-                  () => {
+                  () =>
+                  {
                     this.body = '';
                   }
                 "
@@ -251,7 +252,8 @@ export default {
     Like,
     BorgEditor,
   },
-  data() {
+  data()
+  {
     return {
       AlinaStorage,
       ConfigApi,
@@ -319,28 +321,35 @@ export default {
       default: () => [],
     },
   },
-  mounted() {
+  mounted()
+  {
     this.processQuery();
     this.pageRecalcIframeHeight();
   },
-  updated() {
+  updated()
+  {
     this.processQuery();
     this.pageRecalcIframeHeight();
   },
   methods: {
-    refreshExpanded() {
-      if (this.isExpanded) {
+    refreshExpanded()
+    {
+      if (this.isExpanded)
+      {
         this.ajaGetComments();
       }
     },
 
-    onExpandedChanged(expanded) {
-      if (expanded) {
+    onExpandedChanged(expanded)
+    {
+      if (expanded)
+      {
         UtilsArray.pushIfNotAlready(
           this.AlinaStorage.Comment.expanded,
           this.collapseId,
         );
-      } else {
+      } else
+      {
         UtilsArray.elRemoveByValue(
           this.AlinaStorage.Comment.expanded,
           this.collapseId,
@@ -353,12 +362,15 @@ export default {
       });
     },
 
-    ajaGetComments(more = false) {
+    ajaGetComments(more = false)
+    {
       // #####
       const q = this.$route.query;
       let GET = {};
-      if (q.expand && q.expand != this.answer_to_tale_id) {
-        if (this.level == 1) {
+      if (q.expand && q.expand != this.answer_to_tale_id)
+      {
+        if (this.level == 1)
+        {
           GET.expand = q.expand;
         }
       }
@@ -367,11 +379,15 @@ export default {
         method: "GET",
         getParams: GET,
         url: `${this.dConf.urlFeed}/${this.feedPagination.pageSize}/${this.feedPagination.pageCurrentNumber}/${this.answer_to_tale_id}`,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
-            if (more) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
+            if (more)
+            {
               UtilsArray.vueSensitiveConcat(this.feed, aja.respBody.data.tale);
-            } else {
+            } else
+            {
               this.feed = [];
               this.feed = aja.respBody.data.tale;
             }
@@ -385,8 +401,10 @@ export default {
         },
       }).go();
     },
-    ajaCommentAdd(event) {
-      if (UtilsStr.stripHTML(this.body) === "") {
+    ajaCommentAdd(event)
+    {
+      if (UtilsStr.stripHTML(this.body) === "")
+      {
         return;
       }
 
@@ -403,8 +421,10 @@ export default {
           body: this.body,
           form_id: "actionCommentAdd",
         },
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             _t.feed.push(aja.respBody.data);
             ++_t.feedPagination.rowsTotal;
             this.body = "";
@@ -413,32 +433,40 @@ export default {
         },
       }).go();
     },
-    pageChange(pageSize, pageCurrentNumber) {
+    pageChange(pageSize, pageCurrentNumber)
+    {
       this.feedPagination.pageSize = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetComments();
     },
-    onClickMore(pageSize, pageCurrentNumber) {
+    onClickMore(pageSize, pageCurrentNumber)
+    {
       this.feedPagination.pageSize = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetComments(true);
     },
-    onClickAll(pageSize, pageCurrentNumber) {
+    onClickAll(pageSize, pageCurrentNumber)
+    {
       this.feedPagination.pageSize = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetComments(false);
     },
-    toggleCommentEditMode(comment) {
-      if (!this.state.feedsInEdit.includes(comment.id)) {
+    toggleCommentEditMode(comment)
+    {
+      if (!this.state.feedsInEdit.includes(comment.id))
+      {
         comment.bodyPrevious = comment.body;
         this.state.feedsInEdit.push(comment.id);
-      } else {
+      } else
+      {
         UtilsArray.elRemoveByValue(this.state.feedsInEdit, comment.id);
       }
     },
 
-    ajaCommentSave(comment) {
-      if (UtilsStr.stripHTML(comment.body) === "") {
+    ajaCommentSave(comment)
+    {
+      if (UtilsStr.stripHTML(comment.body) === "")
+      {
         return;
       }
 
@@ -448,20 +476,25 @@ export default {
         method: "POST",
         url: `${this.dConf.urlTaleUpsert}/${comment.id}`,
         postParams: comment,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             this.toggleCommentEditMode(comment);
           }
           this.pageRecalcIframeHeight();
         },
       }).go();
     },
-    commentCancelEdit(comment) {
+    commentCancelEdit(comment)
+    {
       comment.body = comment.bodyPrevious;
       this.toggleCommentEditMode(comment);
     },
-    ajaDeleteComment(comment) {
-      if (!confirm("Are you sure?")) {
+    ajaDeleteComment(comment)
+    {
+      if (!confirm("Are you sure?"))
+      {
         return;
       }
       comment.form_id = "actionDelete";
@@ -469,15 +502,18 @@ export default {
         method: "POST",
         url: `${this.dConf.urlCommentDel}/${comment.id}`,
         postParams: comment,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             this.ajaGetComments();
           }
           this.pageRecalcIframeHeight();
         },
       }).go();
     },
-    ajaSetCommentPinned(comment, isSticked) {
+    ajaSetCommentPinned(comment, isSticked)
+    {
       AjaxAlina.newInst({
         method: "POST",
         url: `${this.dConf.urlCommentStick}/${comment.id}`,
@@ -485,40 +521,49 @@ export default {
           is_sticked: Number(isSticked) === 1 ? 1 : 0,
           form_id: "actionStickComment",
         },
-        onDone: () => {
+        onDone: () =>
+        {
           this.ajaGetComments();
           this.pageRecalcIframeHeight();
         },
       }).go();
     },
-    onExpandCommentList(collapseId) {
+    onExpandCommentList(collapseId)
+    {
       UtilsArray.pushIfNotAlready(
         this.AlinaStorage.Comment.expanded,
         collapseId
       );
       this.ajaGetComments();
     },
-    processQuery() {
+    processQuery()
+    {
       const q = this.$route.query;
       let idRoot = null;
       let idAnsw = null;
-      if (q.expand) {
+      if (q.expand)
+      {
         idRoot = `comment-collapse-${this.root_tale_id}`;
-        if (!this.AlinaStorage.Comment.expanded.includes(idRoot)) {
+        if (!this.AlinaStorage.Comment.expanded.includes(idRoot))
+        {
           this.$root.$emit("bv::toggle::collapse", idRoot);
         }
         //#####
-        this.displayedFeed.forEach((e) => {
-          if (e.id == q.expand) {
+        this.displayedFeed.forEach((e) =>
+        {
+          if (e.id == q.expand)
+          {
             idAnsw = `comment-collapse-${q.expand}`;
-            if (!this.AlinaStorage.Comment.expanded.includes(idAnsw)) {
+            if (!this.AlinaStorage.Comment.expanded.includes(idAnsw))
+            {
               this.$root.$emit("bv::toggle::collapse", idAnsw);
             }
           }
         });
       }
     },
-    pageRecalcIframeHeight() {
+    pageRecalcIframeHeight()
+    {
       const iframeClassName = `AlinaIframe-tale-${this.root_tale_id}`;
       const heightRefClassName = `alina-tale-id-${this.root_tale_id}`;
       AlinaPageGlobalAnalyzer.pageRecalcIframeHeight(
@@ -526,22 +571,28 @@ export default {
         heightRefClassName
       );
     },
-    flagNewCommentAvailable() {
-      if (!this.CU.isLoggedIn()) {
+    flagNewCommentAvailable()
+    {
+      if (!this.CU.isLoggedIn())
+      {
         return false;
       }
       if (
         !this.isExpanded
-      ) {
+      )
+      {
         return false;
       }
-      if (this.CU.ownsOrAdminOrModerator(this.root_tale_object.owner_id)) {
+      if (this.CU.ownsOrAdminOrModerator(this.root_tale_object.owner_id))
+      {
         return true;
       }
-      if (this.root_tale_object?.is_comment_for_owner == 1) {
+      if (this.root_tale_object?.is_comment_for_owner == 1)
+      {
         return false;
       }
-      if (this.root_tale_object?.is_comment_denied == 0) {
+      if (this.root_tale_object?.is_comment_denied == 0)
+      {
         return true;
       }
       return false;
@@ -557,8 +608,10 @@ export default {
     // },
   },
   computed: {
-    displayedFeed() {
-      if (!this.pinnedComment) {
+    displayedFeed()
+    {
+      if (!this.pinnedComment)
+      {
         return this.feed;
       }
 
@@ -567,27 +620,33 @@ export default {
         ...this.feed.filter((comment) => comment.id != this.pinnedComment.id),
       ];
     },
-    canPinComments() {
+    canPinComments()
+    {
       return (
         this.level == 1 &&
         this.CU.ownsOrAdminOrModerator(this.root_tale_object?.owner_id)
       );
     },
-    collapseId() {
+    collapseId()
+    {
       return `comment-collapse-${this.answer_to_tale_id}`;
     },
-    isExpanded() {
+    isExpanded()
+    {
       return this.level == 3 || this.expandedCollapseIds.includes(this.collapseId);
     },
     // a computed getter
-    commentsTotal: function () {
+    commentsTotal: function()
+    {
       let res = 0;
-      if (this.feedPagination.rowsTotal) {
+      if (this.feedPagination.rowsTotal)
+      {
         res =
           Number(this.feedPagination.rowsTotal) +
           (this.pinnedComment ? 1 : 0);
       }
-      if (this.count_by_answer_to_tale_id) {
+      if (this.count_by_answer_to_tale_id)
+      {
         res = this.count_by_answer_to_tale_id;
       }
       return res;
