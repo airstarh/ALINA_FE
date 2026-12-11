@@ -1,11 +1,11 @@
 <template>
   <div
-    :   style  = "dConf.style"
-         class = "">
-    <div class = "mb-2">
+    :style="dConf.style"
+    class="">
+    <div class="mb-2">
       <b-button
-          v-b-toggle = "`comment-collapse-${answer_to_tale_id}`"
-        :class       = "[
+        v-b-toggle="`comment-collapse-${answer_to_tale_id}`"
+        :class="[
           'comment-collapse-toggle',
           {
             'btn-md btn-a': level == 1,
@@ -15,122 +15,122 @@
       </b-button>
     </div>
     <b-collapse
-      :      id           = "`comment-collapse-${answer_to_tale_id}`"
-      :      model-value  = "isExpanded"
-      @update:model-value = "onExpandedChanged"
-              @show       = "onExpandCommentList(`comment-collapse-${answer_to_tale_id}`)"
-              @shown      = "pageRecalcIframeHeight"
-              @hidden     = "pageRecalcIframeHeight"
-      :      visible      = "level == 3">
+      :id="`comment-collapse-${answer_to_tale_id}`"
+      :model-value="isExpanded"
+      @update:model-value="onExpandedChanged"
+      @show="onExpandCommentList(`comment-collapse-${answer_to_tale_id}`)"
+      @shown="pageRecalcIframeHeight"
+      @hidden="pageRecalcIframeHeight"
+      :visible="level == 3">
       <!--##################################################-->
       <!--region SUBMITTED COMMENTS-->
       <div
-          v-for    = "tale in displayedFeed"
-        :key       = "tale.id"
-          class    = ""
-        :data-id   = "tale.id"
-        :data-to   = "tale.answer_to_tale_id"
-        :data-root = "root_tale_id">
+        v-for="tale in displayedFeed"
+        :key="tale.id"
+        class=""
+        :data-id="tale.id"
+        :data-to="tale.answer_to_tale_id"
+        :data-root="root_tale_id">
         <div
-            class = "single-comment mt-5"
-          :class  = "{
-            highlight:        $route.query.highlight == tale.id,
+          class="single-comment mt-5"
+          :class="{
+            highlight: $route.query.highlight == tale.id,
             'pinned-comment': Number(tale.is_sticked) === 1,
           }">
           <!--##################################################-->
           <!--region User Info-->
 
           <UserAvatar
-            :userId        = "tale.owner_id"
-            :userFirstName = "tale.owner_firstname"
-            :userLastName  = "tale.owner_lastname"
-            :emblemUrl     = "tale.owner_emblem"
-              emblemWidth  = "min(50px, 5vmax)"
-            :someDate      = "tale.publish_at"
-            :isComment     = "true"></UserAvatar>
+            :userId="tale.owner_id"
+            :userFirstName="tale.owner_firstname"
+            :userLastName="tale.owner_lastname"
+            :emblemUrl="tale.owner_emblem"
+            emblemWidth="min(50px, 5vmax)"
+            :someDate="tale.publish_at"
+            :isComment="true"></UserAvatar>
           <!--endregion User Info-->
           <!--##################################################-->
           <!--region Comment body          -->
-          <div class = "mt-1">&nbsp;</div>
+          <div class="mt-1">&nbsp;</div>
           <div
-                 class = "row g-0"
-                 v-if  = "!state.feedsInEdit.includes(tale.id)">
-            <div class = "col">
-              <div class = "mt-1 mb-3">
+            class="row g-0"
+            v-if="!state.feedsInEdit.includes(tale.id)">
+            <div class="col">
+              <div class="mt-1 mb-3">
                 <BorgEditor
-                  :modeEdit = "false"
-                    v-model = "tale.body" />
+                  :modeEdit="false"
+                  v-model="tale.body" />
               </div>
             </div>
           </div>
           <!--################################################## -->
           <div
             v-else
-                 class = "row g-0">
-            <div class = "col">
+            class="row g-0">
+            <div class="col">
               <BorgEditor
-                v-model = "tale.body"
-                @ready  = "pageRecalcIframeHeight()" />
+                v-model="tale.body"
+                @ready="pageRecalcIframeHeight()" />
             </div>
           </div>
-          <div class = "mt-3">&nbsp;</div>
+          <div class="mt-3">&nbsp;</div>
           <!--endregion Comment body          -->
           <!--##################################################-->
           <!--region Buttons, Likes-->
-          <div class = "row g-0 m-buttons-1">
+          <div class="row g-0 m-buttons-1">
             <!--region Buttons EDIT CANCEL SUBMIT-->
-            <div class = "col">
+            <div class="col">
               <div
-                          class = "d-flex"
-                          style = "gap: 3mm;"
-                          v-if  = "CU.ownsOrAdminOrModerator(tale.owner_id) || canPinComments">
-                <template v-if  = "CU.ownsOrAdminOrModerator(tale.owner_id)">
+                class="d-flex"
+                style="gap: 3mm;"
+                v-if="CU.ownsOrAdminOrModerator(tale.owner_id) || canPinComments">
+                <template v-if="CU.ownsOrAdminOrModerator(tale.owner_id)">
                   <button
-                    @click = "ajaDeleteComment(tale)"
-                    class  = "btn btn-sm btn-a">
+                    @click="ajaDeleteComment(tale)"
+                    class="btn btn-sm btn-a">
                     {{ $t("i_delete") }}
                   </button>
                   <button
-                    @click = "toggleCommentEditMode(tale)"
-                    v-if   = "!state.feedsInEdit.includes(tale.id)"
-                    class  = "btn btn-sm btn-a">
+                    @click="toggleCommentEditMode(tale)"
+                    v-if="!state.feedsInEdit.includes(tale.id)"
+                    class="btn btn-sm btn-a">
                     {{ $t("i_edit") }}
                   </button>
                   <button
-                    @click = "commentCancelEdit(tale)"
-                    v-if   = "state.feedsInEdit.includes(tale.id)"
-                    class  = "btn btn-sm btn-a">
+                    @click="commentCancelEdit(tale)"
+                    v-if="state.feedsInEdit.includes(tale.id)"
+                    class="btn btn-sm btn-a">
                     {{ $t("i_undo") }}
                   </button>
                   <button
-                    @click = "ajaCommentSave(tale)"
-                    v-if   = "state.feedsInEdit.includes(tale.id)"
-                    class  = "btn btn-sm btn-a">
+                    @click="ajaCommentSave(tale)"
+                    v-if="state.feedsInEdit.includes(tale.id)"
+                    class="btn btn-sm btn-a">
                     {{ $t("i_ok") }}
                   </button>
                 </template>
                 <button
-                    v-if      = "canPinComments"
-                    type      = "button"
-                    class     = "btn btn-sm btn-a"
-                  :title      = "$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
-                  :aria-label = "$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
-                    @click    = "ajaSetCommentPinned(tale, Number(tale.is_sticked) === 1 ? 0 : 1)">
+                  v-if="canPinComments"
+                  type="button"
+                  class="btn btn-sm btn-a"
+                  :title="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
+                  :aria-label="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
+                  @click="ajaSetCommentPinned(tale, Number(tale.is_sticked) === 1 ? 0 : 1)">
                   {{ Number(tale.is_sticked) === 1 ? $t("i_unpin") : $t("i_pin") }}
                 </button>
               </div>
             </div>
             <!--endregion Buttons EDIT CANCEL SUBMIT-->
             <!--region Likes-->
-            <div class = "col">
-              <div class = "text-end">
+            <div class="col">
+              <div class="text-end">
                 <Like
-                  :pAmountLikes         = "tale.count_like"
-                  :pCurrentUserLiked    = "tale.current_user_liked"
-                  :pAmountDislikes      = "tale.count_dislike"
-                  :pCurrentUserDisliked = "tale.current_user_disliked"
-                    ref_table           = "tale"
-                  :ref_id               = "tale.id"></Like>
+                  :pAmountLikes="tale.count_like"
+                  :pCurrentUserLiked="tale.current_user_liked"
+                  :pAmountDislikes="tale.count_dislike"
+                  :pCurrentUserDisliked="tale.current_user_disliked"
+                  ref_table="tale"
+                  :ref_id="tale.id"></Like>
               </div>
             </div>
             <!--endregion Likes-->
@@ -138,43 +138,43 @@
           <!--endregion Buttons, Likes-->
           <!--##################################################-->
         </div>
-        <div class = "mt-2">&nbsp;</div>
+        <div class="mt-2">&nbsp;</div>
         <Comment
-            v-if                      = "tale.level < 2"
-          :level                      = "tale.level + 1"
-            type                      = "COMMENT"
-          :root_tale_id               = "tale.root_tale_id"
-          :answer_to_tale_id          = "tale.id"
-          :count_by_answer_to_tale_id = "tale.count_answer_to_tale_id"
-          :root_tale_object           = "root_tale_object"
-          :expanded-collapse-ids      = "expandedCollapseIds"
-            @expanded-changed         = "$emit('expandedChanged', $event)"></Comment>
+          v-if="tale.level < 2"
+          :level="tale.level + 1"
+          type="COMMENT"
+          :root_tale_id="tale.root_tale_id"
+          :answer_to_tale_id="tale.id"
+          :count_by_answer_to_tale_id="tale.count_answer_to_tale_id"
+          :root_tale_object="root_tale_object"
+          :expanded-collapse-ids="expandedCollapseIds"
+          @expanded-changed="$emit('expandedChanged', $event)"></Comment>
       </div>
       <Paginator
-        :pageCurrentNumber = "parseInt(feedPagination.pageCurrentNumber)"
-        :pageSize          = "parseInt(feedPagination.pageSize)"
-        :rowsTotal         = "parseInt(feedPagination.rowsTotal)"
-        :pagesTotal        = "parseInt(feedPagination.pagesTotal)"
-        :onClickPage       = "pageChange"
-        :onClickMore       = "onClickMore"
-        :onClickAll        = "onClickAll"></Paginator>
+        :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
+        :pageSize="parseInt(feedPagination.pageSize)"
+        :rowsTotal="parseInt(feedPagination.rowsTotal)"
+        :pagesTotal="parseInt(feedPagination.pagesTotal)"
+        :onClickPage="pageChange"
+        :onClickMore="onClickMore"
+        :onClickAll="onClickAll"></Paginator>
       <!--endregion SUBMITTED COMMENTS-->
       <!--##################################################-->
       <!--region NEW COMMENT-->
-      <div v-if = "flagNewCommentAvailable()">
+      <div v-if="flagNewCommentAvailable()">
         <!--##################################################-->
         <!--region User Info-->
 
         <!--endregion User Info-->
         <!--##################################################-->
         <!--region EDITOR-->
-        <div class  = "mt-5">&nbsp;</div>
-        <div :class = "['alina-comment-editor', {'mt-5': level == 1}]">
+        <div class="mt-5">&nbsp;</div>
+        <div :class="['alina-comment-editor', {'mt-5': level == 1}]">
           <BorgEditor
-            v-model = "body"
-            @ready  = "pageRecalcIframeHeight()" />
-          <div class = "row g-0">
-            <div class = "col">
+            v-model="body"
+            @ready="pageRecalcIframeHeight()" />
+          <div class="row g-0">
+            <div class="col">
               <button
                 @click="
                   () =>
@@ -182,15 +182,15 @@
                     this.body = '';
                   }
                 "
-                class = "btn btn-sm btn-a">
+                class="btn btn-sm btn-a">
                 {{ $t("i_clear") }}
               </button>
             </div>
-            <div class = "col">
+            <div class="col">
               <button
-                @click = "ajaCommentAdd"
-                type   = "button"
-                class  = "btn btn-lg w-100 btn-a">
+                @click="ajaCommentAdd"
+                type="button"
+                class="btn btn-lg w-100 btn-a">
                 {{ $t("i_ok") }}
               </button>
             </div>
@@ -201,27 +201,27 @@
       <!--endregion NEW COMMENT-->
       <!--##################################################-->
       <div
-        v-if  = "root_tale_object.is_comment_for_owner == 1"
-        class = "m-3">
+        v-if="root_tale_object.is_comment_for_owner == 1"
+        class="m-3">
         {{ $t("Comments only for owner") }}
       </div>
       <!--##################################################-->
       <!--region Login or Register-->
 
       <div
-        v-if  = "!CU.isLoggedIn()"
-        class = "col mt-5">
+        v-if="!CU.isLoggedIn()"
+        class="col mt-5">
         <a
-          href   = "#/auth/login"
-          class  = "btn btn-sm btn-primary"
-          target = "_top">{{ $t("IMP_LOGIN") }}
+          href="#/auth/login"
+          class="btn btn-sm btn-primary"
+          target="_top">{{ $t("IMP_LOGIN") }}
         </a>
-        <span v-if = "registrationAllowed">{{ $t("i_ok") }}</span>
+        <span v-if="registrationAllowed">{{ $t("i_ok") }}</span>
         <a
-          v-if   = "registrationAllowed"
-          href   = "#/auth/register"
-          class  = "btn btn-sm btn-primary"
-          target = "_top">{{ $t("IMP_REGISTER") }}
+          v-if="registrationAllowed"
+          href="#/auth/register"
+          class="btn btn-sm btn-primary"
+          target="_top">{{ $t("IMP_REGISTER") }}
         </a>
         {{ $t("to post comments") }}
       </div>
@@ -245,7 +245,7 @@ import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 import BorgEditor from "@/components/BorgEditor";
 
 export default {
-  name:       "Comment",
+  name: "Comment",
   components: {
     UserAvatar,
     Paginator,
@@ -257,19 +257,19 @@ export default {
     return {
       AlinaStorage,
       ConfigApi,
-      CU:                  CurrentUser.obj(),
+      CU: CurrentUser.obj(),
       registrationAllowed: String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
-      dConf:               {
-        urlFeed:         `${ConfigApi.url_base}/tale/feed`,
-        urlTaleUpsert:   `${ConfigApi.url_base}/tale/upsert`,
-        urlCommentDel:   `${ConfigApi.url_base}/tale/delete`,
+      dConf: {
+        urlFeed: `${ConfigApi.url_base}/tale/feed`,
+        urlTaleUpsert: `${ConfigApi.url_base}/tale/upsert`,
+        urlCommentDel: `${ConfigApi.url_base}/tale/delete`,
         urlCommentStick: `${ConfigApi.url_base}/tale/StickComment`,
-        style:           {
-          padding:       "0",
-          margin:        "0",
-          "margin-left": this.level == 1 ? "0": "min(5%, 100px)",
+        style: {
+          padding: "0",
+          margin: "0",
+          "margin-left": this.level == 1 ? "0" : "min(5%, 100px)",
           "border-left":
-            this.level == 1 ? "#A9ABAD solid 2px": "#A9ABAD solid 1px",
+            this.level == 1 ? "#A9ABAD solid 2px" : "#A9ABAD solid 1px",
           /**/
           //"max-width":    this.level == 1 ? '95vw' : '85vw',
           //"max-width":    '80%',
@@ -279,45 +279,45 @@ export default {
       state: {
         feedsInEdit: [],
       },
-      body:           "",
-      feed:           [],
-      pinnedComment:  null,
+      body: "",
+      feed: [],
+      pinnedComment: null,
       feedPagination: {
         pageCurrentNumber: "last",
-        pageSize:          this.level == 1 ? 10: 10,
-        rowsTotal:         0,
-        pagesTotal:        0,
+        pageSize: this.level == 1 ? 10 : 10,
+        rowsTotal: 0,
+        pagesTotal: 0,
       },
     };
   },
   emits: ["bv::toggle::collapse", "expandedChanged"],
   props: {
     root_tale_object: {
-      type:    Object,
+      type: Object,
       default: null,
     },
     level: {
-      type:    Number,
+      type: Number,
       default: 1,
     },
     type: {
-      type:    String,
+      type: String,
       default: "COMMENT",
     },
     root_tale_id: {
-      type:    Number,
+      type: Number,
       default: null,
     },
     answer_to_tale_id: {
-      type:    Number,
+      type: Number,
       default: null,
     },
     count_by_answer_to_tale_id: {
-      type:    Number,
+      type: Number,
       default: 0,
     },
     expandedCollapseIds: {
-      type:    Array,
+      type: Array,
       default: () => [],
     },
   },
@@ -365,8 +365,8 @@ export default {
     ajaGetComments(more = false)
     {
       // #####
-      const q   = this.$route.query;
-      let   GET = {};
+      const q = this.$route.query;
+      let GET = {};
       if (q.expand && q.expand != this.answer_to_tale_id)
       {
         if (this.level == 1)
@@ -376,10 +376,10 @@ export default {
       }
       // #####
       AjaxAlina.newInst({
-        method:    "GET",
+        method: "GET",
         getParams: GET,
-        url:       `${this.dConf.urlFeed}/${this.feedPagination.pageSize}/${this.feedPagination.pageCurrentNumber}/${this.answer_to_tale_id}`,
-        onDone:    (aja) =>
+        url: `${this.dConf.urlFeed}/${this.feedPagination.pageSize}/${this.feedPagination.pageCurrentNumber}/${this.answer_to_tale_id}`,
+        onDone: (aja) =>
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
@@ -394,7 +394,7 @@ export default {
             this.pinnedComment =
               this.level == 1
                 ? (aja.respBody.meta.pinned_comment ?? null)
-                :  null;
+                : null;
             this.feedPagination = aja.respBody.meta.tale;
           }
           this.pageRecalcIframeHeight();
@@ -410,16 +410,16 @@ export default {
 
       const _t = this;
       AjaxAlina.newInst({
-        method:     "POST",
-        url:        this.dConf.urlTaleUpsert,
-        enctype:    "application/json",
+        method: "POST",
+        url: this.dConf.urlTaleUpsert,
+        enctype: "application/json",
         postParams: {
-          level:             this.level,
-          root_tale_id:      this.root_tale_id,
+          level: this.level,
+          root_tale_id: this.root_tale_id,
           answer_to_tale_id: this.answer_to_tale_id,
-          type:              this.type,
-          body:              this.body,
-          form_id:           "actionCommentAdd",
+          type: this.type,
+          body: this.body,
+          form_id: "actionCommentAdd",
         },
         onDone: (aja) =>
         {
@@ -435,19 +435,19 @@ export default {
     },
     pageChange(pageSize, pageCurrentNumber)
     {
-      this.feedPagination.pageSize          = pageSize;
+      this.feedPagination.pageSize = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetComments();
     },
     onClickMore(pageSize, pageCurrentNumber)
     {
-      this.feedPagination.pageSize          = pageSize;
+      this.feedPagination.pageSize = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetComments(true);
     },
     onClickAll(pageSize, pageCurrentNumber)
     {
-      this.feedPagination.pageSize          = pageSize;
+      this.feedPagination.pageSize = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetComments(false);
     },
@@ -470,13 +470,13 @@ export default {
         return;
       }
 
-      const _t              = this;
-            comment.form_id = "actionUpsert";
+      const _t = this;
+      comment.form_id = "actionUpsert";
       AjaxAlina.newInst({
-        method:     "POST",
-        url:        `${this.dConf.urlTaleUpsert}/${comment.id}`,
+        method: "POST",
+        url: `${this.dConf.urlTaleUpsert}/${comment.id}`,
         postParams: comment,
-        onDone:     (aja) =>
+        onDone: (aja) =>
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
@@ -499,10 +499,10 @@ export default {
       }
       comment.form_id = "actionDelete";
       AjaxAlina.newInst({
-        method:     "POST",
-        url:        `${this.dConf.urlCommentDel}/${comment.id}`,
+        method: "POST",
+        url: `${this.dConf.urlCommentDel}/${comment.id}`,
         postParams: comment,
-        onDone:     (aja) =>
+        onDone: (aja) =>
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
@@ -515,11 +515,11 @@ export default {
     ajaSetCommentPinned(comment, isSticked)
     {
       AjaxAlina.newInst({
-        method:     "POST",
-        url:        `${this.dConf.urlCommentStick}/${comment.id}`,
+        method: "POST",
+        url: `${this.dConf.urlCommentStick}/${comment.id}`,
         postParams: {
-          is_sticked: Number(isSticked) === 1 ? 1: 0,
-          form_id:    "actionStickComment",
+          is_sticked: Number(isSticked) === 1 ? 1 : 0,
+          form_id: "actionStickComment",
         },
         onDone: () =>
         {
@@ -538,9 +538,9 @@ export default {
     },
     processQuery()
     {
-      const q      = this.$route.query;
-      let   idRoot = null;
-      let   idAnsw = null;
+      const q = this.$route.query;
+      let idRoot = null;
+      let idAnsw = null;
       if (q.expand)
       {
         idRoot = `comment-collapse-${this.root_tale_id}`;
@@ -564,7 +564,7 @@ export default {
     },
     pageRecalcIframeHeight()
     {
-      const iframeClassName    = `AlinaIframe-tale-${this.root_tale_id}`;
+      const iframeClassName = `AlinaIframe-tale-${this.root_tale_id}`;
       const heightRefClassName = `alina-tale-id-${this.root_tale_id}`;
       AlinaPageGlobalAnalyzer.pageRecalcIframeHeight(
         iframeClassName,
@@ -655,18 +655,18 @@ export default {
 };
 </script>
 
-<style scoped lang = "scss">
+<style scoped lang="scss">
 .comment-collapse-toggle {
-  outline:       none !important;
-  border:        .5px solid #777 !important;
-  border-left:   0 !important;
+  outline: none !important;
+  border: .5px solid #777 !important;
+  border-left: 0 !important;
   border-radius: 0 4px 4px 0 !important;
 }
 
 .single-comment {
   background-color: #222;
-  border-radius:    5%;
-  padding:          10px 2px;
+  border-radius: 5%;
+  padding: 10px 2px;
 }
 
 .pinned-comment {
@@ -675,6 +675,6 @@ export default {
 
 .highlight {
   background-color: #ffb200;
-  color:            black;
+  color: black;
 }
 </style>
