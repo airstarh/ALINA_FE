@@ -34,11 +34,11 @@ These rules are also recorded globally in `/home/qqq/.codex/AGENTS.md` where app
 - Site-specific components live under `src/components/_specific/{default,sss,m45a,vov,zero,stage}`.
 - Site HTML variants: `index.html`, `index.sss.html`, `index.m45a.html`, `index.vov.html`, `index.zero.html`, `index.stage.html`.
 - Environment variables use the `VITE_APP_` prefix, modeled after the Vue 3 ALINA project.
-- Static migration command: `npm run check:migration`.
+- Static migration checks are stored locally under `_GITOUT/_DEVONLY/ai/scripts/`.
 - Contract scripts:
-  - `scripts/check-vite-contract.mjs`
-  - `scripts/check-vue3-contract.mjs`
-  - `scripts/check-bootstrap5-contract.mjs`
+  - `_GITOUT/_DEVONLY/ai/scripts/check-vite-contract.mjs`
+  - `_GITOUT/_DEVONLY/ai/scripts/check-vue3-contract.mjs`
+  - `_GITOUT/_DEVONLY/ai/scripts/check-bootstrap5-contract.mjs`
 - Use `git diff --check` after edits.
 - Do not run `npm run build` without asking first.
 
@@ -131,7 +131,7 @@ wording during technical trouble never withdraws that respect.
 - Current user-tuned CSS observed at handoff: media width `min(98vw, 100mm)`; preview wrapper padding `2px 2px`, transparent background; images/video radius `30px`. Vertical list gap `13mm`, width `99%`, centered. Rows have no border, background `#111`, radius `30px`, padding `0.5mm 1mm 8mm 1mm`. These differ from earlier assistant defaults intentionally—do not revert them.
 - Added missing `AlinaPageGlobalAnalyzer` import to the horizontal viewer (existing updated hook used it).
 - Latest fix: `vite.config.js` helper `normalizeHtmlOutputName` has JSDoc parameter types: `isCustomMode: boolean`, `mode: string`, `outputDirectory: string`. Resolves strict editor implicit-any warnings without disabling strict checking or changing behavior.
-- Latest verification: `node --check vite.config.js`, `npm run check:migration`, and `git diff --check` passed. Earlier affected Vue templates/styles passed one-off `@vue/compiler-sfc` checks. No SPA build or frontend tests added. No agent commits; user commits their own changes.
+- Latest verification: `node --check vite.config.js`, the local migration checks, and `git diff --check` passed. Earlier affected Vue templates/styles passed one-off `@vue/compiler-sfc` checks. No SPA build or frontend tests added. No agent commits; user commits their own changes.
 - Git worktree was clean before this handoff document update. Recheck status on resume; never assume old diffs remain uncommitted.
 - User dislikes repeated approval questions for trivial changes. Keep communication concise and avoid unnecessary clarification; still follow applicable higher-priority skill approval gates when required.
 - No unfinished implementation task at reboot; next step is user feedback or the next migration/UI issue.
@@ -148,4 +148,4 @@ Treat the migration as ongoing UI/runtime compatibility work. For the next repor
 2. Diagnose the root cause before editing.
 3. Preserve Vue 2-era behavior with the smallest Vue 3/Bootstrap 5 adjustment.
 4. Ask for approval immediately before a JS SPA build, and never commit unless explicitly asked.
-5. Run proportional non-build verification, normally SFC compilation, `npm run check:migration`, and `git diff --check`.
+5. Run proportional non-build verification, normally SFC compilation, the local checks under `_GITOUT/_DEVONLY/ai/scripts/`, and `git diff --check`.
