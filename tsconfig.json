@@ -14,7 +14,7 @@
         "resolveJsonModule": true,
         "jsx": "preserve",
         "lib": [ "esnext", "dom" ],
-        "types": [ "vue" ],
+        "types": [ "vue", "vite/client" ],
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "sourceMap": true,
