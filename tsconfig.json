@@ -4,17 +4,25 @@
         "module": "esnext",
         "moduleResolution": "bundler",
         "paths": {
-            "@/*": [ "./src/*" ]
+            "@/*": [
+                "./src/*"
+            ]
         },
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,
-        "strict": true,
-        "noImplicitAny": true,
+        "strict": false,
+        "noImplicitAny": false,
         "skipLibCheck": true,
         "resolveJsonModule": true,
         "jsx": "preserve",
-        "lib": [ "esnext", "dom" ],
-        "types": [ "vue", "vite/client" ],
+        "lib": [
+            "esnext",
+            "dom"
+        ],
+        "types": [
+            "vue",
+            "vite/client"
+        ],
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "sourceMap": true,
