@@ -8,6 +8,14 @@
 		"typescript.tsdk": "node_modules/typescript/lib",
 		"typescript.enablePromptUseWorkspaceTsdk": true,
 		"vue.format.wrapAttributes": "preserve-aligned",
+		"alignmenthash.operatorPadding": "right",
+		"alignmenthash.indentBase": "dontchange",
+		"alignmenthash.surroundSpace": {
+			"colon": [-1, 1],
+			"assignment": [1, 1],
+			"arrow": [1, 1],
+			"comment": 2
+		},
 		"[vue]": {
 			"editor.defaultFormatter": "Vue.volar"
 		}
