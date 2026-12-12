@@ -1,15 +1,19 @@
 export const FEED_SESSION_TTL_MS = 5 * 60 * 1000;
 const FEED_DATA_REVISION_KEY = "alina-session-v1:feed-data-revision";
 
-function normalizeValue(value) {
-  if (Array.isArray(value)) {
+function normalizeValue(value)
+{
+  if (Array.isArray(value))
+  {
     return value.map(normalizeValue);
   }
 
-  if (value && typeof value === "object") {
+  if (value && typeof value === "object")
+  {
     return Object.keys(value)
       .sort()
-      .reduce((normalized, key) => {
+      .reduce((normalized, key) =>
+      {
         normalized[key] = normalizeValue(value[key]);
         return normalized;
       }, {});
@@ -18,7 +22,8 @@ function normalizeValue(value) {
   return value;
 }
 
-function createSessionKey(view, identity, query = {}) {
+function createSessionKey(view, identity, query = {})
+{
   return [
     "alina-session-v1",
     view,
@@ -27,51 +32,70 @@ function createSessionKey(view, identity, query = {}) {
   ].join(":");
 }
 
-export function createFeedSessionKey(context, owner, query = {}) {
+export function createFeedSessionKey(context, owner, query = {})
+{
   return createSessionKey(`feed-${context}`, owner, query);
 }
 
-export function createProfileSessionKey(owner) {
+export function createProfileSessionKey(owner)
+{
   return createSessionKey("profile", owner);
 }
 
-export function createTaleSessionKey(taleId) {
+export function createTaleSessionKey(taleId)
+{
   return createSessionKey("tale-ui", taleId);
 }
 
-export function feedDataRevision(storage) {
-  try {
+export function feedDataRevision(storage)
+{
+  try
+  {
     return Number(storage.getItem(FEED_DATA_REVISION_KEY)) || 0;
-  } catch {
+  }
+  catch
+  {
     return 0;
   }
 }
 
-export function markFeedDataStale(storage, now = Date.now()) {
+export function markFeedDataStale(storage, now = Date.now())
+{
   const revision = Math.max(now, feedDataRevision(storage) + 1);
 
-  try {
+  try
+  {
     storage.setItem(FEED_DATA_REVISION_KEY, String(revision));
-  } catch {
+  }
+  catch
+  {
     return revision;
   }
 
   return revision;
 }
 
-export function isPageReload(performanceApi) {
-  try {
+export function isPageReload(performanceApi)
+{
+  try
+  {
     return performanceApi?.getEntriesByType?.("navigation")?.[0]?.type === "reload";
-  } catch {
+  }
+  catch
+  {
     return false;
   }
 }
 
-export function writeSessionState(storage, key, state, now = Date.now()) {
-  try {
+export function writeSessionState(storage, key, state, now = Date.now())
+{
+  try
+  {
     storage.setItem(key, JSON.stringify({savedAt: now, state}));
     return true;
-  } catch {
+  }
+  catch
+  {
     return false;
   }
 }
@@ -81,8 +105,10 @@ export function readSessionState(
   key,
   now = Date.now(),
   ttl = FEED_SESSION_TTL_MS,
-) {
-  try {
+)
+{
+  try
+  {
     const saved = JSON.parse(storage.getItem(key));
 
     if (
@@ -91,13 +117,16 @@ export function readSessionState(
       || now - saved.savedAt > ttl
       || !saved.state
       || typeof saved.state !== "object"
-    ) {
+    )
+    {
       storage.removeItem(key);
       return null;
     }
 
     return saved.state;
-  } catch {
+  }
+  catch
+  {
     storage.removeItem(key);
     return null;
   }

@@ -1,12 +1,16 @@
-function normalizeQueryValue(value) {
-  if (Array.isArray(value)) {
+function normalizeQueryValue(value)
+{
+  if (Array.isArray(value))
+  {
     return value.map(normalizeQueryValue);
   }
 
-  if (value && typeof value === "object") {
+  if (value && typeof value === "object")
+  {
     return Object.keys(value)
       .sort()
-      .reduce((normalized, key) => {
+      .reduce((normalized, key) =>
+      {
         normalized[key] = normalizeQueryValue(value[key]);
         return normalized;
       }, {});
@@ -15,22 +19,26 @@ function normalizeQueryValue(value) {
   return value;
 }
 
-export function feedContext(route) {
+export function feedContext(route)
+{
   return route?.meta?.feedContext || null;
 }
 
-export function shouldReloadFeedForRouteChange(to, from, expectedContext) {
+export function shouldReloadFeedForRouteChange(to, from, expectedContext)
+{
   if (
     feedContext(to) !== expectedContext
     || feedContext(from) !== expectedContext
-  ) {
+  )
+  {
     return false;
   }
 
   if (
     expectedContext === "profile"
     && to?.params?.id !== from?.params?.id
-  ) {
+  )
+  {
     return false;
   }
 

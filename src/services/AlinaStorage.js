@@ -1,6 +1,6 @@
 const AlinaStorage = {
-    Comment: {
-        expanded: []
-    }
+  Comment: {
+    expanded: []
+  }
 };
 export default AlinaStorage;

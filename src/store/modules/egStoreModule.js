@@ -3,19 +3,22 @@ const state = {
   sProp: 10
 };
 
-const getters = {
-  gProp: state => {
+const getters   = {
+  gProp: state =>
+  {
     return state.sProp;
   }
 };
 const mutations = {
   //generic(state, payload) {},
-  mProp(state, v) {
+  mProp(state, v)
+  {
     state.sProp = v;
   }
 };
-const actions = {
-  aProp({ commit }, v) {
+const actions   = {
+  aProp({ commit }, v)
+  {
     commit("mProp", v);
     return v;
   }
