@@ -174,7 +174,7 @@ import tale_feed       from "@/views/tale/feed.vue";
 import UtilsObject     from "@/Utils/UtilsObject";
 import UtilsStr        from "@/Utils/UtilsStr";
 import UtilsDate       from "../../Utils/UtilsDate";
-import BorgEditor      from "@/components/BorgEditor/index.vue";
+import BorgEditor      from "@/components/elements/BorgEditor/index.vue";
 import UserAdminBlock  from "@/components/auth/UserAdminBlock.vue";
 import {
   createProfileSessionKey,

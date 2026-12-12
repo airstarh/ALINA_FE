@@ -315,7 +315,7 @@ import CurrentUser             from "@/services/CurrentUser";
 import AlinaStorage            from "@/services/AlinaStorage";
 import UserAvatar              from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
-import BorgEditor              from "@/components/BorgEditor";
+import BorgEditor              from "@/components/elements/BorgEditor/index.vue";
 
 export default {
   name:       "Comment",

@@ -591,7 +591,7 @@ import AlinaFileUploader        from "@/components/elements/form/AlinaFileUpload
 import UserAvatar               from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
-import BorgEditor               from "@/components/BorgEditor/index.vue";
+import BorgEditor               from "@/components/elements/BorgEditor/index.vue";
 import aInput                   from "@/components/elements/form/aInput.vue";
 import { consumeChatTaleDraft } from "@/services/ChatTaleDraft.js";
 import {

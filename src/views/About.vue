@@ -849,7 +849,7 @@ import iconTg                               from "@/assets/svg/socialnets/telgra
 import iconIn                               from "@/assets/svg/socialnets/linkedin.svg?url&no-inline";
 import iconSk                               from "@/assets/svg/socialnets/skype.svg?url&no-inline";
 import iconVi                               from "@/assets/svg/socialnets/viber.svg?url&no-inline";
-import BorgEditor                           from "@/components/BorgEditor/index.vue";
+import BorgEditor                           from "@/components/elements/BorgEditor/index.vue";
 import CurrentUser                          from "@/services/CurrentUser";
 import UtilsStr                             from "@/Utils/UtilsStr";
 import AlinaTableJson                       from "@/components/_widget/AlinaTableJson/index.vue";
