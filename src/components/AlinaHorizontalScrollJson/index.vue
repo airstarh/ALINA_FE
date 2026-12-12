@@ -109,7 +109,7 @@
 
 <script>
 import CurrentUser             from "@/services/CurrentUser";
-import AlinAFile               from "@/components/AlinaHorizontalScrollJson/AlinAFile.vue";
+import AlinAFile               from "@/components/_elements/AlinaFileManager/AlinAFile.vue";
 import aInput                  from "@/components/_elements/form/aInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
