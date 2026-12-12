@@ -2,8 +2,8 @@
   <span
     class="btn btn-primary"
     :class="{
-      &quot;btn-primary&quot;: !greyed,
-      &quot;btn-secondary&quot;: greyed,
+      'btn-primary': !greyed,
+      'btn-secondary': greyed,
     }"
   >
     {{ title }} <span
@@ -18,7 +18,7 @@ export default {
   props: {
     title:  String,
     badge:  String,
-    greyed: false
+    greyed: ()=>false
   }
 };
 </script>
