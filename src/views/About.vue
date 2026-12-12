@@ -836,7 +836,7 @@ required: {{ aSelectRequired }}</pre>
 import { mapActions, mapGetters, mapState } from "vuex";
 import AnObject                             from "../services/AnObject";
 import UtilsDate                            from "@/Utils/UtilsDate";
-import AlinaDatePicker                      from "@/components/_elements/form/AlinaDatePicker";
+import AlinaDatePicker                      from "@/components/_elements/AlinaDatePicker";
 import AlinaYandexMap                       from "@/components/_elements//AlinaYandexMap";
 import AjaxAlina                            from "@/services/AjaxAlina";
 import ConfigApi                            from "@/configs/ConfigApi";

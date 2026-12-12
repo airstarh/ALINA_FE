@@ -169,7 +169,7 @@ import aInput          from "@/components/_elements/aInput.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
 import CurrentUser     from "@/services/CurrentUser";
-import AlinaDatePicker from "@/components/_elements/form/AlinaDatePicker.vue";
+import AlinaDatePicker from "@/components/_elements/AlinaDatePicker.vue";
 import tale_feed       from "@/views/tale/feed.vue";
 import UtilsObject     from "@/Utils/UtilsObject";
 import UtilsStr        from "@/Utils/UtilsStr";
