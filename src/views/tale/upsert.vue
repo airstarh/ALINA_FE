@@ -583,7 +583,7 @@ import CmpComment               from "@/components/_elements/CmpComment.vue";
 import CmpLike                  from "@/components/_elements/CmpLike.vue";
 import CmpDatePicker            from "@/components/_elements/CmpDate.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
-import CmpShare                 from "@/components/_elements/Share.vue";
+import CmpShare                 from "@/components/_elements/CmpShare.vue";
 import CmpYandexMap             from "@/components/_elements/CmpYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
 import CmpBtnCrud               from "@/components/_elements/CmpBtnCrud.vue";
