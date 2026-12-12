@@ -310,7 +310,7 @@ import AjaxAlina               from "@/services/AjaxAlina";
 import ConfigApi               from "@/configs/ConfigApi";
 import UtilsArray              from "@/Utils/UtilsArray";
 import Like                    from "@/components/_elements/CmpLike.vue";
-import Paginator               from "@/components/_elements/Paginator";
+import Paginator               from "@/components/_elements/CmpPaginator.vue";
 import CurrentUser             from "@/services/CurrentUser";
 import AlinaStorage            from "@/services/AlinaStorage";
 import UserAvatar              from "@/components/_widget/UserAvatar.vue";

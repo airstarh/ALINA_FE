@@ -581,7 +581,7 @@ import AjaxAlina                from "@/services/AjaxAlina";
 import CurrentUser              from "@/services/CurrentUser";
 import CmpComment               from "@/components/_elements/CmpComment.vue";
 import CmpLike                  from "@/components/_elements/CmpLike.vue";
-import CmpDatePicker            from "@/components/_elements/AlinaDatePicker.vue";
+import CmpDatePicker            from "@/components/_elements/CmpDate.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
 import CmpShare                 from "@/components/_elements/Share.vue";
 import CmpYandexMap             from "@/components/_elements/CmpYandexMap.vue";

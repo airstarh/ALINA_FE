@@ -145,7 +145,7 @@ import UtilsData   from "@/Utils/UtilsData";
 import ConfigApi   from "@/configs/ConfigApi";
 import AjaxAlina   from "@/services/AjaxAlina";
 import CurrentUser from "@/services/CurrentUser";
-import Paginator   from "@/components/_elements/Paginator";
+import Paginator   from "@/components/_elements/CmpPaginator.vue";
 import UtilsArray  from "@/Utils/UtilsArray";
 import Obj         from "@/Utils/UtilsObject";
 import UtilsDate   from "../../Utils/UtilsDate";

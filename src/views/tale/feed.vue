@@ -282,7 +282,7 @@
 <script>
 import ConfigApi                        from "@/configs/ConfigApi";
 import AjaxAlina                        from "@/services/AjaxAlina";
-import Paginator                        from "@/components/_elements/Paginator.vue";
+import Paginator                        from "@/components/_elements/CmpPaginator.vue";
 import tale_upsert                      from "@/views/tale/upsert.vue";
 import {shouldReloadFeedForRouteChange} from "@/services/FeedNavigation";
 import {
