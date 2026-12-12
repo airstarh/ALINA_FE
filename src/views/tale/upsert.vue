@@ -580,7 +580,7 @@ import ConfigApi                from "@/configs/ConfigApi";
 import AjaxAlina                from "@/services/AjaxAlina";
 import CurrentUser              from "@/services/CurrentUser";
 import Comment                  from "@/components/_elements/form/Comment.vue";
-import Like                     from "@/components/_elements/form/Like.vue";
+import Like                     from "@/components/_elements/Like.vue";
 import AlinaDatePicker          from "@/components/_elements/form/AlinaDatePicker.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
 import Share                    from "@/components/_elements/Share.vue";
