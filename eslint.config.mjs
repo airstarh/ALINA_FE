@@ -79,7 +79,7 @@ const alignStatementsPlugin = {
         }
 
         return {
-          Program(node)        { processBody(node.body); },
+          Program(node) { processBody(node.body); },
           BlockStatement(node) { processBody(node.body); },
         };
       },
@@ -90,7 +90,7 @@ const alignStatementsPlugin = {
 export default [
   ...pluginVue.configs["flat/recommended"],
   {
-    files: ["**/*.{js,mjs,cjs,vue}"],
+    files:           ["**/*.{js,mjs,cjs,vue}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType:  "module",
@@ -100,13 +100,13 @@ export default [
       "custom-align": alignStatementsPlugin,
     },
     rules: {
-      "camelcase":                        "off",
-      "vue/prop-name-casing":             "off",
-      "vue/attribute-hyphenation":        "off",
-      "vue/custom-event-name-casing":     "off",
-      "vue/require-prop-types":           "off",
-      "vue/require-default-prop":         "off",
-      "vue/multi-word-component-names":   "off",
+      "camelcase":                      "off",
+      "vue/prop-name-casing":           "off",
+      "vue/attribute-hyphenation":      "off",
+      "vue/custom-event-name-casing":   "off",
+      "vue/require-prop-types":         "off",
+      "vue/require-default-prop":       "off",
+      "vue/multi-word-component-names": "off",
 
       "vue/max-attributes-per-line": [
         "error",
