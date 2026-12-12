@@ -586,7 +586,7 @@ import UtilsStr                 from "@/Utils/UtilsStr";
 import Share                    from "@/components/_elements/Share.vue";
 import AlinaYandexMap           from "@/components/_elements/AlinaYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
-import btnEditSaveCancelDelete  from "@/components/_elements/form/btnEditSaveCancelDelete.vue";
+import btnEditSaveCancelDelete  from "@/components/_elements/btnEditSaveCancelDelete.vue";
 import AlinaFileUploader        from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
 import UserAvatar               from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
