@@ -583,7 +583,7 @@ import Comment                  from "@/components/_elements/form/Comment.vue";
 import Like                     from "@/components/_elements/form/Like.vue";
 import AlinaDatePicker          from "@/components/_elements/form/AlinaDatePicker.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
-import Share                    from "@/components/_elements/form/Share.vue";
+import Share                    from "@/components/_elements/Share.vue";
 import AlinaYandexMap           from "@/components/_elements/AlinaYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
 import btnEditSaveCancelDelete  from "@/components/_elements/form/btnEditSaveCancelDelete.vue";
