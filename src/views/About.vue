@@ -837,7 +837,7 @@ import { mapActions, mapGetters, mapState } from "vuex";
 import AnObject                             from "../services/AnObject";
 import UtilsDate                            from "@/Utils/UtilsDate";
 import AlinaDatePicker                      from "@/components/_elements/AlinaDatePicker";
-import AlinaYandexMap                       from "@/components/_elements//AlinaYandexMap";
+import AlinaYandexMap                       from "@/components/_elements//CmpYandexMap.vue";
 import AjaxAlina                            from "@/services/AjaxAlina";
 import ConfigApi                            from "@/configs/ConfigApi";
 import MessagesObj                          from "@/services/MessagesObj";

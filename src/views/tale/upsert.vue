@@ -584,7 +584,7 @@ import CmpLike                  from "@/components/_elements/CmpLike.vue";
 import CmpDatePicker            from "@/components/_elements/AlinaDatePicker.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
 import CmpShare                 from "@/components/_elements/Share.vue";
-import CmpYandexMap             from "@/components/_elements/AlinaYandexMap.vue";
+import CmpYandexMap             from "@/components/_elements/CmpYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
 import CmpBtnCrud               from "@/components/_elements/CmpBtnCrud.vue";
 import CmpFileUploader          from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
