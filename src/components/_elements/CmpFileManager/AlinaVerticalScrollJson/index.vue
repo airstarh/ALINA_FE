@@ -142,7 +142,7 @@
 <script>
 import CurrentUser             from "@/services/CurrentUser";
 import UtilsFS                 from "@/Utils/UtilsFS";
-import AlinAFile               from "@/components/_elements/AlinaFileManager/AlinAFile.vue";
+import AlinAFile               from "@/components/_elements/CmpFileManager/AlinAFile.vue";
 import aInput                  from "@/components/_elements/CmpInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 

@@ -190,7 +190,7 @@ import ConfigApi         from '@/configs/ConfigApi';
 import aInput            from '@/components/_elements/CmpInput.vue';
 import aSelect           from '@/components/_elements/CmpSelect/index.vue';
 import AlinaDatePicker   from '@/components/_elements/CmpDate.vue';
-import AlinaFileUploader from '@/components/_elements/AlinaFileManager/AlinaFileUploader.vue';
+import AlinaFileUploader from '@/components/_elements/CmpFileManager/AlinaFileUploader.vue';
 
 export default {
   name:       'UserAdminBlock',
