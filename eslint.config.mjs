@@ -7,15 +7,21 @@ import stylistic from "@stylistic/eslint-plugin";
 const alignStatementsPlugin = {
   rules: {
     "align-assignments-and-imports": {
-      meta: { fixable: "whitespace" },
+      meta: {
+        type:    "layout",
+        fixable: "whitespace",
+        schema:  [],
+      },
 
       create(context)
       {
         const sourceCode = context.sourceCode ?? context.getSourceCode();
+        const eol        = sourceCode.text.includes("\r\n") ? "\r\n" : "\n";
 
         function alignGroup(nodes, getTargetToken)
         {
           if (nodes.length < 2) return;
+
           const items = nodes
             .map((node) =>
             {
@@ -23,31 +29,54 @@ const alignStatementsPlugin = {
 
               if (!token) return null;
               const prev = sourceCode.getTokenBefore(token);
-              return { token, prev, minEnd: prev.loc.end.column + 1 };
+
+              if (!prev) return null;
+
+              return {
+                token,
+                prev,
+                indent:     node.loc.start.column,
+                prevEndCol: prev.loc.end.column,
+                minEnd:     prev.loc.end.column + 1,
+              };
             })
             .filter(Boolean);
 
           if (items.length < 2) return;
-          const targetCol = Math.max(...items.map((i) => i.minEnd));
 
-          for (const { token, prev } of items)
+          // Group by indentation so different blocks don't pull each other to a single column.
+          const byIndent = new Map();
+
+          for (const item of items)
           {
-            const currentSpaces = token.loc.start.column - prev.loc.end.column;
-            const neededSpaces  = targetCol - prev.loc.end.column;
+            if (!byIndent.has(item.indent)) byIndent.set(item.indent, []);
+            byIndent.get(item.indent).push(item);
+          }
 
-            if (currentSpaces !== neededSpaces)
+          for (const group of byIndent.values())
+          {
+            if (group.length < 2) continue;
+            const targetCol = Math.max(...group.map((i) => i.minEnd));
+
+            for (const { token, prev, prevEndCol } of group)
             {
-              context.report({
-                node:    token,
-                message: "Align operator/keyword",
-                fix(fixer)
-                {
-                  return fixer.replaceTextRange(
-                    [prev.range[1], token.range[0]],
-                    " ".repeat(neededSpaces),
-                  );
-                },
-              });
+              const currentSpaces = token.loc.start.column - prevEndCol;
+              const neededSpaces  = targetCol - prevEndCol;
+
+              if (currentSpaces !== neededSpaces)
+              {
+                context.report({
+                  node:    token,
+                  message: "Align operator/keyword",
+                  fix(fixer)
+                  {
+                    return fixer.replaceTextRange(
+                      [prev.range[1], token.range[0]],
+                      " ".repeat(neededSpaces),
+                    );
+                  },
+                });
+              }
             }
           }
         }
@@ -67,7 +96,7 @@ const alignStatementsPlugin = {
               message,
               fix(fixer)
               {
-                return fixer.insertTextAfter(prevToken, "\n");
+                return fixer.insertTextAfter(prevToken, eol);
               },
             });
           }
@@ -87,14 +116,20 @@ const alignStatementsPlugin = {
                 return sourceCode.getTokens(node).find((t) => t.value === "from");
               }
 
-              if (node.type === "VariableDeclaration" && node.declarations.length === 1)
+              if (node.type === "VariableDeclaration" && node.declarations.length === 1 && node.declarations[0].init)
               {
-                return sourceCode.getTokenBefore(node.declarations[0].init, (t) => t.value === "=");
+                return sourceCode.getTokenBefore(
+                  node.declarations[0].init,
+                  { filter: (t) => t.value === "=" },
+                );
               }
 
               if (node.type === "ExpressionStatement" && node.expression.type === "AssignmentExpression")
               {
-                return sourceCode.getTokenBefore(node.expression.right, (t) => t.value === "=");
+                return sourceCode.getTokenBefore(
+                  node.expression.right,
+                  { filter: (t) => t.value === "=" },
+                );
               }
 
               return null;
@@ -151,6 +186,7 @@ const alignStatementsPlugin = {
           ObjectExpression(node)
           {
             const props = node.properties;
+
             for (let i = 0; i < props.length - 1; i++)
             {
               const prop = props[i];
@@ -168,6 +204,30 @@ const alignStatementsPlugin = {
             let emptyRun    = 0;
             let runStartIdx = -1;
 
+            const collapseRun = (runEndIdx) =>
+            {
+              if (emptyRun <= 1) return;
+
+              const start         = runStartIdx;
+              const end           = runEndIdx;
+              const atEof         = end >= sourceCode.text.length;
+              const reportLocLine = atEof
+                ? lines.length
+                : (sourceCode.getLocFromIndex(end).line);
+
+              context.report({
+                node,
+                loc: { line: reportLocLine, column: 0 },
+
+                message: "Maximum 1 empty line allowed",
+                fix(fixer)
+                {
+                  // Keep one EOL: collapse the run down to a single newline.
+                  return fixer.replaceTextRange([start, end], eol);
+                },
+              });
+            };
+
             for (let i = 0; i < lines.length; i++)
             {
               if (lines[i].trim() === "")
@@ -184,20 +244,17 @@ const alignStatementsPlugin = {
                 if (emptyRun > 1)
                 {
                   const runEndIdx = sourceCode.getIndexFromLoc({ line: i + 1, column: 0 });
-                  context.report({
-                    node,
-                    loc: { line: i + 1, column: 0 },
-
-                    message: "Maximum 1 empty line allowed",
-                    fix(fixer)
-                    {
-                      return fixer.replaceTextRange([runStartIdx, runEndIdx], "\n");
-                    },
-                  });
+                  collapseRun(runEndIdx);
                 }
 
                 emptyRun = 0;
               }
+            }
+
+            // Trailing blank lines at EOF.
+            if (emptyRun > 1)
+            {
+              collapseRun(sourceCode.text.length);
             }
           },
         };
@@ -213,14 +270,18 @@ const alignStatementsPlugin = {
             const tagIndent  = " ".repeat(node.loc.start.column);
             const attrIndent = tagIndent + "  ";
 
+            // First attribute offset: end of the tag name token.
+            const nameToken     = sourceCode.getFirstToken(node);
+            const firstBoundary = nameToken && nameToken.value !== "<"
+              ? nameToken.range[1]
+              : node.range[0] + 1;
+
             for (let i = 0; i < attrs.length; i++)
             {
               const attr     = attrs[i];
-              const prevEnd  = i === 0
-                ? node.range[0] + 1 + node.parent.rawName.length
-                : attrs[i - 1].range[1];
+              const prevEnd  = i === 0 ? firstBoundary : attrs[i - 1].range[1];
               const prevLine = i === 0
-                ? node.loc.start.line
+                ? (nameToken ? nameToken.loc.end.line : node.loc.start.line)
                 : attrs[i - 1].loc.end.line;
 
               if (attr.loc.start.line === prevLine)
@@ -232,7 +293,7 @@ const alignStatementsPlugin = {
                   {
                     return fixer.replaceTextRange(
                       [prevEnd, attr.range[0]],
-                      `\n${attrIndent}`,
+                      `${eol}${attrIndent}`,
                     );
                   },
                 });
