@@ -1,24 +1,26 @@
 <template>
   <span
-          class="btn btn-primary"
-          :class='{
-            "btn-primary": !greyed,
-            "btn-secondary": greyed,
-          }'
+    class="btn btn-primary"
+    :class="{
+      &quot;btn-primary&quot;: !greyed,
+      &quot;btn-secondary&quot;: greyed,
+    }"
   >
-    {{ title }} <span class="badge badge-light">{{ badge }}</span>
+    {{ title }} <span
+      class="badge badge-light"
+    >{{ badge }}</span>
   </span>
 </template>
 
 <script>
-    export default {
-        name:  "BtstrpBadge",
-        props: {
-            title:  String,
-            badge:  String,
-            greyed: false
-        }
-    };
+export default {
+  name:  "BtstrpBadge",
+  props: {
+    title:  String,
+    badge:  String,
+    greyed: false
+  }
+};
 </script>
 
 <style scoped lang="scss"></style>

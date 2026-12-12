@@ -2,48 +2,55 @@
   <span>
     <button
       class="btn btn-sm btn-secondary rounded-circle"
+      :title="$t('Copy link')"
       @click="copyToBuffer"
-      :title="$t('Copy link')">
-      <i class="bi bi-share" v-if="!stateCopying"></i>
-      <i class="bi bi-check" v-if="stateCopying"></i>
+    >
+      <i
+        v-if="!stateCopying"
+        class="bi bi-share"
+      />
+      <i
+        v-if="stateCopying"
+        class="bi bi-check"
+      />
     </button>
 
     <button
       class="btn p-1"
       title="vkontakte"
-      @click="shareToVk">
+      @click="shareToVk"
+    >
       <span
         class="share-vk-icon"
         :style="{ '--share-icon-url': `url('${iconVk}')` }"
-        aria-hidden="true"></span>
+        aria-hidden="true"
+      />
     </button>
   </span>
 </template>
 
 <script>
 import ConfigApi from "@/configs/ConfigApi";
-import UtilsStr from "@/Utils/UtilsStr";
-import iconVk from "@/assets/svg/socialnets/vk.svg?url&no-inline";
-import UtilsSys from "@/Utils/UtilsSys";
+import UtilsStr  from "@/Utils/UtilsStr";
+import iconVk    from "@/assets/svg/socialnets/vk.svg?url&no-inline";
+import UtilsSys  from "@/Utils/UtilsSys";
 export default {
-  name: "Share",
-  computed: {
-    hrefToBackend() {
-      return UtilsSys.hrefToBackend(this.tale, "tale/upsert");
-    },
-  },
+  name:  "Share",
   props: {
     tale: {
-      type: Object,
-      default: () => {
+      type:    Object,
+      default: () =>
+      {
         return {
-          id: null,
+          id:       null,
           body_txt: null,
         };
       },
     },
   },
-  data() {
+
+  data()
+  {
     return {
       iconVk,
       UtilsStr,
@@ -51,11 +58,20 @@ export default {
       stateCopying: false,
     };
   },
+
+  computed: {
+    hrefToBackend()
+    {
+      return UtilsSys.hrefToBackend(this.tale, "tale/upsert");
+    },
+  },
+
   methods: {
-    shareToVk() {
+    shareToVk()
+    {
       const params = new URLSearchParams({
-        url: this.hrefToBackend,
-        title: this.tale.header || "",
+        url:         this.hrefToBackend,
+        title:       this.tale.header || "",
         description: UtilsStr.truncate(this.tale.body_txt || "", 100),
       });
       window.open(
@@ -64,7 +80,9 @@ export default {
         "width=640,height=480,noopener,noreferrer"
       );
     },
-    copyToBuffer() {
+
+    copyToBuffer()
+    {
       this.stateCopying = true;
       navigator.clipboard.writeText(this.hrefToBackend);
       setTimeout(() => { this.stateCopying = false }, 3000);

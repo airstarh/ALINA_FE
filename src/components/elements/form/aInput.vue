@@ -5,11 +5,15 @@
       'aInput-edit': modeEdit,
       'aInput-fixed-width': inputWidth,
     }"
-    :style="{ display: componentDisplay }">
-    <template v-if="modeEdit">
+    :style="{ display: componentDisplay }"
+  >
+    <template
+      v-if="modeEdit"
+    >
       <label
         class="a-flex"
-        :for="idNameKey">
+        :for="idNameKey"
+      >
 
         <!-- Label Left -->
         <div
@@ -18,22 +22,24 @@
             'a-item label-left',
             { 'btn btn-a': type === 'file' }
           ]"
-          :style="computedStyleLabel">
-          <span>{{ label }}<span v-if="type !== 'file'">:&nbsp;</span></span>
+          :style="computedStyleLabel"
+        >
+          <span>{{ label }}<span
+            v-if="type !== 'file'"
+          >:&nbsp;</span></span>
         </div>
 
         <!-- Input -->
         <div
           class="a-item a-input"
-          :style="computedStyleInput">
+          :style="computedStyleInput"
+        >
 
           <input
+            :id="idNameKey"
             :type="type"
             :value="type === 'radio' ? value : modelValue"
             :checked="internalChecked"
-            @input="onInput"
-            @change="onChange"
-            :id="idNameKey"
             :name="idNameKey"
             :placeholder="placeholder"
             :style="{ textAlign: inputAlign, width: '100%' }"
@@ -46,51 +52,76 @@
             :multiple="multiple"
             :disabled="disabled"
             :class="{ 'displayNone': computedFlagDisplayNone }"
-            :aria-label="placeholder" />
+            :aria-label="placeholder"
+            @input="onInput"
+            @change="onChange"
+          >
 
           <div
             v-if="type === 'checkbox'"
-            class="checkMark">
-            <span v-if="internalChecked">V</span><span v-if="!internalChecked">&nbsp;</span>
+            class="checkMark"
+          >
+            <span
+              v-if="internalChecked"
+            >V</span><span
+              v-if="!internalChecked"
+            >&nbsp;</span>
           </div>
         </div>
 
         <!-- Label Right -->
         <div
-          class="a-item label-right"
           v-if="label !== '' && !flagLabelFirst"
-          :style="computedStyleLabel">
+          class="a-item label-right"
+          :style="computedStyleLabel"
+        >
           <span>{{ label }}</span>
         </div>
       </label>
     </template>
 
-    <template v-if="!modeEdit">
-      <template v-if="type === 'text'">
+    <template
+      v-if="!modeEdit"
+    >
+      <template
+        v-if="type === 'text'"
+      >
         <a
           v-if="href"
           :href="href"
           :target="target"
-          :download="download">{{ formatter(modelValue) }}</a>
+          :download="download"
+        >{{ formatter(modelValue) }}</a>
 
         <iframe
           v-else-if="src"
           :src="src"
           frameborder="1"
           width="98%"
-          height="800px" />
+          height="800px"
+        />
 
-        <span v-else>{{ formatter(modelValue) }}</span>
+        <span
+          v-else
+        >{{ formatter(modelValue) }}</span>
       </template>
 
-      <template v-else-if="type === 'email'">
-        <a :href="`mailto:${modelValue}`">
+      <template
+        v-else-if="type === 'email'"
+      >
+        <a
+          :href="`mailto:${modelValue}`"
+        >
           {{ formatter(modelValue) }}
         </a>
       </template>
 
-      <template v-else-if="type === 'tel'">
-        <a :href="`tel:${modelValue}`">
+      <template
+        v-else-if="type === 'tel'"
+      >
+        <a
+          :href="`tel:${modelValue}`"
+        >
           {{ formatter(modelValue) }}
         </a>
       </template>
@@ -99,162 +130,166 @@
 </template>
 <script>
 export default {
-  name: "aInput",
-  emits: ["change", "update:modelValue"],
+  name:  "AInput",
   props: {
     // Common
     value: {
-      type: [String, Number, Boolean, Object],
+      type:    [String, Number, Boolean, Object],
       default: "",
     },
 
     // TYPE=RADIO ONLY: Current selected value (from parent v-model)
     modelValue: {
-      type: [String, Number, Boolean, Object],
+      type:    [String, Number, Boolean, Object],
       default: null,
     },
 
     modeEdit: {
-      type: Boolean,
+      type:    Boolean,
       default: false,
     },
 
     label: {
-      type: String,
+      type:    String,
       default: "",
     },
 
     placeholder: {
-      type: String,
+      type:    String,
       default: "",
     },
 
     type: {
-      type: String,
+      type:    String,
       default: "text",
     },
 
     required: {
-      type: Boolean,
+      type:    Boolean,
       default: false,
     },
 
     size: {
-      type: Number,
+      type:    Number,
       default: null,
     },
 
     maxLength: {
-      type: Number,
+      type:    Number,
       default: null,
     },
 
     max: {
-      type: Number,
+      type:    Number,
       default: null,
     },
 
     min: {
-      type: Number,
+      type:    Number,
       default: null,
     },
 
     tabindex: {
-      type: Number,
-      default: function () {
+      type:    Number,
+      default: function ()
+      {
         return AlinaPageGlobalAnalyzer.tabindexNext();
       },
     },
 
     disabled: {
-      type: Boolean,
+      type:    Boolean,
       default: null,
     },
 
     accept: {
-      type: String,
+      type:    String,
       default: null,
     },
 
     multiple: {
-      type: Boolean,
+      type:    Boolean,
       default: null,
     },
 
     trueValue: {
-      type: [String, Number, Boolean, Object],
+      type:    [String, Number, Boolean, Object],
       default: 1,
     },
 
     falseValue: {
-      type: [String, Number, Boolean, Object],
+      type:    [String, Number, Boolean, Object],
       default: 0,
     },
 
     //  COMPONENT SPECIAL
     formatter: {
-      type: Function,
+      type:    Function,
       default: (v) => v,
     },
 
     idNameKey: {
-      type: String,
-      default: function () {
+      type:    String,
+      default: function ()
+      {
         return AlinaPageGlobalAnalyzer.idNameKeyNext();
       },
     },
 
     componentDisplay: {
-      type: String,
+      type:    String,
       default: "inline-block",
     },
 
     labelAlign: {
-      type: String,
+      type:    String,
       default: "left",
     },
 
     inputAlign: {
-      type: String,
+      type:    String,
       default: "left",
     },
 
     labelWidth: {
-      type: String,
+      type:    String,
       default: null,
     },
 
     inputWidth: {
-      type: String,
+      type:    String,
       default: null,
     },
 
     flagLabelFirst: {
-      type: Boolean,
+      type:    Boolean,
       default: true,
     },
 
     href: {
-      type: String,
+      type:    String,
       default: null,
     },
 
     target: {
-      type: String,
+      type:    String,
       default: null,
     },
 
     download: {
-      type: String,
+      type:    String,
       default: null,
     },
 
     src: {
-      type: String,
+      type:    String,
       default: null,
     },
   },
-  data() {
+
+  emits: ["change", "update:modelValue"],
+  data()
+  {
     return {
       valueData: null,
 
@@ -310,25 +345,84 @@ export default {
     };
   },
 
+  computed: {
+    internalChecked()
+    {
+      if (this.typeRadio.includes(this.type))
+      {
+        return this.value === this.modelValue;
+      }
+
+      if (this.typeCheck.includes(this.type))
+      {
+        return this.modelValue === this.trueValue;
+      }
+
+      return null;
+    },
+
+    computedFlagDisplayNone()
+    {
+      return this.type === "file";
+    },
+
+    computedStyleLabel()
+    {
+      const style = {};
+
+      if (this.labelWidth)
+      {
+        style["flex"]  = "none";
+        style["width"] = this.labelWidth;
+      }
+
+      if (this.labelAlign)
+      {
+        style["text-align"] = this.labelAlign;
+      }
+
+      return style;
+    },
+
+    computedStyleInput()
+    {
+      const style = {};
+
+      if (this.inputWidth)
+      {
+        style["flex"]  = "none";
+        style["width"] = this.inputWidth;
+      }
+
+      return style;
+    },
+  },
+
   methods: {
-    onInput(event) {
-      if (this.typeText.includes(this.type)) {
+    onInput(event)
+    {
+      if (this.typeText.includes(this.type))
+      {
         return this.alinaEmit(event);
       }
     },
 
-    onChange(event) {
+    onChange(event)
+    {
       if (
         this.typeFile.includes(this.type) ||
         this.typeCheck.includes(this.type) ||
         this.typeRadio.includes(this.type)
-      ) {
+      )
+      {
         return this.alinaEmit(event);
       }
     },
 
-    alinaEmit(event) {
-      switch (this.type) {
+    alinaEmit(event)
+    {
+      switch (this.type)
+      {
         case "submit":
         case "reset":
         case "button":
@@ -348,7 +442,8 @@ export default {
           this.$emit("change", this.valueData);
           break;
         case "file":
-          if (event.target.files.length > 0) {
+          if (event.target.files.length > 0)
+          {
             this.valueData = Array.from(event.target.files);
             this.$emit("update:modelValue", this.valueData);
             this.$emit("change", this.valueData);
@@ -361,48 +456,6 @@ export default {
       }
 
       return this;
-    },
-  },
-
-  computed: {
-    internalChecked() {
-      if (this.typeRadio.includes(this.type)) {
-        return this.value === this.modelValue;
-      }
-      if (this.typeCheck.includes(this.type)) {
-        return this.modelValue === this.trueValue;
-      }
-      return null;
-    },
-
-    computedFlagDisplayNone() {
-      return this.type === "file";
-    },
-
-    computedStyleLabel() {
-      const style = {};
-
-      if (this.labelWidth) {
-        style["flex"] = "none";
-        style["width"] = this.labelWidth;
-      }
-
-      if (this.labelAlign) {
-        style["text-align"] = this.labelAlign;
-      }
-
-      return style;
-    },
-
-    computedStyleInput() {
-      const style = {};
-
-      if (this.inputWidth) {
-        style["flex"] = "none";
-        style["width"] = this.inputWidth;
-      }
-
-      return style;
     },
   },
 };

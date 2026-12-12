@@ -1,17 +1,35 @@
 <template>
-  <span class="tale-reactions text-nowrap">
-    <button type="button" class="btn btn-lg tale-reaction-button tale-reaction-positive"
-            :class="{'is-active': dCurrentUserReaction === 1}" :aria-pressed="dCurrentUserReaction === 1"
-            @click="onReaction(1)">+</button>
-    <button type="button" class="btn btn-lg btn-a tale-reaction-count tale-reaction-positive"
-            :class="{'has-reactions': dAmountLikes > 0}" @click="ajaGetFeed">
+  <span
+    class="tale-reactions text-nowrap"
+  >
+    <button
+      type="button"
+      class="btn btn-lg tale-reaction-button tale-reaction-positive"
+      :class="{'is-active': dCurrentUserReaction === 1}"
+      :aria-pressed="dCurrentUserReaction === 1"
+      @click="onReaction(1)"
+    >+</button>
+    <button
+      type="button"
+      class="btn btn-lg btn-a tale-reaction-count tale-reaction-positive"
+      :class="{'has-reactions': dAmountLikes > 0}"
+      @click="ajaGetFeed"
+    >
       {{ dAmountLikes }}
     </button>
-    <button type="button" class="btn btn-lg tale-reaction-button tale-reaction-negative"
-            :class="{'is-active': dCurrentUserReaction === -1}" :aria-pressed="dCurrentUserReaction === -1"
-            @click="onReaction(-1)">−</button>
-    <button type="button" class="btn btn-lg btn-a tale-reaction-count tale-reaction-negative"
-            :class="{'has-reactions': dAmountDislikes > 0}" @click="ajaGetFeed">
+    <button
+      type="button"
+      class="btn btn-lg tale-reaction-button tale-reaction-negative"
+      :class="{'is-active': dCurrentUserReaction === -1}"
+      :aria-pressed="dCurrentUserReaction === -1"
+      @click="onReaction(-1)"
+    >−</button>
+    <button
+      type="button"
+      class="btn btn-lg btn-a tale-reaction-count tale-reaction-negative"
+      :class="{'has-reactions': dAmountDislikes > 0}"
+      @click="ajaGetFeed"
+    >
       {{ dAmountDislikes }}
     </button>
 
@@ -23,24 +41,62 @@
       title="Reactions"
       :ok-only="true"
     >
-      <table class="tale-reaction-table">
+      <table
+        class="tale-reaction-table"
+      >
         <thead><tr><th>+</th><th>−</th></tr></thead>
         <tbody><tr>
           <td>
-            <router-link v-for="item in positiveFeed" :key="item.id" :to="`/auth/profile/${item.user_id}`" class="tale-reaction-person">
-              <img v-if="item.from_emblem" :src="item.from_emblem" :alt="item.from_firstname" class="a-circle tale-reaction-avatar" />
-              <img v-else src="@/assets/anarki.png" class="a-circle tale-reaction-avatar" alt="" />
+            <router-link
+              v-for="item in positiveFeed"
+              :key="item.id"
+              :to="`/auth/profile/${item.user_id}`"
+              class="tale-reaction-person"
+            >
+              <img
+                v-if="item.from_emblem"
+                :src="item.from_emblem"
+                :alt="item.from_firstname"
+                class="a-circle tale-reaction-avatar"
+              >
+              <img
+                v-else
+                src="@/assets/anarki.png"
+                class="a-circle tale-reaction-avatar"
+                alt=""
+              >
               <span>{{ UtilsStr.fullName(item.from_firstname, item.from_lastname, item.user_id) }}</span>
             </router-link>
-            <span v-if="!positiveFeed.length" class="tale-reaction-empty">—</span>
+            <span
+              v-if="!positiveFeed.length"
+              class="tale-reaction-empty"
+            >—</span>
           </td>
           <td>
-            <router-link v-for="item in negativeFeed" :key="item.id" :to="`/auth/profile/${item.user_id}`" class="tale-reaction-person">
-              <img v-if="item.from_emblem" :src="item.from_emblem" :alt="item.from_firstname" class="a-circle tale-reaction-avatar" />
-              <img v-else src="@/assets/anarki.png" class="a-circle tale-reaction-avatar" alt="" />
+            <router-link
+              v-for="item in negativeFeed"
+              :key="item.id"
+              :to="`/auth/profile/${item.user_id}`"
+              class="tale-reaction-person"
+            >
+              <img
+                v-if="item.from_emblem"
+                :src="item.from_emblem"
+                :alt="item.from_firstname"
+                class="a-circle tale-reaction-avatar"
+              >
+              <img
+                v-else
+                src="@/assets/anarki.png"
+                class="a-circle tale-reaction-avatar"
+                alt=""
+              >
               <span>{{ UtilsStr.fullName(item.from_firstname, item.from_lastname, item.user_id) }}</span>
             </router-link>
-            <span v-if="!negativeFeed.length" class="tale-reaction-empty">—</span>
+            <span
+              v-if="!negativeFeed.length"
+              class="tale-reaction-empty"
+            >—</span>
           </td>
         </tr></tbody>
       </table>
@@ -50,155 +106,197 @@
         :rowsTotal="parseInt(feedPagination.rowsTotal)"
         :pagesTotal="parseInt(feedPagination.pagesTotal)"
         :onClickPage="pageChange"
-      ></Paginator>
+      />
     </b-modal>
   </span>
 </template>
 
 <script>
 import CurrentUser from "@/services/CurrentUser";
-import ConfigApi from "@/configs/ConfigApi";
-import AjaxAlina from "@/services/AjaxAlina";
-import Paginator from "@/components/elements/form/Paginator";
-import UtilsStr from "@/Utils/UtilsStr.js";
+import ConfigApi   from "@/configs/ConfigApi";
+import AjaxAlina   from "@/services/AjaxAlina";
+import Paginator   from "@/components/elements/form/Paginator";
+import UtilsStr    from "@/Utils/UtilsStr.js";
 
 export default {
-  name: "Like",
+  name:       "Like",
   components: {
     Paginator,
   },
+
   props: {
     pAmountLikes: {
-      type: [Number, String],
+      type:    [Number, String],
       default: 0,
     },
+
     pCurrentUserLiked: {
-      type: [Number, String],
+      type:    [Number, String],
       default: 0,
     },
+
     pAmountDislikes: {
-      type: [Number, String],
+      type:    [Number, String],
       default: 0,
     },
+
     pCurrentUserDisliked: {
-      type: [Number, String],
+      type:    [Number, String],
       default: 0,
     },
+
     ref_table: {
-      type: String,
+      type:    String,
       default: "tale",
     },
+
     ref_id: {
-      type: Number,
+      type:    Number,
       default: 0,
     },
   },
-  data() {
+
+  data()
+  {
     return {
       UtilsStr,
       options: {
         urlLike: `${ConfigApi.url_base}/like/process`,
         urlFeed: `${ConfigApi.url_base}/like/selectlist`,
       },
-      CU: CurrentUser.obj(),
-      feed: [],
+
+      CU:             CurrentUser.obj(),
+      feed:           [],
       feedPagination: {
         pageCurrentNumber: 1,
-        pageSize: 10,
-        rowsTotal: 0,
-        pagesTotal: 0,
+        pageSize:          10,
+        rowsTotal:         0,
+        pagesTotal:        0,
       },
-      flagModalShown: false,
+
+      flagModalShown:       false,
       // #####
-      dCurrentUserLiked: 0,
-      dAmountLikes: 0,
-      dAmountDislikes: 0,
+      dCurrentUserLiked:    0,
+      dAmountLikes:         0,
+      dAmountDislikes:      0,
       dCurrentUserReaction: 0,
     };
   },
+
   computed: {
-    modalId() {
+    modalId()
+    {
       return `like-${this.ref_table}-${this.ref_id}`;
     },
-    positiveFeed() {
+
+    positiveFeed()
+    {
       return this.feed.filter(item => Number(item.val) === 1);
     },
-    negativeFeed() {
+
+    negativeFeed()
+    {
       return this.feed.filter(item => Number(item.val) === -1);
     },
   },
-  mounted() {
-    this.dCurrentUserLiked = this.pCurrentUserLiked;
-    this.dAmountLikes = this.pAmountLikes;
-    this.dAmountDislikes = this.pAmountDislikes;
-    this.dCurrentUserReaction = Number(this.pCurrentUserDisliked) ? -1 : (Number(this.pCurrentUserLiked) ? 1 : 0);
-  },
+
   watch: {
-    pAmountLikes() {
+    pAmountLikes()
+    {
       this.dAmountLikes = this.pAmountLikes;
     },
-    pCurrentUserLiked() {
+
+    pCurrentUserLiked()
+    {
       this.dCurrentUserLiked = this.pCurrentUserLiked;
       this.syncCurrentReaction();
     },
-    pAmountDislikes() {
+
+    pAmountDislikes()
+    {
       this.dAmountDislikes = this.pAmountDislikes;
     },
-    pCurrentUserDisliked() {
+
+    pCurrentUserDisliked()
+    {
       this.syncCurrentReaction();
     },
   },
+
+  mounted()
+  {
+    this.dCurrentUserLiked    = this.pCurrentUserLiked;
+    this.dAmountLikes         = this.pAmountLikes;
+    this.dAmountDislikes      = this.pAmountDislikes;
+    this.dCurrentUserReaction = Number(this.pCurrentUserDisliked) ? -1 : (Number(this.pCurrentUserLiked) ? 1 : 0);
+  },
+
   methods: {
-    syncCurrentReaction() {
+    syncCurrentReaction()
+    {
       this.dCurrentUserReaction = Number(this.pCurrentUserDisliked) ? -1 : (Number(this.pCurrentUserLiked) ? 1 : 0);
     },
-    onReaction(val) {
-      if (!this.CU.isLoggedIn()) {
+
+    onReaction(val)
+    {
+      if (!this.CU.isLoggedIn())
+      {
         alert("Only logged-in users are allowed to react :-)");
         return;
       }
+
       const o = {
         ref_table: this.ref_table,
-        ref_id: this.ref_id,
+        ref_id:    this.ref_id,
         val,
-        form_id: "actionProcess",
+        form_id:   "actionProcess",
       };
       AjaxAlina.newInst({
-        method: "POST",
-        url: this.options.urlLike,
+        method:     "POST",
+        url:        this.options.urlLike,
         postParams: o,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
-            this.dAmountLikes = aja.respBody.data.AmountLikes;
-            this.dAmountDislikes = aja.respBody.data.AmountDislikes;
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
+            this.dAmountLikes         = aja.respBody.data.AmountLikes;
+            this.dAmountDislikes      = aja.respBody.data.AmountDislikes;
             this.dCurrentUserReaction = Number(aja.respBody.data.CurrentUserReaction);
-            this.dCurrentUserLiked = this.dCurrentUserReaction === 1 ? 1 : 0;
+            this.dCurrentUserLiked    = this.dCurrentUserReaction === 1 ? 1 : 0;
           }
         },
       }).go();
     },
-    ajaGetFeed() {
-      if (Number(this.dAmountLikes) + Number(this.dAmountDislikes) < 1) {
+
+    ajaGetFeed()
+    {
+      if (Number(this.dAmountLikes) + Number(this.dAmountDislikes) < 1)
+      {
         return;
       }
-      const ps = this.feedPagination.pageSize;
-      const pn = this.feedPagination.pageCurrentNumber;
+
+      const ps        = this.feedPagination.pageSize;
+      const pn        = this.feedPagination.pageCurrentNumber;
       const ref_table = this.ref_table;
-      const ref_id = this.ref_id;
+      const ref_id    = this.ref_id;
       AjaxAlina.newInst({
         method: "GET",
-        url: `${this.options.urlFeed}/${ps}/${pn}/${ref_table}/${ref_id}`,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
-            this.feed = aja.respBody.data;
+        url:    `${this.options.urlFeed}/${ps}/${pn}/${ref_table}/${ref_id}`,
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
+            this.feed           = aja.respBody.data;
             this.feedPagination = aja.respBody.meta.lk;
             this.flagModalShown = true;
           }
         },
       }).go();
     },
-    pageChange(pageSize, pageCurrentNumber) {
-      this.feedPagination.pageSize = pageSize;
+
+    pageChange(pageSize, pageCurrentNumber)
+    {
+      this.feedPagination.pageSize          = pageSize;
       this.feedPagination.pageCurrentNumber = pageCurrentNumber;
       this.ajaGetFeed();
     },

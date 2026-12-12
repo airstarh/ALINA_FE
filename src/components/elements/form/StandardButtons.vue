@@ -1,27 +1,34 @@
 <template>
-  <div class="StandardButtons">
-
+  <div
+    class="StandardButtons"
+  >
     <a
-      @click="() => { this.$router.go() }"
-      class="btn btn-a">{{ $t(resetTxt) }}</a>
+      class="btn btn-a"
+      @click="() => { $router.go() }"
+    >{{ $t(resetTxt) }}</a>
 
     <button
-      @click="event => { return this.onGo(event); }"
       type="button"
-      class="btn btn-a">{{ $t(submitTxt) }}
-      <slot name="submitSuffix"></slot>
+      class="btn btn-a"
+      @click="event => { return onGo(event); }"
+    >
+      {{ $t(submitTxt) }}
+      <slot
+        name="submitSuffix"
+      />
     </button>
   </div>
 </template>
 
 <script>
 export default {
-  name: "StandardButtons",
+  name:  "StandardButtons",
   props: {
-    onGo: Function,
+    onGo:      Function,
     submitTxt: {
       default: "i_ok"
     },
+
     resetTxt: {
       default: "i_undo"
     },
