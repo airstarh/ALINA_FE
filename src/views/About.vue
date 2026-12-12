@@ -853,7 +853,7 @@ import BorgEditor                           from "@/components/_elements/BorgEdi
 import CurrentUser                          from "@/services/CurrentUser";
 import UtilsStr                             from "@/Utils/UtilsStr";
 import AlinaTableJson                       from "@/components/_widget/AlinaTableJson/index.vue";
-import AlinaFileUploader                    from "@/components/_elements/form/AlinaFileUploader.vue";
+import AlinaFileUploader                    from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
 import aInput                               from "@/components/_elements/form/aInput.vue";
 import aSelect                              from "@/components/_elements/form/aSelect.vue";
 
