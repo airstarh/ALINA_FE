@@ -175,7 +175,7 @@ import UtilsObject     from "@/Utils/UtilsObject";
 import UtilsStr        from "@/Utils/UtilsStr";
 import UtilsDate       from "../../Utils/UtilsDate";
 import BorgEditor      from "@/components/_elements/BorgEditor/index.vue";
-import UserAdminBlock  from "@/components/auth/UserAdminBlock.vue";
+import UserAdminBlock  from "@/components/_elements/UserAdminBlock.vue";
 import {
   createProfileSessionKey,
   readSessionState,
