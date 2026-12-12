@@ -140,15 +140,8 @@ import aInput    from "@/components/elements/form/aInput.vue";
 export default {
   name: "AlinaDatePicker",
 
-  emits: ['update:modelValue'],
-  created()
-  {
-    this.valueToDateObj();
-  },
-
-  updated()
-  {
-    this.valueToDateObj();
+  components: {
+    aInput
   },
 
   props: {
@@ -185,6 +178,8 @@ export default {
     }
   },
 
+  emits: ['update:modelValue'],
+
   data()
   {
     return {
@@ -198,6 +193,34 @@ export default {
       valueData: 0,
       UtilsDate,
     }
+  },
+
+  computed: {
+
+  },
+
+  watch: {
+    year() { this.onChangeDate() },
+
+    month() { this.onChangeDate() },
+
+    day() { this.onChangeDate() },
+
+    hour() { this.onChangeDate() },
+
+    min() { this.onChangeDate() },
+
+    sec() { this.onChangeDate() },
+  },
+
+  created()
+  {
+    this.valueToDateObj();
+  },
+
+  updated()
+  {
+    this.valueToDateObj();
   },
 
   methods: {
@@ -260,28 +283,6 @@ export default {
           return this.UtilsDate.fromUnixToDateTime(value);
       }
     }
-  },
-
-  computed: {
-
-  },
-
-  watch: {
-    year() { this.onChangeDate() },
-
-    month() { this.onChangeDate() },
-
-    day() { this.onChangeDate() },
-
-    hour() { this.onChangeDate() },
-
-    min() { this.onChangeDate() },
-
-    sec() { this.onChangeDate() },
-  },
-
-  components: {
-    aInput
   }
 };
 </script>
