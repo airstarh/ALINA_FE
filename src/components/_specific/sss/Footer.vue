@@ -1,6 +1,10 @@
 <template>
-  <div class="row g-0 mt-5 alina-form p-5">
-    <div class="col">
+  <div
+    class="row g-0 mt-5 alina-form p-5"
+  >
+    <div
+      class="col"
+    >
       Здесь люди просто тусят.
 
       Коллектив индивидуалистов.
@@ -18,7 +22,9 @@
       <br>
       Муза куража: Slimrut
       <br>
-      Ведущий проекта: <a href="https://voronezh.hh.ru/resume/6750c5ecff09d5137c0039ed1f7377696c6468">Всеволод Азовский</a>
+      Ведущий проекта: <a
+        href="https://voronezh.hh.ru/resume/6750c5ecff09d5137c0039ed1f7377696c6468"
+      >Всеволод Азовский</a>
       <br>
     </div>
   </div>
@@ -27,9 +33,11 @@
 <script>
 export default {
   name: "Footer",
-  data() {
+  data() 
+  {
     return {}
   },
+
   methods: {}
 };
 </script>

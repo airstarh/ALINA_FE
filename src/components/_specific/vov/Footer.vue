@@ -1,7 +1,12 @@
 <template>
-  <div class="mt-5 alina-form p-5">
+  <div
+    class="mt-5 alina-form p-5"
+  >
     Мемориальный комплекс "Осетровский плацдарм"
-    <a href="https://oixm.ru/" target="_blank">
+    <a
+      href="https://oixm.ru/"
+      target="_blank"
+    >
       Острогожского историко-художественного музея им. И.Н. Крамского
     </a>
     <br>
@@ -12,9 +17,11 @@
 <script>
 export default {
   name: "Footer",
-  data() {
+  data() 
+  {
     return {}
   },
+
   methods: {}
 };
 </script>

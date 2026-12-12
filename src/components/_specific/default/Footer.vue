@@ -1,6 +1,10 @@
 <template>
-  <div class="row g-0 mt-5 alina-form p-5">
-    <div class="col">
+  <div
+    class="row g-0 mt-5 alina-form p-5"
+  >
+    <div
+      class="col"
+    >
       (c) default
     </div>
   </div>
@@ -9,9 +13,11 @@
 <script>
 export default {
   name: "Footer",
-  data() {
+  data() 
+  {
     return {}
   },
+
   methods: {}
 };
 </script>

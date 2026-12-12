@@ -79,8 +79,8 @@ export class FileUploadNavigationLock
   constructor({router,message,windowObject=window,alertFunction=alert})
   {
     this.router=router;this.message=message;this.window=windowObject;this.alert =alertFunction;
-    this.beforeUnload                                                           =(event)=>{event.preventDefault();event.returnValue='';};
-    this.captureClick                                                           =(event)=>{if(event.target?.closest?.('a[href]')){event.preventDefault();event.stopImmediatePropagation();this.alert(this.message);}};
+    this.beforeUnload =(event)=>{event.preventDefault();event.returnValue='';};
+    this.captureClick =(event)=>{if(event.target?.closest?.('a[href]')){event.preventDefault();event.stopImmediatePropagation();this.alert(this.message);}};
   }
   start()
   {

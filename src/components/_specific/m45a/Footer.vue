@@ -1,6 +1,10 @@
 <template>
-  <div class="row g-0 mt-5 alina-form p-5">
-    <div class="col">
+  <div
+    class="row g-0 mt-5 alina-form p-5"
+  >
+    <div
+      class="col"
+    >
       <h3>
         Официальнй сайт TCH "ТСЖ Миронова 45А"
       </h3>
@@ -15,9 +19,11 @@
 <script>
 export default {
   name: "Footer",
-  data() {
+  data() 
+  {
     return {}
   },
+
   methods: {}
 };
 </script>

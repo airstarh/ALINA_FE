@@ -1,71 +1,197 @@
 <template>
-  <section v-if="compact" class="chat-room-sidebar-section">
-    <div class="chat-sidebar-title">
+  <section
+    v-if="compact"
+    class="chat-room-sidebar-section"
+  >
+    <div
+      class="chat-sidebar-title"
+    >
       <h2>{{ title }}</h2><span>{{ rows.length }}</span>
     </div>
-    <slot name="after-title" />
-    <p v-if="!rows.length" class="chat-muted">{{ $t('No chats found.') }}</p>
-    <ul v-else class="chat-room-sidebar-list">
-      <li v-for="room in rows" :key="room.id" class="chat-room-sidebar-item" :class="{'is-mentioned': mentionIsUnread(room), 'is-current': room.channel === currentChannel}">
-        <div v-if="canPin || canDelete" class="chat-room-actions">
-          <button v-if="canPin" type="button" class="chat-button chat-room-pin" :class="{'is-active': room.isPinned}"
-                  :title="$t(room.isPinned ? 'Unpin chat' : 'Pin chat')" :aria-label="`${$t(room.isPinned ? 'Unpin chat' : 'Pin chat')}: ${room.chatName}`"
-                  :aria-pressed="room.isPinned" @click="$emit('pin', room)">{{ $t(room.isPinned ? 'i_unpin' : 'i_pin') }}</button>
-          <button v-if="canDelete" type="button" class="chat-button chat-kick"
-                  :title="$t('Delete chat')" :aria-label="`${$t('Delete chat')}: ${room.chatName}`"
-                  @click="$emit('delete', room)">×</button>
+    <slot
+      name="after-title"
+    />
+    <p
+      v-if="!rows.length"
+      class="chat-muted"
+    >
+      {{ $t('No chats found.') }}
+    </p>
+    <ul
+      v-else
+      class="chat-room-sidebar-list"
+    >
+      <li
+        v-for="room in rows"
+        :key="room.id"
+        class="chat-room-sidebar-item"
+        :class="{'is-mentioned': mentionIsUnread(room), 'is-current': room.channel === currentChannel}"
+      >
+        <div
+          v-if="canPin || canDelete"
+          class="chat-room-actions"
+        >
+          <button
+            v-if="canPin"
+            type="button"
+            class="chat-button chat-room-pin"
+            :class="{'is-active': room.isPinned}"
+            :title="$t(room.isPinned ? 'Unpin chat' : 'Pin chat')"
+            :aria-label="`${$t(room.isPinned ? 'Unpin chat' : 'Pin chat')}: ${room.chatName}`"
+            :aria-pressed="room.isPinned"
+            @click="$emit('pin', room)"
+          >
+            {{ $t(room.isPinned ? 'i_unpin' : 'i_pin') }}
+          </button>
+          <button
+            v-if="canDelete"
+            type="button"
+            class="chat-button chat-kick"
+            :title="$t('Delete chat')"
+            :aria-label="`${$t('Delete chat')}: ${room.chatName}`"
+            @click="$emit('delete', room)"
+          >
+            ×
+          </button>
         </div>
-        <div class="chat-room-sidebar-details">
-          <a :href="roomHref(room.channel)" class="chat-room-sidebar-name">{{ room.chatName }}</a>
-          <span class="chat-room-sidebar-status">
-            <span v-if="room.latestMessageAt">{{ formatDate(room.latestMessageAt) }} · </span>
+        <div
+          class="chat-room-sidebar-details"
+        >
+          <a
+            :href="roomHref(room.channel)"
+            class="chat-room-sidebar-name"
+          >{{ room.chatName }}</a>
+          <span
+            class="chat-room-sidebar-status"
+          >
+            <span
+              v-if="room.latestMessageAt"
+            >{{ formatDate(room.latestMessageAt) }} · </span>
             {{ $t('i_chat') }} {{ formatMessageCount(room.messageCount) }} · {{ $t('i_people') }} {{ room.participantCount }}
           </span>
         </div>
       </li>
     </ul>
   </section>
-  <section v-else class="chat-list mt-5 mb-5">
-    <h2 class="mb-5">{{ title }} ({{ rows.length }})</h2>
-    <div class="table-responsive">
-      <table class=" table-dark">
+  <section
+    v-else
+    class="chat-list mt-5 mb-5"
+  >
+    <h2
+      class="mb-5"
+    >
+      {{ title }} ({{ rows.length }})
+    </h2>
+    <div
+      class="table-responsive"
+    >
+      <table
+        class=" table-dark"
+      >
         <tbody>
-          <template v-for="(room, index) in rows" :key="room.id">
-            <tr v-if="canPin || canDelete" class="chat-room-table-row" :class="{'is-current': room.channel === currentChannel}">
-              <td rowspan="3" class="align-middle">
-                <div class="chat-number">{{ offset + index + 1 }}</div>
+          <template
+            v-for="(room, index) in rows"
+            :key="room.id"
+          >
+            <tr
+              v-if="canPin || canDelete"
+              class="chat-room-table-row"
+              :class="{'is-current': room.channel === currentChannel}"
+            >
+              <td
+                rowspan="3"
+                class="align-middle"
+              >
+                <div
+                  class="chat-number"
+                >
+                  {{ offset + index + 1 }}
+                </div>
               </td>
-              <td :colspan="1 + Number(canPin) + Number(canDelete)">
-                <div v-if="canPin || canDelete" class="chat-room-actions">
-                  <button v-if="canPin" type="button" class="btn btn-sm chat-room-pin" :class="{'is-active': room.isPinned}" @click="$emit('pin', room)">{{ $t(room.isPinned ? 'i_unpin' : 'i_pin') }}</button>
-                  <button v-if="canDelete" type="button" class="btn btn-danger btn-sm" @click="$emit('delete', room)">X</button>
+              <td
+                :colspan="1 + Number(canPin) + Number(canDelete)"
+              >
+                <div
+                  v-if="canPin || canDelete"
+                  class="chat-room-actions"
+                >
+                  <button
+                    v-if="canPin"
+                    type="button"
+                    class="btn btn-sm chat-room-pin"
+                    :class="{'is-active': room.isPinned}"
+                    @click="$emit('pin', room)"
+                  >
+                    {{ $t(room.isPinned ? 'i_unpin' : 'i_pin') }}
+                  </button>
+                  <button
+                    v-if="canDelete"
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    @click="$emit('delete', room)"
+                  >
+                    X
+                  </button>
                 </div>
               </td>
             </tr>
-            <tr class="chat-room-table-row" :class="{'is-current': room.channel === currentChannel}">
-              <td v-if="!canPin && !canDelete" rowspan="2" class="align-middle">
-                <div class="chat-number">{{ offset + index + 1 }}</div>
+            <tr
+              class="chat-room-table-row"
+              :class="{'is-current': room.channel === currentChannel}"
+            >
+              <td
+                v-if="!canPin && !canDelete"
+                rowspan="2"
+                class="align-middle"
+              >
+                <div
+                  class="chat-number"
+                >
+                  {{ offset + index + 1 }}
+                </div>
               </td>
-              <td :colspan="1 + Number(canPin) + Number(canDelete)">
-                <h3 class="h-chat-name">
-                  <a :href="roomHref(room.channel)">{{ room.chatName }}</a>
+              <td
+                :colspan="1 + Number(canPin) + Number(canDelete)"
+              >
+                <h3
+                  class="h-chat-name"
+                >
+                  <a
+                    :href="roomHref(room.channel)"
+                  >{{ room.chatName }}</a>
                   ({{ $t('i_chat') }} {{ formatMessageCount(room.messageCount) }} · {{ $t('i_people') }} {{ room.participantCount }})
                 </h3>
               </td>
             </tr>
-            <tr class="chat-room-table-row" :class="{'is-current': room.channel === currentChannel}">
-              <td :colspan="1 + Number(canPin) + Number(canDelete)" class="text-nowrap">🕒 {{ formatDate(room.latestMessageAt) }}</td>
+            <tr
+              class="chat-room-table-row"
+              :class="{'is-current': room.channel === currentChannel}"
+            >
+              <td
+                :colspan="1 + Number(canPin) + Number(canDelete)"
+                class="text-nowrap"
+              >
+                🕒 {{ formatDate(room.latestMessageAt) }}
+              </td>
             </tr>
             <tr>
               <td>
-                <div class="mb-5"></div>
+                <div
+                  class="mb-5"
+                />
               </td>
             </tr>
           </template>
-          <tr v-if="!rows.length">
-            <td :colspan="2 + Number(canPin) + Number(canDelete)" class="text-center text-secondary">{{ $t('No chats found.') }}</td>
+          <tr
+            v-if="!rows.length"
+          >
+            <td
+              :colspan="2 + Number(canPin) + Number(canDelete)"
+              class="text-center text-secondary"
+            >
+              {{ $t('No chats found.') }}
+            </td>
           </tr>
-
         </tbody>
       </table>
     </div>
@@ -73,48 +199,59 @@
 </template>
 
 <script setup>
-import {computed, ref, watch} from 'vue';
-import { useRouter } from 'vue-router';
-import UtilsDate from '@/Utils/UtilsDate';
-import {prioritizeCurrentRoom} from '@/components/Chat/chatRoomDirectory.js';
+import {computed, ref, watch}                                                                                from 'vue';
+import { useRouter }                                                                                         from 'vue-router';
+import UtilsDate                                                                                             from '@/Utils/UtilsDate';
+import {prioritizeCurrentRoom}                                                                               from '@/components/Chat/chatRoomDirectory.js';
 import {acknowledgeRoomMention, isRoomMentionUnread, loadRoomMentionAcknowledgements, prioritizeUnreadRooms} from '@/components/Chat/chatRoomMentions.js';
 
 const props = defineProps({
   title: { type: String, required: true },
+
   section: { type: Object, required: true },
-  canDelete: Boolean,
-  canPin: Boolean,
-  compact: Boolean,
+
+  canDelete:      Boolean,
+  canPin:         Boolean,
+  compact:        Boolean,
   currentChannel: {type: String, default: ''},
 });
 defineEmits(['delete', 'pin']);
-const router = useRouter();
+const router       = useRouter();
 const seenMentions = ref(loadRoomMentionAcknowledgements(window.sessionStorage));
-const rows = computed(() => {
+const rows         = computed(() => 
+{
   const prioritized = prioritizeUnreadRooms(
     prioritizeCurrentRoom(props.section?.rows, props.currentChannel),
     seenMentions.value,
   );
   return [...prioritized.filter(room => room.isPinned), ...prioritized.filter(room => !room.isPinned)];
 });
-watch([rows, () => props.currentChannel], ([currentRows, currentChannel]) => {
+watch([rows, () => props.currentChannel], ([currentRows, currentChannel]) => 
+{
   const currentRoom = currentRows.find(room => room.channel === currentChannel);
+
   if (currentRoom) seenMentions.value = acknowledgeRoomMention(seenMentions.value, currentRoom, window.sessionStorage);
 }, {immediate: true});
-function mentionIsUnread(room) {
+function mentionIsUnread(room) 
+{
   return isRoomMentionUnread(room, seenMentions.value[room.channel]);
 }
+
 const offset = computed(() => Number(props.section?.offset) || 0);
-function formatDate(timestamp) {
+function formatDate(timestamp) 
+{
   return timestamp === null || timestamp === undefined
     ? ''
     : UtilsDate.dateObjFormat(new Date(Number(timestamp)), 'yyyy-MM-dd HH:mm');
 }
-function formatMessageCount(count) {
+
+function formatMessageCount(count) 
+{
   return Number(count) > 5000 ? '5000+' : Number(count) || 0;
 }
 
-function roomHref(channel) {
+function roomHref(channel) 
+{
   return router.resolve({ path: '/chat', query: { channel } }).href;
 }
 </script>

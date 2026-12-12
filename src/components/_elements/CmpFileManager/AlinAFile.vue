@@ -1,10 +1,10 @@
 <template>
   <div
     :class="['alina-file', pFileJson.fType, displayMode]"
->
+  >
     <div
       class="icon"
->
+    >
       <video
         v-if="UtilsFS.typeVideo === pFileJson.fType"
         :src="fileUrl"
@@ -57,7 +57,7 @@
     <div
       v-if="showCaption"
       class="text wrap-extreme"
->
+    >
       <a
         :href="fileUrl"
         :title="pFileJson.name_human"
@@ -70,37 +70,37 @@
       </a>
       <span
         class="file-meta"
->
+      >
         <small
           v-if="fileSize"
           class="file-size"
->{{ fileSize }}</small>
+        >{{ fileSize }}</small>
         <button
           type="button"
           class="file-copy-button"
           :title="$t('Copy URL')"
           :aria-label="$t('Copy URL')"
           @click="copyFileUrl"
->
+        >
           {{ $t(copied ? 'i_ok' : 'i_copy') }}
         </button>
         <slot
           name="meta-actions"
-/>
+        />
       </span>
       <router-link
         v-if="pFileJson.source_path"
         :to="pFileJson.source_path"
         class="file-source-link"
->
+      >
         {{ sourceLabel }}
       </router-link>
       <span
         v-else-if="pFileJson.source_type"
         class="file-source-link"
->{{ sourceLabel }}</span>
+      >{{ sourceLabel }}</span>
     </div>
-</div>
+  </div>
 </template>
 
 <script>

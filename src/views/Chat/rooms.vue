@@ -1,10 +1,24 @@
 <template>
-  <main class="container chat-rooms-page">
-    <header class="mb-4">
-      <h1 class="mb-3">{{ $t('Chat rooms') }}</h1>
+  <main
+    class="container chat-rooms-page"
+  >
+    <header
+      class="mb-4"
+    >
+      <h1
+        class="mb-3"
+      >
+        {{ $t('Chat rooms') }}
+      </h1>
     </header>
-    <ChatRoomCreateForm class="mb-4" />
-    <div class="mb-5">&nbsp;</div>
+    <ChatRoomCreateForm
+      class="mb-4"
+    />
+    <div
+      class="mb-5"
+    >
+&nbsp;
+    </div>
     <ChatRoomsDirectory />
   </main>
 </template>

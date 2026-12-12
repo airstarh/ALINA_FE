@@ -1,3 +1,4 @@
-export function nextChatSidebar(current, requested) {
+export function nextChatSidebar(current, requested) 
+{
   return current === requested ? '' : requested;
 }

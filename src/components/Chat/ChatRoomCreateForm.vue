@@ -1,28 +1,59 @@
 <template>
-  <form v-if="user.attributes.id" class="chat-room-create" :class="{'is-compact': compact}" @submit.prevent="createChatRoom">
-    <label :for="inputId" :class="compact ? 'visually-hidden' : 'form-label'">{{ $t('Create my chat:') }}</label>
-    <div class="input-group">
-      <span class="input-group-text" aria-hidden="true"><i class="bi bi-chat-square-text"></i></span>
-      <input :id="inputId" v-model="newChatName" type="text" class="form-control" maxlength="200" required
-             :placeholder="$t('Create my chat:')" :aria-label="$t('Create my chat:')" />
-      <button type="submit" class="btn btn-primary" :aria-label="$t('Create my chat:')">→</button>
+  <form
+    v-if="user.attributes.id"
+    class="chat-room-create"
+    :class="{'is-compact': compact}"
+    @submit.prevent="createChatRoom"
+  >
+    <label
+      :for="inputId"
+      :class="compact ? 'visually-hidden' : 'form-label'"
+    >{{ $t('Create my chat:') }}</label>
+    <div
+      class="input-group"
+    >
+      <span
+        class="input-group-text"
+        aria-hidden="true"
+      ><i
+        class="bi bi-chat-square-text"
+      /></span>
+      <input
+        :id="inputId"
+        v-model="newChatName"
+        type="text"
+        class="form-control"
+        maxlength="200"
+        required
+        :placeholder="$t('Create my chat:')"
+        :aria-label="$t('Create my chat:')"
+      >
+      <button
+        type="submit"
+        class="btn btn-primary"
+        :aria-label="$t('Create my chat:')"
+      >
+        →
+      </button>
     </div>
   </form>
 </template>
 <script setup>
-import {ref, useId} from 'vue';
-import {useRouter} from 'vue-router';
-import CurrentUser from '@/services/CurrentUser';
+import {ref, useId}           from 'vue';
+import {useRouter}            from 'vue-router';
+import CurrentUser            from '@/services/CurrentUser';
 import {createChatRoomTarget} from './chatRoomCreation.js';
 
 defineProps({compact: Boolean});
-const user = CurrentUser.obj();
-const router = useRouter();
-const inputId = `chat-room-create-${useId()}`;
+const user        = CurrentUser.obj();
+const router      = useRouter();
+const inputId     = `chat-room-create-${useId()}`;
 const newChatName = ref('');
 
-function createChatRoom() {
+function createChatRoom() 
+{
   const target = createChatRoomTarget(newChatName.value, user.attributes.id);
+
   if (!target) return;
   newChatName.value = '';
   router.push(target);

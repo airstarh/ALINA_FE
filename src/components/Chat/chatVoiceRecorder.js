@@ -4,7 +4,8 @@ const VOICE_FORMATS = [
   {mimeType: 'audio/mp4', extension: 'm4a'},
 ];
 
-export function chooseVoiceFormat(MediaRecorderClass) {
+export function chooseVoiceFormat(MediaRecorderClass) 
+{
   return VOICE_FORMATS.find(format => MediaRecorderClass?.isTypeSupported?.(format.mimeType)) || null;
 }
 
@@ -18,70 +19,88 @@ export function createVoiceRecorder({
   onComplete = () => {},
   onError = () => {},
   onState = () => {},
-} = {}) {
+} = {}) 
+{
   let mediaRecorder = null;
-  let stream = null;
-  let timer = null;
-  let chunks = [];
-  let cancelled = false;
-  let finishing = false;
-  let starting = false;
-  let run = 0;
+  let stream        = null;
+  let timer         = null;
+  let chunks        = [];
+  let cancelled     = false;
+  let finishing     = false;
+  let starting      = false;
+  let run           = 0;
 
-  function release() {
+  function release() 
+  {
     if (timer !== null) clearTimeoutFn(timer);
     timer = null;
     stream?.getTracks?.().forEach(track => track.stop());
     stream = null;
   }
 
-  function reset() {
+  function reset() 
+  {
     release();
-    chunks = [];
+    chunks    = [];
     finishing = false;
     onState('idle');
   }
 
-  async function start() {
+  async function start() 
+  {
     if (starting || mediaRecorder?.state === 'recording' || finishing) return false;
     const format = chooseVoiceFormat(MediaRecorderClass);
-    if (!format || !mediaDevices?.getUserMedia || !FileClass) {
+
+    if (!format || !mediaDevices?.getUserMedia || !FileClass) 
+    {
       onError(new Error('unsupported'));
       return false;
     }
-    cancelled = false;
-    chunks = [];
-    starting = true;
+
+    cancelled        = false;
+    chunks           = [];
+    starting         = true;
     const currentRun = ++run;
-    try {
+    try 
+    {
       const acquiredStream = await mediaDevices.getUserMedia({audio: true});
-      if (cancelled || currentRun !== run) {
+
+      if (cancelled || currentRun !== run) 
+      {
         acquiredStream?.getTracks?.().forEach(track => track.stop());
         return false;
       }
-      stream = acquiredStream;
-      mediaRecorder = new MediaRecorderClass(stream, {mimeType: format.mimeType});
+
+      stream                        = acquiredStream;
+      mediaRecorder                 = new MediaRecorderClass(stream, {mimeType: format.mimeType});
       mediaRecorder.ondataavailable = event => { if (event.data?.size) chunks.push(event.data); };
-      mediaRecorder.onerror = event => {
+      mediaRecorder.onerror         = event => 
+      {
         onError(event.error || new Error('recording'));
         cancelled = true;
         reset();
       };
-      mediaRecorder.onstop = () => {
+      mediaRecorder.onstop          = () => 
+      {
         const discarded = cancelled;
-        const recorded = chunks;
+        const recorded  = chunks;
         reset();
+
         if (discarded) return;
         const file = new FileClass(recorded, `voice-${Date.now()}.${format.extension}`, {type: format.mimeType});
+
         if (!file.size) { onError(new Error('empty')); return; }
+
         onComplete(file);
       };
       mediaRecorder.start();
       starting = false;
-      timer = setTimeoutFn(() => stop(), maxDurationMs);
+      timer    = setTimeoutFn(() => stop(), maxDurationMs);
       onState('recording');
       return true;
-    } catch (cause) {
+    }
+    catch (cause) 
+    {
       if (currentRun !== run) return false;
       starting = false;
       release();
@@ -91,9 +110,11 @@ export function createVoiceRecorder({
     }
   }
 
-  function stop() {
+  function stop() 
+  {
     if (mediaRecorder?.state !== 'recording' || finishing) return false;
     finishing = true;
+
     if (timer !== null) clearTimeoutFn(timer);
     timer = null;
     onState('processing');
@@ -101,15 +122,18 @@ export function createVoiceRecorder({
     return true;
   }
 
-  function cancel() {
+  function cancel() 
+  {
     run++;
-    starting = false;
+    starting  = false;
     cancelled = true;
+
     if (timer !== null) clearTimeoutFn(timer);
     timer = null;
+
     if (mediaRecorder?.state === 'recording') mediaRecorder.stop();
     release();
-    chunks = [];
+    chunks    = [];
     finishing = false;
     onState('idle');
   }
