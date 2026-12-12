@@ -1,27 +1,39 @@
 import MessagesObj from "@/services/MessagesObj";
-import ConfigApi from "@/configs/ConfigApi";
-import UtilsData from "@/Utils/UtilsData";
+import ConfigApi   from "@/configs/ConfigApi";
+import UtilsData   from "@/Utils/UtilsData";
 
-export default class UtilsSys {
-  static processMessages(respBody) {
+export default class UtilsSys
+{
+  static processMessages(respBody)
+  {
     let msgs = [];
-    if (respBody["messages"]) {
+
+    if (respBody["messages"])
+    {
       msgs = msgs.concat(respBody["messages"]);
     }
-    if (respBody["messages_admin"]) {
+
+    if (respBody["messages_admin"])
+    {
       msgs = msgs.concat(respBody["messages_admin"]);
     }
-    msgs.forEach((item) => {
+
+    msgs.forEach((item) =>
+    {
       MessagesObj.add(item);
     });
   }
 
-  static hrefToBackend(o, defaultTailPart = "tale/upsert") {
+  static hrefToBackend(o, defaultTailPart = "tale/upsert")
+  {
     const url = ConfigApi.url_base;
-    let tail = `${defaultTailPart}/${o.id}`;
-    if (!UtilsData.empty(o.router_alias)) {
+    let tail  = `${defaultTailPart}/${o.id}`;
+
+    if (!UtilsData.empty(o.router_alias))
+    {
       tail = o.router_alias;
     }
+
     return `${url}/${tail}`;
   }
 }

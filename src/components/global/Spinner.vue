@@ -1,53 +1,69 @@
-<template v-if="SpinnerObj.isOn">
+<template
+  v-if="SpinnerObj.isOn"
+>
+  <div
+    id="spinner"
+    class="container-fluid"
+    :style="{
+      'display':isDisplayed()
+    }"
+  >
     <div
-            class="container-fluid"
-            id="spinner"
-            :style="{
-                'display':isDisplayed()
-            }"
+      id="spinner-row"
+      class="row h-100 align-items-center"
+      @click="()=>{SpinnerObj.isOn = !SpinnerObj.isOn}"
     >
-        <div
-                id="spinner-row"
-                class="row h-100 align-items-center"
-                @click="()=>{SpinnerObj.isOn = !SpinnerObj.isOn}"
-        >
-            <div class="col-sm-3">&nbsp;</div>
-            <div
-                    class="col-sm-6"
-                    id="spinner-image-container"
-                    style="text-align: center"
-            >
-                <b-spinner
-                        tag="span"
-                        variant="secondary"
+      <div
+        class="col-sm-3"
+      >
+&nbsp;
+      </div>
+      <div
+        id="spinner-image-container"
+        class="col-sm-6"
+        style="text-align: center"
+      >
+        <b-spinner
+          tag="span"
+          variant="secondary"
 
-                        style="width: 15rem; height: 15rem;"
-                        label="Loading..."></b-spinner>
-            </div>
-            <div class="col-sm-3">&nbsp;</div>
-        </div>
+          style="width: 15rem; height: 15rem;"
+          label="Loading..."
+        />
+      </div>
+      <div
+        class="col-sm-3"
+      >
+&nbsp;
+      </div>
     </div>
+  </div>
 </template>
 
 <script>
-    import SpinnerObj from "@/services/SpinnerObj";
-    export default {
-        name:       'Spinner',
-        props:      {},
-        data() {
-            return {
-                SpinnerObj: SpinnerObj
-            }
-        },
-        components: {},
-        methods:    {
-            isDisplayed() {
-                return this.SpinnerObj.isOn
-                       ? "block"
-                       : "none";
-            }
-        }
+import SpinnerObj from "@/services/SpinnerObj";
+export default {
+  name:       'Spinner',
+  components: {},
+
+  props: {},
+
+  data()
+  {
+    return {
+      SpinnerObj: SpinnerObj
     }
+  },
+
+  methods: {
+    isDisplayed()
+    {
+      return this.SpinnerObj.isOn
+        ? "block"
+        : "none";
+    }
+  }
+}
 </script>
 <style>
     #spinner {

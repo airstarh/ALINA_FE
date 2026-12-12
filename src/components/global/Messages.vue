@@ -1,4 +1,6 @@
-<template v-if="flagMessagesShown">
+<template
+  v-if="flagMessagesShown"
+>
   <b-modal
     id="alina-messages-wrapper"
     v-model="flagMessagesShown"
@@ -19,55 +21,73 @@
     <div
       v-for="(item, i) in MessagesObj.store"
       :key="i"
-      v-bind:class="MessagesObj.statusClasses[item.status]"
+      :class="MessagesObj.statusClasses[item.status]"
     >
-      <pre v-html="itemText(item)"></pre>
+      <pre
+        v-html="itemText(item)"
+      />
     </div>
   </b-modal>
 </template>
 
 <script>
 import MessagesObj from "@/services/MessagesObj";
-import {vsprintf} from "sprintf-js";
+import {vsprintf}  from "sprintf-js";
 
 export default {
-  name: "Messages",
+  name:  "Messages",
   props: {},
-  data() {
+
+  data()
+  {
     return {
       MessagesObj: MessagesObj,
     };
   },
-  methods: {
-    ehDeleteAllMessages() {
-      MessagesObj.deleteAll();
-    },
-    itemText(item) {
-      let res = "";
-      try {
-        res = vsprintf(
-          this.$t(item.templateString),
-          item.params.map((v) => this.$t(v))
-        );
-      } catch (e) {
-        res = item.templateString;
-      }
-      return res;
-    },
-  },
+
   computed: {
     flagMessagesShown: {
-      get() {
+      get()
+      {
         return MessagesObj.store.length > 0;
       },
-      set(v) {
-        if (!v) {
+
+      set(v)
+      {
+        if (!v)
+        {
           this.ehDeleteAllMessages();
         }
       },
     },
   },
+
   watch: {},
+
+  methods: {
+    ehDeleteAllMessages()
+    {
+      MessagesObj.deleteAll();
+    },
+
+    itemText(item)
+    {
+      let res = "";
+      try
+      {
+        res = vsprintf(
+          this.$t(item.templateString),
+          item.params.map((v) => this.$t(v))
+        );
+      }
+      catch (e)
+      {
+        res = item.templateString;
+      }
+
+      return res;
+    },
+  },
 };
 </script>
 

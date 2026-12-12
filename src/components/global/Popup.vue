@@ -2,16 +2,18 @@
   <div
     v-if="PopupObj.isOn"
     class="popup-overlay"
-    @click.self="popupClose"
     role="dialog"
     aria-modal="true"
+    @click.self="popupClose"
   >
-    <div class="popup-content">
+    <div
+      class="popup-content"
+    >
       <button
         class="popup-close"
-        @click="popupClose"
         aria-label="Close image popup"
         tabindex="0"
+        @click="popupClose"
       >
         {{ $t("i_close") }}
       </button>
@@ -22,7 +24,7 @@
         :alt="PopupObj.item.title"
         :title="PopupObj.item.title"
         @click.self="popupClose"
-      />
+      >
       <video
         v-else-if="UtilsFS.typeVideo === PopupObj.item.type"
         :class="['popup-subject', PopupObj.item.type]"
@@ -39,28 +41,31 @@
         controls
         autoplay
         :title="PopupObj.item.title"
-      ></audio>
+      />
       <iframe
         v-else-if="UtilsFS.typeWeb === PopupObj.item.type"
         class="popup-subject web"
         :src="PopupObj.item.url"
         :title="PopupObj.item.title"
         referrerpolicy="no-referrer"
-      ></iframe>
+      />
     </div>
   </div>
 </template>
 
 <script>
 import PopupObj from "@/services/PopupObj";
-import UtilsFS from "@/Utils/UtilsFS";
+import UtilsFS  from "@/Utils/UtilsFS";
 
 export default {
   name: "Popup",
 
+  components: {},
+
   props: {},
 
-  data() {
+  data()
+  {
     return {
       UtilsFS,
       PopupObj,
@@ -68,10 +73,40 @@ export default {
     };
   },
 
-  components: {},
+  computed: {},
+
+  watch: {
+    "PopupObj.isOn": {
+      handler(newValue)
+      {
+        if (newValue === true)
+        {
+          this.popupOpen();
+        }
+      },
+
+      immediate: true, // triggers on component mount
+    },
+  },
+
+  // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  // region LIFECYCLE
+  mounted()
+  {
+    // Early listener for p~opstate (catches back button before interaction)
+    window.addEventListener("popstate", this.popupHandleState);
+  },
+
+  beforeUnmount()
+  {
+    // Cleanup listeners
+    window.removeEventListener("popstate", this.popupHandleState);
+    document.removeEventListener("keydown", this.popupHandleCloseByKeyboard);
+  },
 
   methods: {
-    popupOpen() {
+    popupOpen()
+    {
       document.body.style.overflow = "hidden";
 
       this.popupStateKey = `alinaPopup_${Date.now()}`;
@@ -81,7 +116,8 @@ export default {
       document.addEventListener("keydown", this.popupHandleCloseByKeyboard);
     },
 
-    popupClose() {
+    popupClose()
+    {
       if (!this.PopupObj.isOn) return;
       this.PopupObj.isOn = false;
 
@@ -93,44 +129,22 @@ export default {
       document.removeEventListener("keydown", this.popupHandleCloseByKeyboard);
     },
 
-    popupHandleState(event) {
+    popupHandleState(event)
+    {
       // Only close if our popup state is active
-      if (event.state && event.state.popupKey === this.popupStateKey) {
+      if (event.state && event.state.popupKey === this.popupStateKey)
+      {
         this.popupClose();
       }
     },
 
-    popupHandleCloseByKeyboard(event) {
-      if (event.key === "Escape" || event.key === "Backspace") {
+    popupHandleCloseByKeyboard(event)
+    {
+      if (event.key === "Escape" || event.key === "Backspace")
+      {
         this.popupClose();
       }
     },
-  },
-
-  watch: {
-    "PopupObj.isOn": {
-      handler(newValue) {
-        if (newValue === true) {
-          this.popupOpen();
-        }
-      },
-      immediate: true, // triggers on component mount
-    },
-  },
-
-  computed: {},
-
-  // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  // region LIFECYCLE
-  mounted() {
-    // Early listener for p~opstate (catches back button before interaction)
-    window.addEventListener("popstate", this.popupHandleState);
-  },
-
-  beforeUnmount() {
-    // Cleanup listeners
-    window.removeEventListener("popstate", this.popupHandleState);
-    document.removeEventListener("keydown", this.popupHandleCloseByKeyboard);
   },
   // region LIFECYCLE
   // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

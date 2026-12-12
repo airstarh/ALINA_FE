@@ -1,5 +1,7 @@
 <template>
-  <div class="Generic">
+  <div
+    class="Generic"
+  >
     Generic
   </div>
 </template>
@@ -7,9 +9,11 @@
 <script>
 export default {
   name: "Generic",
-  data() {
+  data()
+  {
     return {}
   },
+
   methods: {}
 };
 </script>

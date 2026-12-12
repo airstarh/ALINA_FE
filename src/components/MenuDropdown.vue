@@ -1,12 +1,18 @@
 <template>
-  <div class="burger-menu">
+  <div
+    class="burger-menu"
+  >
     <!-- Burger button -->
     <button
       class="burger-button"
       @click="isOpen = !isOpen"
     >
-      <span v-if="!isOpen">☰</span>
-      <span v-else>×</span>
+      <span
+        v-if="!isOpen"
+      >☰</span>
+      <span
+        v-else
+      >×</span>
     </button>
 
     <!-- Dropdown overlay -->
@@ -14,9 +20,11 @@
       v-if="isOpen"
       class="dropdown-overlay"
     >
-      <div class="dropdown-content">
+      <div
+        class="dropdown-content"
+      >
         <!-- Slot for custom menu items (router links, etc.) -->
-        <slot></slot>
+        <slot />
       </div>
     </div>
   </div>
@@ -25,22 +33,29 @@
 <script>
 export default {
   name: "MenuDropdown",
-  data() {
+  data()
+  {
     return {
-      isOpen: false,
+      isOpen:    false,
       closeMenu: null,
     };
   },
+
   // Close menu on outside click
-  mounted() {
-    this.closeMenu = (e) => {
-      if (!this.$el.contains(e.target)) {
+  mounted()
+  {
+    this.closeMenu = (e) =>
+    {
+      if (!this.$el.contains(e.target))
+      {
         this.isOpen = false;
       }
     };
     document.addEventListener("click", this.closeMenu);
   },
-  beforeUnmount() {
+
+  beforeUnmount()
+  {
     document.removeEventListener("click", this.closeMenu);
   },
 };
