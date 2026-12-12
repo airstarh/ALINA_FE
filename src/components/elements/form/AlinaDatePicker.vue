@@ -1,27 +1,27 @@
 <template>
-<div
+  <div
     class="alina-date-picker"
->
+  >
     <div
       v-if="modeEdit"
       class="row g-0 align-items-center justify-content-between date-picker-row"
->
+    >
       <div
         v-if="label.length"
         class="col-auto p-0 m-0"
->
+      >
         <div>{{ $t(label) }}</div>
       </div>
       <div
         class="col"
->
+      >
         <div
           class="row g-0 align-items-center justify-content-start date-picker-fields"
->
+        >
           <div
             v-if="['date', 'dateTime'].includes(format)"
             class="col-auto text-nowrap date-picker-group"
->
+          >
             <aInput
               v-model="year"
               :label='$t("DT_Y")'
@@ -35,7 +35,7 @@
               inputWidth="7ch"
               labelWidth="3ch"
               labelAlign="right"
-/>
+            />
             <aInput
               v-model="month"
               :label='$t("DT_M")'
@@ -49,7 +49,7 @@
               inputWidth="7ch"
               labelWidth="3ch"
               labelAlign="right"
-/>
+            />
             <aInput
               v-model="day"
               :label='$t("DT_D")'
@@ -63,12 +63,12 @@
               inputWidth="7ch"
               labelWidth="3ch"
               labelAlign="right"
-/>
+            />
           </div>
           <div
             v-if="['time', 'dateTime'].includes(format)"
             class="col-auto text-nowrap date-picker-group"
->
+          >
             <aInput
               v-model="hour"
               type="number"
@@ -82,7 +82,7 @@
               inputWidth="7ch"
               labelWidth="3ch"
               labelAlign="right"
-/>
+            />
             <aInput
               v-model="min"
               type="number"
@@ -96,7 +96,7 @@
               inputWidth="7ch"
               labelWidth="3ch"
               labelAlign="right"
-/>
+            />
             <aInput
               v-model="sec"
               type="number"
@@ -110,23 +110,23 @@
               inputWidth="7ch"
               labelWidth="3ch"
               labelAlign="right"
-/>
+            />
           </div>
           <div
             class="col-auto text-nowrap date-picker-group"
->
+          >
             <strong>{{ UtilsDate.fromUnixToDateTime(valueData) }}</strong>
             <span
               class="btn btn-xs btn-a"
               @click="setNow"
->{{ $t("Set now") }}</span>
+            >{{ $t("Set now") }}</span>
           </div>
-</div>
+        </div>
       </div>
     </div>
     <template
       v-if="!modeEdit"
->
+    >
       {{ doFormat(modelValue) }}
     </template>
   </div>

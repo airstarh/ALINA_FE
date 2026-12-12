@@ -1,34 +1,51 @@
 <template>
   <div
+    v-if="modeEdit || dArrFiles.length > 0 || dOwnLength > 0"
     class="mt-3 mb-3"
-    v-if="modeEdit || dArrFiles.length > 0 || dOwnLength > 0">
-
+  >
     <div
       v-if="videoUploadActive"
       class="alert alert-warning text-center p-4"
-      role="status">
+      role="status"
+    >
       <div>{{ $t("Video file is up to load. Do not leave the page.") }}</div>
-      <div class="mt-2">{{ videoJobProgress }}%</div>
+      <div
+        class="mt-2"
+      >
+        {{ videoJobProgress }}%
+      </div>
     </div>
 
-    <div v-else>
-      <div class="d-flex" style="gap:2mm;">
+    <div
+      v-else
+    >
+      <div
+        class="d-flex"
+        style="gap:2mm;"
+      >
         <b-button
           v-b-toggle="[`f-${entity_id}`]"
-          class="btn-a">
-          <span style="font-size: 2em; vertical-align: middle">
-            <i class="bi bi-file-earmark-richtext"></i>
+          class="btn-a"
+        >
+          <span
+            style="font-size: 2em; vertical-align: middle"
+          >
+            <i
+              class="bi bi-file-earmark-richtext"
+            />
           </span>
           <span>{{ $t("Attached files") }}</span>
           <span
             v-if="dOwnLength > 0"
-            style="font-size: 2em; vertical-align: middle">&nbsp;{{ dOwnLength }}</span>
+            style="font-size: 2em; vertical-align: middle"
+          >&nbsp;{{ dOwnLength }}</span>
         </b-button>
 
         <button
           v-if="dOwnLength && CurrentUser.ownsOrAdminOrModerator(owner_id) && dArrFiles.length > 0"
           class="btn btn-a"
-          @click="toggleEditMode">
+          @click="toggleEditMode"
+        >
           {{ dModeEdit ? $t("i_undo") : $t("i_edit") }}
         </button>
 
@@ -36,38 +53,47 @@
           v-if="dModeEdit && dArrFiles.length > 0"
           size="md"
           class="btn btn-a"
-          @click="saveFiles">{{ $t("i_ok") }}</b-button>
+          @click="saveFiles"
+        >
+          {{ $t("i_ok") }}
+        </b-button>
 
         <button
-          type="button"
           v-if="dArrFiles.length > 0 && CurrentUser.ownsOrAdminOrModerator(owner_id)"
+          type="button"
           class="btn btn-a"
           :title="$t('Delete')"
           :aria-label="$t('Delete')"
-          @click="onDeleteAll">
+          @click="onDeleteAll"
+        >
           {{ $t("i_delete") }}
         </button>
 
         <button
-          type="button"
           v-if="dOwnLength && dArrFiles.length > 0"
+          type="button"
           class="btn btn-a"
           :title="viewMode === 'horizontal' ? 'Vertical view' : 'Horizontal view'"
           :aria-label="viewMode === 'horizontal' ? 'Vertical view' : 'Horizontal view'"
-          @click="toggleViewMode">
-          <i :class="viewMode === 'horizontal' ? 'bi bi-list-ul' : 'bi bi-layout-three-columns'"></i>
+          @click="toggleViewMode"
+        >
+          <i
+            :class="viewMode === 'horizontal' ? 'bi bi-list-ul' : 'bi bi-layout-three-columns'"
+          />
         </button>
       </div>
 
       <b-collapse
         :id="`f-${entity_id}`"
         :model-value="dExpanded"
-        @update:model-value="onExpandedChanged"
         class="mt-3"
+        @update:model-value="onExpandedChanged"
         @show="onShow"
-        @hide="onHide">
-
-        <div class="d-flex justify-content-center">
+        @hide="onHide"
+      >
+        <div
+          class="d-flex justify-content-center"
+        >
           <aInput
             v-if="!loadByOwner"
             type="file"
@@ -76,7 +102,8 @@
             :multiple="true"
             :idNameKey="ConfigApi.ALINA_FILE_UPLOAD_KEY"
             :label="$t('Upload')"
-            @change="onChangeFileField" />
+            @change="onChangeFileField"
+          />
         </div>
         <AlinaHorizontalScrollJson
           v-if="viewMode === 'horizontal'"
@@ -84,19 +111,21 @@
           :showOnly="['url']"
           :modeEdit="dModeEdit"
           :smartOrdering="smartOrderingEnabled"
-          @onDelete="onDelete"
-          @onChange="onChange"
-          @onMove="onMove"
-          @onMoveTo="onMoveTo"></AlinaHorizontalScrollJson>
+          @on-delete="onDelete"
+          @on-change="onChange"
+          @on-move="onMove"
+          @on-move-to="onMoveTo"
+        />
         <AlinaVerticalScrollJson
           v-else
           :pJson="dArrFiles"
           :modeEdit="dModeEdit"
           :smartOrdering="smartOrderingEnabled"
-          @onDelete="onDelete"
-          @onChange="onChange"
-          @onMove="onMove"
-          @onMoveTo="onMoveTo"></AlinaVerticalScrollJson>
+          @on-delete="onDelete"
+          @on-change="onChange"
+          @on-move="onMove"
+          @on-move-to="onMoveTo"
+        />
       </b-collapse>
     </div>
   </div>
@@ -104,166 +133,226 @@
 
 <script>
 import AlinaHorizontalScrollJson from "@/components/AlinaHorizontalScrollJson/index.vue";
-import AlinaVerticalScrollJson from "@/components/AlinaVerticalScrollJson/index.vue";
-import ConfigApi from "@/configs/ConfigApi";
-import AjaxAlina from "@/services/AjaxAlina";
-import UtilsArray from "@/Utils/UtilsArray";
-import CurrentUser from "@/services/CurrentUser";
-import UtilsData from "@/Utils/UtilsData";
-import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
-import UtilsFS from "@/Utils/UtilsFS";
-import aInput from "@/components/elements/form/aInput";
-import MessagesObj from "@/services/MessagesObj";
+import AlinaVerticalScrollJson   from "@/components/AlinaVerticalScrollJson/index.vue";
+import ConfigApi                 from "@/configs/ConfigApi";
+import AjaxAlina                 from "@/services/AjaxAlina";
+import UtilsArray                from "@/Utils/UtilsArray";
+import CurrentUser               from "@/services/CurrentUser";
+import UtilsData                 from "@/Utils/UtilsData";
+import AlinaPageGlobalAnalyzer   from "@/services/AlinaPageGlobalAnalyzer";
+import UtilsFS                   from "@/Utils/UtilsFS";
+import aInput                    from "@/components/elements/form/aInput";
+import MessagesObj               from "@/services/MessagesObj";
 import {
   FileJobSocket,
   FileUploadNavigationLock,
   partitionUploadFiles,
-} from "@/services/FileJobUpload";
+}                                from "@/services/FileJobUpload";
 
 export default {
-  name: "AlinaFileUploader",
+  name:  "AlinaFileUploader",
   emits: ["update:expanded"],
   props: {
     entity_id: {
-      type: Number,
+      type:    Number,
       default: CurrentUser.obj().attributes.id,
     },
+
     entity_table: {
-      type: String,
+      type:    String,
       default: "user",
     },
+
     owner_id: {
-      type: Number,
+      type:    Number,
       default: null,
     },
+
     container: {
-      type: String,
+      type:    String,
       default: "FILE",
     },
+
     root_id: {
-      type: Number,
+      type:    Number,
       default: null,
     },
+
     parent_id: {
-      type: Number,
+      type:    Number,
       default: null,
     },
+
     level: {
-      type: Number,
+      type:    Number,
       default: 1,
     },
+
     order: {
       default: 0,
     },
+
     pArrFiles: {
       type: Array,
-      default() {
+      default()
+      {
         return [];
       },
     },
+
     modeEdit: {
-      type: Boolean,
+      type:    Boolean,
       default: true,
     },
+
     ownLength: {
-      type: Number,
+      type:    Number,
       default: 0,
     },
+
     expanded: {
-      type: Boolean,
+      type:    Boolean,
       default: false,
     },
+
     loadByOwner: {
-      type: Boolean,
+      type:    Boolean,
       default: false,
     },
+
     smartOrdering: {
-      type: [Boolean, Number],
+      type:    [Boolean, Number],
       default: true,
     },
+
     videoUploadAllowed: {
-      type: Boolean,
+      type:    Boolean,
       default: true,
     },
   },
-  data() {
+
+  data()
+  {
     return {
       CurrentUser: CurrentUser.obj(),
-      dConf: {
-        urlFileUpload: `${ConfigApi.url_base}/FileUpload`,
-        urlFileDelete: `${ConfigApi.url_base}/FileUpload/delete`,
-        urlFileDeleteBulk: `${ConfigApi.url_base}/FileUpload/deleteBulk`,
-        urlFileUpdate: `${ConfigApi.url_base}/AdminDbManager/EditRow`,
-        urlFileUpdateBulk: `${ConfigApi.url_base}/AdminDbManager/UpdateBulk`,
-        urlGetFiles: `${ConfigApi.url_base}/FileUpload/getFiles`,
+      dConf:       {
+        urlFileUpload:      `${ConfigApi.url_base}/FileUpload`,
+        urlFileDelete:      `${ConfigApi.url_base}/FileUpload/delete`,
+        urlFileDeleteBulk:  `${ConfigApi.url_base}/FileUpload/deleteBulk`,
+        urlFileUpdate:      `${ConfigApi.url_base}/AdminDbManager/EditRow`,
+        urlFileUpdateBulk:  `${ConfigApi.url_base}/AdminDbManager/UpdateBulk`,
+        urlGetFiles:        `${ConfigApi.url_base}/FileUpload/getFiles`,
         urlGetFilesByOwner: `${ConfigApi.url_base}/FileUpload/getFilesByOwner`,
       },
+
       ConfigApi,
-      dArrFiles: [],
-      dOwnLength: this.ownLength,
-      dModeEdit: this.modeEdit,
-      dExpanded: this.expanded,
-      viewMode: "vertical",
+      dArrFiles:         [],
+      dOwnLength:        this.ownLength,
+      dModeEdit:         this.modeEdit,
+      dExpanded:         this.expanded,
+      viewMode:          "vertical",
       videoUploadActive: false,
-      videoJobProgress: 0,
-      fileJobSocket: null,
-      navigationLock: null,
+      videoJobProgress:  0,
+      fileJobSocket:     null,
+      navigationLock:    null,
     };
   },
-  created() {
-    this.mergePropsAndData();
-    this.loopFiles();
-  },
-  updated() {
-    this.pageRecalcIframeHeight();
-  },
-  beforeUnmount() {
-    this.fileJobSocket?.stop();
-    this.navigationLock?.stop();
-  },
+
   computed: {
-    smartOrderingEnabled() {
+    smartOrderingEnabled()
+    {
       return !this.loadByOwner && Boolean(this.smartOrdering);
     },
   },
+
+  watch: {
+    expanded(newValue)
+    {
+      this.dExpanded = newValue;
+    },
+
+    modeEdit(newValue)
+    {
+      return (this.dModeEdit = newValue);
+    },
+
+    ownLength(newValue)
+    {
+      this.dOwnLength = newValue;
+    },
+  },
+
+  created()
+  {
+    this.mergePropsAndData();
+    this.loopFiles();
+  },
+
+  updated()
+  {
+    this.pageRecalcIframeHeight();
+  },
+
+  beforeUnmount()
+  {
+    this.fileJobSocket?.stop();
+    this.navigationLock?.stop();
+  },
+
   methods: {
-    onExpandedChanged(expanded) {
+    onExpandedChanged(expanded)
+    {
       this.dExpanded = expanded;
       this.$emit("update:expanded", expanded);
     },
-    toggleViewMode() {
+
+    toggleViewMode()
+    {
       this.viewMode = this.viewMode === "horizontal" ? "vertical" : "horizontal";
       this.$nextTick(this.pageRecalcIframeHeight);
     },
-    toggleEditMode() {
-      if (this.dModeEdit) {
+
+    toggleEditMode()
+    {
+      if (this.dModeEdit)
+      {
         this.dModeEdit = false;
         return;
       }
 
       this.dModeEdit = true;
 
-      if (this.smartOrderingEnabled) {
+      if (this.smartOrderingEnabled)
+      {
         this.normalizeFileOrders();
         this.onChangeBulk(this.dArrFiles, true);
       }
     },
-    normalizeFileOrders() {
-      this.dArrFiles.forEach((file, index) => {
+
+    normalizeFileOrders()
+    {
+      this.dArrFiles.forEach((file, index) =>
+      {
         file.order = index + 1;
       });
     },
-    saveFiles() {
+
+    saveFiles()
+    {
       this.onChangeBulk(this.dArrFiles);
     },
-    onMove(index, offset) {
-      if (!this.smartOrderingEnabled) {
+
+    onMove(index, offset)
+    {
+      if (!this.smartOrderingEnabled)
+      {
         return;
       }
 
       const targetIndex = index + offset;
 
-      if (targetIndex < 0 || targetIndex >= this.dArrFiles.length) {
+      if (targetIndex < 0 || targetIndex >= this.dArrFiles.length)
+      {
         return;
       }
 
@@ -271,46 +360,61 @@ export default {
       this.normalizeFileOrders();
       this.$nextTick(this.pageRecalcIframeHeight);
     },
-    onMoveTo(index, targetIndex) {
+
+    onMoveTo(index, targetIndex)
+    {
       if (
         !this.smartOrderingEnabled
         || index === targetIndex
         || targetIndex < 0
         || targetIndex >= this.dArrFiles.length
-      ) {
+      )
+      {
         return;
       }
 
       const step = targetIndex < index ? -1 : 1;
 
-      for (let currentIndex = index; currentIndex !== targetIndex; currentIndex += step) {
+      for (let currentIndex = index; currentIndex !== targetIndex; currentIndex += step)
+      {
         UtilsArray.elsSwap(this.dArrFiles, currentIndex, currentIndex + step);
       }
 
       this.normalizeFileOrders();
       this.$nextTick(this.pageRecalcIframeHeight);
     },
-    loopFiles() {
-      for (let [i, model] of Object.entries(this.dArrFiles)) {
-        if (model.hasOwnProperty("name_fs")) {
+
+    loopFiles()
+    {
+      for (let [i, model] of Object.entries(this.dArrFiles))
+      {
+        if (model.hasOwnProperty("name_fs"))
+        {
           model.fType = UtilsFS.getType(model.name_fs);
         }
       }
     },
-    mergePropsAndData() {
-      if (!UtilsData.empty(this.pArrFiles)) {
+
+    mergePropsAndData()
+    {
+      if (!UtilsData.empty(this.pArrFiles))
+      {
         UtilsArray.vueSensitiveConcat(this.dArrFiles, this.pArrFiles);
       }
     },
-    loadFileList() {
+
+    loadFileList()
+    {
       const _t = this;
       AjaxAlina.newInst({
         method: "GET",
-        url: _t.loadByOwner
+        url:    _t.loadByOwner
           ? `${_t.dConf.urlGetFilesByOwner}/${_t.owner_id}`
           : `${_t.dConf.urlGetFiles}/${_t.entity_table}/${_t.entity_id}`,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             UtilsArray.clear(_t.dArrFiles);
             UtilsArray.vueSensitiveConcat(_t.dArrFiles, aja.respBody.data);
             _t.dOwnLength = _t.dArrFiles.length;
@@ -320,211 +424,254 @@ export default {
         },
       }).go();
     },
-    uploadRequest(fileList, url = this.dConf.urlFileUpload) {
+
+    uploadRequest(fileList, url = this.dConf.urlFileUpload)
+    {
       return AjaxAlina.newInst({
-        method: "POST",
+        method:     "POST",
         url,
-        enctype: "multipart/form-data",
+        enctype:    "multipart/form-data",
         postParams: {
-          entity_id: this.entity_id,
+          entity_id:    this.entity_id,
           entity_table: this.entity_table,
-          container: "FILE",
-          root_id: null,
-          parent_id: null,
-          level: 1,
-          order: 0,
-          form_id: "actionIndex",
-          userfile: fileList,
+          container:    "FILE",
+          root_id:      null,
+          parent_id:    null,
+          level:        1,
+          order:        0,
+          form_id:      "actionIndex",
+          userfile:     fileList,
         },
       }).go();
     },
-    applyOrdinaryUpload(aja) {
+
+    applyOrdinaryUpload(aja)
+    {
       if (aja?.respBody?.meta?.alina_response_success != 1) return;
       UtilsArray.vueSensitivePrepend(this.dArrFiles, aja.respBody.data);
       this.dOwnLength = this.dArrFiles.length;
+
       if (this.smartOrderingEnabled) this.normalizeFileOrders();
       this.loopFiles();
     },
-    async onChangeFileField(fileList) {
+
+    async onChangeFileField(fileList)
+    {
       const {ordinary, videos} = partitionUploadFiles(fileList);
-      if (ordinary.length) {
+
+      if (ordinary.length)
+      {
         const ordinaryResponse = await this.uploadRequest(ordinary);
         this.applyOrdinaryUpload(ordinaryResponse);
       }
-      if (!videos.length) {
+
+      if (!videos.length)
+      {
         this.pageRecalcIframeHeight();
         return;
       }
-      if (!this.videoUploadAllowed) {
+
+      if (!this.videoUploadAllowed)
+      {
         alert("Save tale first then add video file to it.");
         this.pageRecalcIframeHeight();
         return;
       }
 
-      const warning = this.$t("Video file is up to load. Do not leave the page.");
+      const warning          = this.$t("Video file is up to load. Do not leave the page.");
       this.videoUploadActive = true;
-      this.videoJobProgress = 0;
-      this.navigationLock = new FileUploadNavigationLock({router: this.$router, message: warning});
+      this.videoJobProgress  = 0;
+      this.navigationLock    = new FileUploadNavigationLock({router: this.$router, message: warning});
       this.navigationLock.start();
-      try {
-        for (const video of videos) {
+      try
+      {
+        for (const video of videos)
+        {
           this.videoJobProgress = 0;
-          const response = await this.uploadRequest([video], `${ConfigApi.url_base}/FileUpload/video`);
-          if (response?.respBody?.meta?.alina_response_success != 1 || !response?.respBody?.data?.publicId) {
+          const response        = await this.uploadRequest([video], `${ConfigApi.url_base}/FileUpload/video`);
+
+          if (response?.respBody?.meta?.alina_response_success != 1 || !response?.respBody?.data?.publicId)
+          {
             throw new Error("Video upload failed.");
           }
+
           this.fileJobSocket = new FileJobSocket({
             baseUrl: ConfigApi.url_base,
-            user: this.CurrentUser,
-            onJob: job => { this.videoJobProgress = Number(job.progress) || 0; },
+            user:    this.CurrentUser,
+            onJob:   job => { this.videoJobProgress = Number(job.progress) || 0; },
           });
           await this.fileJobSocket.wait(response.respBody.data.publicId);
           this.fileJobSocket = null;
         }
+
         this.loadFileList();
       }
-      catch (error) {
+      catch (error)
+      {
         MessagesObj.set(error?.message || "Video upload failed.", 3);
       }
-      finally {
+      finally
+      {
         this.fileJobSocket?.stop();
         this.fileJobSocket = null;
         this.navigationLock?.stop();
-        this.navigationLock = null;
+        this.navigationLock    = null;
         this.videoUploadActive = false;
         this.pageRecalcIframeHeight();
       }
     },
-    onDelete(obj, index) {
+
+    onDelete(obj, index)
+    {
       // console.log(">>>>>>>>>>>>>>>>>>>>");
       // console.log("xxx");
       // console.log(index);
       // console.log(obj);
-      if (!confirm("Are you sure?")) {
+      if (!confirm("Are you sure?"))
+      {
         return;
       }
-      const _t = this;
+
+      const _t    = this;
       obj.form_id = "actionDelete";
       AjaxAlina.newInst({
-        method: "DELETE",
-        url: `${this.dConf.urlFileDelete}/${obj.id}`,
+        method:     "DELETE",
+        url:        `${this.dConf.urlFileDelete}/${obj.id}`,
         postParams: obj,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             UtilsArray.elRemoveByIndex(_t.dArrFiles, index);
             _t.dOwnLength = _t.dArrFiles.length;
 
-            if (_t.smartOrderingEnabled && _t.dArrFiles.length > 0) {
+            if (_t.smartOrderingEnabled && _t.dArrFiles.length > 0)
+            {
               _t.normalizeFileOrders();
               _t.onChangeBulk(_t.dArrFiles, true);
             }
           }
+
           _t.pageRecalcIframeHeight();
         },
       }).go();
     },
-    onDeleteAll() {
-      if (!confirm("Are you sure?")) {
+
+    onDeleteAll()
+    {
+      if (!confirm("Are you sure?"))
+      {
         return;
       }
 
-      const _t = this;
+      const _t  = this;
       const ids = this.dArrFiles.map(file => Number(file.id));
 
       AjaxAlina.newInst({
-        method: "DELETE",
-        url: this.dConf.urlFileDeleteBulk,
+        method:     "DELETE",
+        url:        this.dConf.urlFileDeleteBulk,
         postParams: {
           form_id: "actionDeleteBulk",
-          list: ids,
+          list:    ids,
         },
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             UtilsArray.clear(_t.dArrFiles);
             _t.dOwnLength = 0;
-            _t.dModeEdit = false;
+            _t.dModeEdit  = false;
           }
-          else {
+          else
+          {
             _t.loadFileList();
           }
+
           _t.pageRecalcIframeHeight();
         },
       }).go();
     },
-    onChange(obj, index) {
+
+    onChange(obj, index)
+    {
       // console.log(">>>>>>>>>>>>>>>>>>>>");
       // console.log("onChange");
       // console.log(index);
       // console.log(obj);
       //return null;
       //if (!confirm("Are you sure?")) {return;}
-      const _t = this;
+      const _t    = this;
       obj.form_id = "actionEditRow";
       AjaxAlina.newInst({
-        method: "POST",
-        url: `${this.dConf.urlFileUpdate}/file/${obj.id}`,
+        method:     "POST",
+        url:        `${this.dConf.urlFileUpdate}/file/${obj.id}`,
         postParams: obj,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             _t.loadFileList();
           }
+
           _t.pageRecalcIframeHeight();
         },
       }).go();
     },
-    onChangeBulk(dArrFiles, remainEditing = false) {
-      const _t = this;
+
+    onChangeBulk(dArrFiles, remainEditing = false)
+    {
+      const _t  = this;
       const obj = {};
 
-      if (this.smartOrderingEnabled) {
+      if (this.smartOrderingEnabled)
+      {
         this.normalizeFileOrders();
       }
 
       obj.form_id = "actionUpdateBulk";
-      obj.list = dArrFiles.map((file, index) => ({
+      obj.list    = dArrFiles.map((file, index) => ({
         ...file,
         order: this.smartOrderingEnabled ? index + 1 : file.order,
       }));
       AjaxAlina.newInst({
-        method: "POST",
-        url: `${this.dConf.urlFileUpdateBulk}/file`,
+        method:     "POST",
+        url:        `${this.dConf.urlFileUpdateBulk}/file`,
         postParams: obj,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
-            if (!remainEditing) {
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
+            if (!remainEditing)
+            {
               _t.loadFileList();
               _t.dModeEdit = _t.modeEdit;
             }
           }
+
           _t.pageRecalcIframeHeight();
         },
       }).go();
     },
-    onShow() {
+
+    onShow()
+    {
       this.loadFileList();
     },
-    onHide() {
+
+    onHide()
+    {
       UtilsArray.clear(this.dArrFiles);
     },
-    pageRecalcIframeHeight() {
-      const iframeClassName = `AlinaIframe-tale-${this.entity_id}`;
+
+    pageRecalcIframeHeight()
+    {
+      const iframeClassName    = `AlinaIframe-tale-${this.entity_id}`;
       const heightRefClassName = `alina-tale-id-${this.entity_id}`;
       AlinaPageGlobalAnalyzer.pageRecalcIframeHeight(
         iframeClassName,
         heightRefClassName
       );
-    },
-  },
-
-  watch: {
-    expanded(newValue) {
-      this.dExpanded = newValue;
-    },
-    modeEdit(newValue) {
-      return (this.dModeEdit = newValue);
-    },
-    ownLength(newValue) {
-      this.dOwnLength = newValue;
     },
   },
 

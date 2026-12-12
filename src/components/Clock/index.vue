@@ -1,45 +1,78 @@
 <template>
-  <div class="alina-widget-clock">
-    <div class="clock" @click="PageSettings.showMainMenu = !PageSettings.showMainMenu">
-      <div class="m-0 p-0 date">
+  <div
+    class="alina-widget-clock"
+  >
+    <div
+      class="clock"
+      @click="PageSettings.showMainMenu = !PageSettings.showMainMenu"
+    >
+      <div
+        class="m-0 p-0 date"
+      >
         {{ formatDate(dateObj) }}
       </div>
-      <div class="text">
+      <div
+        class="text"
+      >
         {{ formatWeekday(dateObj) }}
       </div>
-      <div class="time-wrapper">
+      <div
+        class="time-wrapper"
+      >
         <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
-        <transition name="slide-fade">
+        <transition
+          name="slide-fade"
+        >
           <div
-              class="m-0 p-0 time"
-              :key="time"
+            :key="time"
+            class="m-0 p-0 time"
           >
             {{ time }}
           </div>
         </transition>
       </div>
-      <div class="text">
-        <div class="row">
-          <div class="col text-end">
+      <div
+        class="text"
+      >
+        <div
+          class="row"
+        >
+          <div
+            class="col text-end"
+          >
             {{ $t('Quarter') }}
           </div>
-          <div class="col text-start">
+          <div
+            class="col text-start"
+          >
             {{ UtilsDate.doExtractQuarterNumber(dateObj) }}
           </div>
         </div>
-        <div class="row">
-          <div class="col text-end">
+        <div
+          class="row"
+        >
+          <div
+            class="col text-end"
+          >
             {{ $t('Week') }}
           </div>
-          <div class="col text-start">
+          <div
+            class="col text-start"
+          >
             {{ UtilsDate.doExtractWeekNumber(dateObj) }}
           </div>
         </div>
-        <div class="row">
-          <div class="col text-end">
+        <div
+          class="row"
+        >
+          <div
+            class="col text-end"
+          >
             {{ $t('Day of year') }}
           </div>
-          <div class="col text-start">
+          <div
+            class="col text-start"
+          >
             {{ UtilsDate.doExtractDayOfYearNumber(dateObj) }}
           </div>
         </div>
@@ -48,36 +81,43 @@
   </div>
 </template>
 <script>
-import UtilsStr     from "@/Utils/UtilsStr";
-import UtilsDate    from "@/Utils/UtilsDate";
-import PageSettings from "@/services/PageSettings";
+import UtilsStr      from "@/Utils/UtilsStr";
+import UtilsDate     from "@/Utils/UtilsDate";
+import PageSettings  from "@/services/PageSettings";
 import CurrentLocale from "@/services/CurrentLocale";
 export default {
   name: "Clock",
-  data() {
+  data()
+  {
     return {
-      dateObj:   new Date(),
+      dateObj:    new Date(),
       intervalId: null,
-      time:      '',
-      date:      '',
-      quarter:   '',
-      decade:    '',
-      dayOfYear: '',
-      week:      ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
+      time:       '',
+      date:       '',
+      quarter:    '',
+      decade:     '',
+      dayOfYear:  '',
+      week:       ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
       UtilsDate,
       PageSettings,
       CurrentLocale
     }
   },
-  created() {
+
+  created()
+  {
     const updateTime = this.updateTime;
-    this.intervalId = setInterval(updateTime, 1000)
+    this.intervalId  = setInterval(updateTime, 1000)
   },
-  beforeUnmount() {
+
+  beforeUnmount()
+  {
     clearInterval(this.intervalId);
   },
+
   methods: {
-    updateTime() {
+    updateTime()
+    {
       const tzp    = this.zeroPadding;
       const week   = this.week;
       let cd       = new Date();
@@ -86,32 +126,39 @@ export default {
       this.date    = tzp(cd.getFullYear(), 4) + '-' + tzp(cd.getMonth() + 1, 2) + '-' + tzp(cd.getDate(), 2) + ' ' + week[cd.getDay()];
       this.date    = UtilsDate.dateObjFormat(cd, 'dd MMMM yyyy');
     },
-    formatDate(dateObj) {
+
+    formatDate(dateObj)
+    {
       const monthKey = `Clock.months.${dateObj.getMonth()}`;
 
-      if (this.CurrentLocale.language === 'ru' && this.$te(monthKey, 'ru')) {
+      if (this.CurrentLocale.language === 'ru' && this.$te(monthKey, 'ru'))
+      {
         return `${this.zeroPadding(dateObj.getDate(), 2)} ${this.$t(monthKey)} ${dateObj.getFullYear()}`;
       }
 
       const month = new Intl.DateTimeFormat(this.CurrentLocale.language, {month: 'long'}).format(dateObj);
       return `${this.zeroPadding(dateObj.getDate(), 2)} ${month} ${dateObj.getFullYear()}`;
     },
-    formatWeekday(dateObj) {
+
+    formatWeekday(dateObj)
+    {
       const weekdayKey = `Clock.weekdays.${dateObj.getDay()}`;
 
-      if (this.CurrentLocale.language === 'ru' && this.$te(weekdayKey, 'ru')) {
+      if (this.CurrentLocale.language === 'ru' && this.$te(weekdayKey, 'ru'))
+      {
         return this.$t(weekdayKey);
       }
 
       return new Intl.DateTimeFormat(this.CurrentLocale.language, {weekday: 'long'}).format(dateObj);
     },
-    zeroPadding(num, digit) {
+
+    zeroPadding(num, digit)
+    {
       return UtilsStr.zeroPadding(num, digit)
     }
   }
 };
 </script>
-
 
 <style scoped lang="scss">
 .alina-widget-clock {
