@@ -122,8 +122,8 @@
 </template>
 
 <script>
-import StandardButtons from "../components/elements/form/StandardButtons";
-import BtstrpBadge     from "../components/elements/BtstrpBadge";
+import StandardButtons from "../components/_elements/form/StandardButtons";
+import BtstrpBadge     from "../components/_elements/BtstrpBadge";
 import UtilsURL        from "@/Utils/UtilsURL";
 import UtilsData       from "@/Utils/UtilsData";
 import UtilsStr        from "@/Utils/UtilsStr";

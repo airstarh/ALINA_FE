@@ -143,7 +143,7 @@
 import CurrentUser             from "@/services/CurrentUser";
 import UtilsFS                 from "@/Utils/UtilsFS";
 import AlinAFile               from "@/components/AlinaHorizontalScrollJson/AlinAFile.vue";
-import aInput                  from "@/components/elements/form/aInput.vue";
+import aInput                  from "@/components/_elements/form/aInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {

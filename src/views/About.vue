@@ -836,8 +836,8 @@ required: {{ aSelectRequired }}</pre>
 import { mapActions, mapGetters, mapState } from "vuex";
 import AnObject                             from "../services/AnObject";
 import UtilsDate                            from "@/Utils/UtilsDate";
-import AlinaDatePicker                      from "@/components/elements/form/AlinaDatePicker";
-import AlinaYandexMap                       from "@/components/elements/form/AlinaYandexMap";
+import AlinaDatePicker                      from "@/components/_elements/form/AlinaDatePicker";
+import AlinaYandexMap                       from "@/components/_elements/form/AlinaYandexMap";
 import AjaxAlina                            from "@/services/AjaxAlina";
 import ConfigApi                            from "@/configs/ConfigApi";
 import MessagesObj                          from "@/services/MessagesObj";
@@ -849,13 +849,13 @@ import iconTg                               from "@/assets/svg/socialnets/telgra
 import iconIn                               from "@/assets/svg/socialnets/linkedin.svg?url&no-inline";
 import iconSk                               from "@/assets/svg/socialnets/skype.svg?url&no-inline";
 import iconVi                               from "@/assets/svg/socialnets/viber.svg?url&no-inline";
-import BorgEditor                           from "@/components/elements/BorgEditor/index.vue";
+import BorgEditor                           from "@/components/_elements/BorgEditor/index.vue";
 import CurrentUser                          from "@/services/CurrentUser";
 import UtilsStr                             from "@/Utils/UtilsStr";
 import AlinaTableJson                       from "@/components/_widget/AlinaTableJson/index.vue";
-import AlinaFileUploader                    from "@/components/elements/form/AlinaFileUploader.vue";
-import aInput                               from "@/components/elements/form/aInput.vue";
-import aSelect                              from "@/components/elements/form/aSelect.vue";
+import AlinaFileUploader                    from "@/components/_elements/form/AlinaFileUploader.vue";
+import aInput                               from "@/components/_elements/form/aInput.vue";
+import aSelect                              from "@/components/_elements/form/aSelect.vue";
 
 export default {
   name:       "About",

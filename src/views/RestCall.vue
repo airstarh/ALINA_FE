@@ -278,11 +278,11 @@
 </template>
 
 <script>
-import StandardButtons from "../components/elements/form/StandardButtons";
-import BtstrpBadge     from "../components/elements/BtstrpBadge";
+import StandardButtons from "../components/_elements/form/StandardButtons";
+import BtstrpBadge     from "../components/_elements/BtstrpBadge";
 import Ajax            from "../services/Ajax";
 import AjaxAlina       from "../services/AjaxAlina";
-import aInput          from "@/components/elements/form/aInput";
+import aInput          from "@/components/_elements/form/aInput";
 
 export default {
   name:       "RestCall",

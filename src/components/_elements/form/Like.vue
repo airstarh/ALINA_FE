@@ -115,7 +115,7 @@
 import CurrentUser from "@/services/CurrentUser";
 import ConfigApi   from "@/configs/ConfigApi";
 import AjaxAlina   from "@/services/AjaxAlina";
-import Paginator   from "@/components/elements/form/Paginator";
+import Paginator   from "@/components/_elements/form/Paginator";
 import UtilsStr    from "@/Utils/UtilsStr.js";
 
 export default {

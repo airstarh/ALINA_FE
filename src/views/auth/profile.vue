@@ -164,17 +164,17 @@
 
 <script>
 // @ is an alias to /src
-import StandardButtons from "@/components/elements/form/StandardButtons.vue";
-import aInput          from "@/components/elements/form/aInput.vue";
+import StandardButtons from "@/components/_elements/form/StandardButtons.vue";
+import aInput          from "@/components/_elements/form/aInput.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
 import CurrentUser     from "@/services/CurrentUser";
-import AlinaDatePicker from "@/components/elements/form/AlinaDatePicker.vue";
+import AlinaDatePicker from "@/components/_elements/form/AlinaDatePicker.vue";
 import tale_feed       from "@/views/tale/feed.vue";
 import UtilsObject     from "@/Utils/UtilsObject";
 import UtilsStr        from "@/Utils/UtilsStr";
 import UtilsDate       from "../../Utils/UtilsDate";
-import BorgEditor      from "@/components/elements/BorgEditor/index.vue";
+import BorgEditor      from "@/components/_elements/BorgEditor/index.vue";
 import UserAdminBlock  from "@/components/auth/UserAdminBlock.vue";
 import {
   createProfileSessionKey,

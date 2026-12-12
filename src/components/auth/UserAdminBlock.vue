@@ -187,10 +187,10 @@
 <script>
 import AjaxAlina         from '@/services/AjaxAlina';
 import ConfigApi         from '@/configs/ConfigApi';
-import aInput            from '@/components/elements/form/aInput.vue';
-import aSelect           from '@/components/elements/form/aSelect.vue';
-import AlinaDatePicker   from '@/components/elements/form/AlinaDatePicker.vue';
-import AlinaFileUploader from '@/components/elements/form/AlinaFileUploader.vue';
+import aInput            from '@/components/_elements/form/aInput.vue';
+import aSelect           from '@/components/_elements/form/aSelect.vue';
+import AlinaDatePicker   from '@/components/_elements/form/AlinaDatePicker.vue';
+import AlinaFileUploader from '@/components/_elements/form/AlinaFileUploader.vue';
 
 export default {
   name:       'UserAdminBlock',
