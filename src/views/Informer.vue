@@ -7,7 +7,6 @@
   </div>
 </template>
 <script>
-// @ is an alias to /src
 import Clock from "@/components/_widget/Clock";
 export default {
   name:       "Informer",
