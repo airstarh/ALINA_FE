@@ -2,30 +2,30 @@
   <div>
     <div
       class="scrolling-wrapper"
->
+    >
       <div
         v-for="(row, index) in pJson"
         :key="index"
         class="scrolling-item"
->
+      >
         <div
           v-if="modeEdit"
           class="text-start"
->
+        >
           <div
             v-if="isCurrentUserAllowedEdit(row)"
             class="mt-2"
->
+          >
             <aInput
               v-model="row.name_human"
               :maxLength="200"
               :modeEdit="modeEdit"
               componentDisplay="block"
               :placeholder="$t('File Name')"
-/>
+            />
             <div
               class="file-order-controls"
->
+            >
               <aInput
                 v-model="row.order"
                 type="number"
@@ -34,43 +34,43 @@
                 inputWidth="8ch"
                 :placeholder="$t('File Order')"
                 componentDisplay="block"
-/>
+              />
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === 0"
                 @click="$emit('onMove', index, -1)"
->
-{{ $t("i_up") }}
-</b-button>
+              >
+                {{ $t("i_up") }}
+              </b-button>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === pJson.length - 1"
                 @click="$emit('onMove', index, 1)"
->
-{{ $t("i_down") }}
-</b-button>
+              >
+                {{ $t("i_down") }}
+              </b-button>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === 0"
                 @click="$emit('onMoveTo', index, 0)"
->
-{{ $t("i_first") }}
-</b-button>
+              >
+                {{ $t("i_first") }}
+              </b-button>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === pJson.length - 1"
                 @click="$emit('onMoveTo', index, pJson.length - 1)"
->
-{{ $t("i_last") }}
-</b-button>
+              >
+                {{ $t("i_last") }}
+              </b-button>
             </div>
             <!-- Individual save is intentionally disabled: files are saved by the top bulk-save button.
             <div class="d-flex mt-3 mb-3" style="gap:5mm;">
@@ -86,20 +86,20 @@
 
         <AlinAFile
           :p-file-json="row"
->
+        >
           <template
             v-if="isCurrentUserAllowedEdit(row)"
             #meta-actions
->
+          >
             <button
               type="button"
               class="file-delete-button"
               :title="$t('Delete')"
               :aria-label="$t('Delete')"
               @click="$emit('onDelete', row, index)"
->
-{{ $t("i_delete") }}
-</button>
+            >
+              {{ $t("i_delete") }}
+            </button>
           </template>
         </AlinAFile>
       </div>
