@@ -1,9 +1,10 @@
-import Expect from './Expect'
-import CurrentLocale                 from "@/services/CurrentLocale";
+import Expect                          from './Expect'
+import CurrentLocale                   from "@/services/CurrentLocale";
 import { MyCustomUploadAdapterPlugin } from "@/Utils/AlinaCustomUploader";
-import { videoEmbedProvider } from "./videoEmbed";
+import { videoEmbedProvider }          from "./videoEmbed";
 
-export default class Adjustment {
+export default class Adjustment
+{
   ck = null
   // PRODUCTION
   key =
@@ -16,30 +17,33 @@ export default class Adjustment {
   tools = null
   lang = 'en'
 
-  constructor () {
+  constructor ()
+  {
     // this.setConfig(window.CKEDITOR);
     const _this = this
-    this.ready = Expect(window, 'CKEDITOR', _this, 'ck').then(ck => {
+    this.ready  = Expect(window, 'CKEDITOR', _this, 'ck').then(ck =>
+    {
       _this.setConfig(ck)
       return {
         editor: _this.editor,
-        tools: _this.tools
+        tools:  _this.tools
       }
     })
   }
   
-  setConfig (ck) {
+  setConfig (ck)
+  {
     this.editor = ck.ClassicEditor
-    this.tools = {
-      licenseKey: this.key,
-      language: CurrentLocale.language,
+    this.tools  = {
+      licenseKey:   this.key,
+      language:     CurrentLocale.language,
       extraPlugins: [MyCustomUploadAdapterPlugin],
       // TODO: Investigate, how is correct to use settings below:...
       // allowedContent: true,
       // enterMode: ck.ENTER_BR,
       // shiftEnterMode: ck.ENTER_P,
       // extraAllowedContent: 'br(*)',
-      plugins: [
+      plugins:      [
         ck.Image,
         ck.ImageInsert,
         ck.ImageToolbar,
@@ -79,7 +83,7 @@ export default class Adjustment {
 
       toolbar: {
         shouldNotGroupWhenFull: true,
-        items: [
+        items:                  [
           'imageInsert',
           'mediaEmbed',
           '|',
@@ -116,15 +120,17 @@ export default class Adjustment {
           'insertTable',
         ]
       },
+
       table: {
         contentToolbar: [
-            'tableProperties',
+          'tableProperties',
           'tableRow',
           'tableColumn',
           'mergeTableCells',
           'tableCellProperties'
         ]
       },
+
       image: {
         toolbar: [
           'imageStyle:block',
@@ -145,29 +151,32 @@ export default class Adjustment {
         //     }
         // }
       },
+
       mediaEmbed: {
         previewsInData: true,
         extraProviders: [
           videoEmbedProvider,
           {
             name: 'allAudio',
-            url: [
+            url:  [
               /^https?:\/\/(.+)\.(mp3)/,
               /^https?:\/\/(.+)\.(wav)/,
               /^https?:\/\/(.+)\.(ape)/,
               /^https?:\/\/(.+)\.(flac)/
             ],
-            html: match => {
+            html: match =>
+            {
               const vocTypes = {
-                mp3: 'mp3',
-                wav: 'wav',
-                ape: 'ape',
+                mp3:  'mp3',
+                wav:  'wav',
+                ape:  'ape',
                 flac: 'flac'
               }
-              const id = match[0]
+
+              const id       = match[0]
               //const trackName = id.split(/[#?]/)[0].split('.').pop().trim();
               const trackName = id.split('/').pop()
-              const type = vocTypes[match[2]]
+              const type      = vocTypes[match[2]]
               return (
                 '<figure class="alina-figure-content">' +
                 '<audio controls style="width: 100%; margin: 0 auto; text-align: center;" preload="none">' +
@@ -182,10 +191,11 @@ export default class Adjustment {
           },
           {
             name: 'vk',
-            url: [
+            url:  [
               /^https?:\/\/vk\.com\/video_ext\.php\?(?:oid=-?\d+&id=\d+&hash=[a-f0-9]+|hash=[a-f0-9]+)&hd=\d$/i
             ],
-            html: match => {
+            html: match =>
+            {
               const url = match[0];
               return (
                 '<iframe ' +
@@ -199,11 +209,12 @@ export default class Adjustment {
           },
           {
             name: 'vkVideo',
-            url: [
+            url:  [
               // Matches VK video embed URLs (supports both oid+id and hash-only formats)
               /^https?:\/\/vkvideo\.ru\/video_ext\.php\?(?:oid=-?\d+&id=\d+&hash=[a-f0-9]+|hash=[a-f0-9]+)&hd=\d$/i
             ],
-            html: match => {
+            html: match =>
+            {
               const url = match[0];
               return (
                 '<iframe ' +
@@ -217,11 +228,12 @@ export default class Adjustment {
           },
           {
             name: 'rutube',
-            url: [
+            url:  [
               // Matches Rutube embed URLs (with optional trailing slash)
               /^https?:\/\/rutube\.ru\/play\/embed\/[a-f0-9]+\/?$/i
             ],
-            html: match => {
+            html: match =>
+            {
               const url = match[0].replace(/\/$/, ''); // Remove trailing slash if present
               return (
                 '<iframe ' +
@@ -235,14 +247,15 @@ export default class Adjustment {
           },
         ]
       },
+
       link: {
         decorators: {
           addTargetToExternalLinks: {
-            mode: 'manual',
-            label: 'Open in a new tab',
+            mode:       'manual',
+            label:      'Open in a new tab',
             attributes: {
               target: '_blank',
-              rel: 'noopener noreferrer'
+              rel:    'noopener noreferrer'
             }
           }
         }
