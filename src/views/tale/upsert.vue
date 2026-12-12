@@ -588,7 +588,7 @@ import CmpYandexMap             from "@/components/_elements/CmpYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
 import CmpBtnCrud               from "@/components/_elements/CmpBtnCrud.vue";
 import CmpFileUploader          from "@/components/_elements/CmpFileManager/AlinaFileUploader.vue";
-import CmpUserAvatar            from "@/components/_widget/UserAvatar.vue";
+import CmpUserAvatar            from "@/components/_widget/CmpUserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
 import CmpEditor                from "@/components/_elements/BorgEditor/index.vue";
