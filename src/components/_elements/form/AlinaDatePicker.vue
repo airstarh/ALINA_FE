@@ -135,7 +135,7 @@
 <script>
 
 import UtilsDate from "@/Utils/UtilsDate";
-import aInput    from "@/components/_elements/form/aInput.vue";
+import aInput    from "@/components/_elements/aInput.vue";
 
 export default {
   name: "AlinaDatePicker",

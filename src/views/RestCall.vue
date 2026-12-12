@@ -282,7 +282,7 @@ import StandardButtons from "../components/_elements/form/StandardButtons";
 import BtstrpBadge     from "../components/_elements/BtstrpBadge";
 import Ajax            from "../services/Ajax";
 import AjaxAlina       from "../services/AjaxAlina";
-import aInput          from "@/components/_elements/form/aInput";
+import aInput          from "@/components/_elements/aInput";
 
 export default {
   name:       "RestCall",

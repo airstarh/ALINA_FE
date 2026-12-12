@@ -837,7 +837,7 @@ import { mapActions, mapGetters, mapState } from "vuex";
 import AnObject                             from "../services/AnObject";
 import UtilsDate                            from "@/Utils/UtilsDate";
 import AlinaDatePicker                      from "@/components/_elements/form/AlinaDatePicker";
-import AlinaYandexMap                       from "@/components/_elements/form/AlinaYandexMap";
+import AlinaYandexMap                       from "@/components/_elements//AlinaYandexMap";
 import AjaxAlina                            from "@/services/AjaxAlina";
 import ConfigApi                            from "@/configs/ConfigApi";
 import MessagesObj                          from "@/services/MessagesObj";
@@ -854,7 +854,7 @@ import CurrentUser                          from "@/services/CurrentUser";
 import UtilsStr                             from "@/Utils/UtilsStr";
 import AlinaTableJson                       from "@/components/_widget/AlinaTableJson/index.vue";
 import AlinaFileUploader                    from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
-import aInput                               from "@/components/_elements/form/aInput.vue";
+import aInput                               from "@/components/_elements/aInput.vue";
 import aSelect                              from "@/components/_elements/form/aSelect.vue";
 
 export default {

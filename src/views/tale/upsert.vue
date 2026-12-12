@@ -584,7 +584,7 @@ import Like                     from "@/components/_elements/form/Like.vue";
 import AlinaDatePicker          from "@/components/_elements/form/AlinaDatePicker.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
 import Share                    from "@/components/_elements/form/Share.vue";
-import AlinaYandexMap           from "@/components/_elements/form/AlinaYandexMap.vue";
+import AlinaYandexMap           from "@/components/_elements/AlinaYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
 import btnEditSaveCancelDelete  from "@/components/_elements/form/btnEditSaveCancelDelete.vue";
 import AlinaFileUploader        from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
@@ -592,7 +592,7 @@ import UserAvatar               from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
 import BorgEditor               from "@/components/_elements/BorgEditor/index.vue";
-import aInput                   from "@/components/_elements/form/aInput.vue";
+import aInput                   from "@/components/_elements/aInput.vue";
 import { consumeChatTaleDraft } from "@/services/ChatTaleDraft.js";
 import {
   createTaleSessionKey,
