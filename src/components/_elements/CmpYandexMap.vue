@@ -199,7 +199,7 @@
 import UtilsData               from "@/Utils/UtilsData";
 import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
-import aInput                  from "@/components/_elements/aInput";
+import aInput                  from "@/components/_elements/aInput.vue";
 
 export default {
   name:       "AlinaYandexMap",
