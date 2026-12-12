@@ -111,7 +111,7 @@
 import AjaxAlina from '@/services/AjaxAlina';
 import ConfigApi from '@/configs/ConfigApi';
 import Paginator from '@/components/_elements/CmpPaginator.vue';
-import aInput    from '@/components/_elements/aInput.vue';
+import aInput    from '@/components/_elements/CmpInput.vue';
 import UtilsStr  from '@/Utils/UtilsStr';
 
 export default {

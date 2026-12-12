@@ -187,7 +187,7 @@
 <script>
 import AjaxAlina         from '@/services/AjaxAlina';
 import ConfigApi         from '@/configs/ConfigApi';
-import aInput            from '@/components/_elements/aInput.vue';
+import aInput            from '@/components/_elements/CmpInput.vue';
 import aSelect           from '@/components/_elements/aSelect.vue';
 import AlinaDatePicker   from '@/components/_elements/CmpDate.vue';
 import AlinaFileUploader from '@/components/_elements/AlinaFileManager/AlinaFileUploader.vue';

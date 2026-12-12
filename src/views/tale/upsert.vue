@@ -592,7 +592,7 @@ import CmpUserAvatar            from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
 import CmpEditor                from "@/components/_elements/BorgEditor/index.vue";
-import CmpInput                 from "@/components/_elements/aInput.vue";
+import CmpInput                 from "@/components/_elements/CmpInput.vue";
 import { consumeChatTaleDraft } from "@/services/ChatTaleDraft.js";
 import {
   createTaleSessionKey,

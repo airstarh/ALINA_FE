@@ -165,7 +165,7 @@
 <script>
 // @ is an alias to /src
 import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
-import aInput          from "@/components/_elements/aInput.vue";
+import aInput          from "@/components/_elements/CmpInput.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
 import CurrentUser     from "@/services/CurrentUser";
