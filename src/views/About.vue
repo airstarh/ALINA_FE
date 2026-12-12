@@ -931,16 +931,6 @@ export default {
     };
   },
 
-  mounted()
-  {
-    this.svg001();
-  },
-
-  created()
-  {
-    this.dateplayer();
-  },
-
   computed: {
     UtilsDate()
     {
@@ -953,6 +943,16 @@ export default {
     {
       return this.lodash.partition(this.lodashExample, (n) => n % 2);
     },
+  },
+
+  mounted()
+  {
+    this.svg001();
+  },
+
+  created()
+  {
+    this.dateplayer();
   },
 
   methods: {
@@ -1042,17 +1042,5 @@ export default {
     height: 100px;
   }
 
-  & * {
-    /* outline: yellow solid 1px; */
-
-    /* region WORD WRAP */
-    /* word-break: break-word; */
-    /* overflow-wrap: break-word; */
-    /* word-wrap: break-word; Legacy */
-    /* white-space: pre-wrap; */
-    /* hyphens: auto; */
-    /* -webkit-hyphens: auto; */
-    /* endregion WORD WRAP */
-  }
 }
 </style>

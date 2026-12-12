@@ -280,13 +280,8 @@
   </div>
 </template>
 <script>
-import StandardButtons                  from "@/components/elements/form/StandardButtons.vue";
 import ConfigApi                        from "@/configs/ConfigApi";
 import AjaxAlina                        from "@/services/AjaxAlina";
-import AlinaYandexMap                   from "@/components/elements/form/AlinaYandexMap.vue";
-import Comment                          from "@/components/elements/form/Comment.vue";
-import Like                             from "@/components/elements/form/Like.vue";
-import Share                            from "@/components/elements/form/Share.vue";
 import Paginator                        from "@/components/elements/form/Paginator.vue";
 import tale_upsert                      from "@/views/tale/upsert.vue";
 import {shouldReloadFeedForRouteChange} from "@/services/FeedNavigation";
@@ -302,11 +297,6 @@ export default {
   name: "TaleFeed",
 
   components: {
-    AlinaYandexMap,
-    Share,
-    StandardButtons,
-    Comment,
-    Like,
     Paginator,
     tale_upsert,
   },

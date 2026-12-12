@@ -1,25 +1,68 @@
 <template>
-  <div class="container">
-    <div class="row align-items-center vh-almost-100">
-      <div class="col-md-6 mx-auto">
-        <router-link to="/auth/login"
-                     class="btn btn-sm btn-primary"
+  <div
+    class="container"
+  >
+    <div
+      class="row align-items-center vh-almost-100"
+    >
+      <div
+        class="col-md-6 mx-auto"
+      >
+        <router-link
+          to="/auth/login"
+          class="btn btn-sm btn-primary"
         >{{ $t("TXT_LOGIN") }}
         </router-link>
         &nbsp;
-        <router-link v-if="registrationAllowed" to="/auth/register"
-                     class="btn btn-sm btn-primary"
+        <router-link
+          v-if="registrationAllowed"
+          to="/auth/register"
+          class="btn btn-sm btn-primary"
         >{{ $t("TXT_REGISTER") }}
         </router-link>
-        <form action="" method="post" enctype="multipart/form-data">
-          <h1>{{$t("TXT_RESET_PASS_CODE")}}</h1>
-          <input type="text" v-model="post.mail" :placeholder="$t('TXT_MAIL')" class="form-control">
-          <input type="text" v-model="post.reset_code" :placeholder="$t('TXT_CODE')" class="form-control">
-          <input type="password" v-model="post.password" :placeholder="$t('TXT_PASSWORD')" class="form-control">
-          <input type="password" v-model="post.confirm_password" :placeholder="$t('TXT_REPEAT')" class="form-control">
-          <input type="hidden" v-model="post.form_id" class="form-control">
-          <div class="m-1">&nbsp;</div>
-          <StandardButtons :onGo="runAJax"></StandardButtons>
+        <form
+          action=""
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <h1>{{ $t("TXT_RESET_PASS_CODE") }}</h1>
+          <input
+            v-model="post.mail"
+            type="text"
+            :placeholder="$t('TXT_MAIL')"
+            class="form-control"
+          >
+          <input
+            v-model="post.reset_code"
+            type="text"
+            :placeholder="$t('TXT_CODE')"
+            class="form-control"
+          >
+          <input
+            v-model="post.password"
+            type="password"
+            :placeholder="$t('TXT_PASSWORD')"
+            class="form-control"
+          >
+          <input
+            v-model="post.confirm_password"
+            type="password"
+            :placeholder="$t('TXT_REPEAT')"
+            class="form-control"
+          >
+          <input
+            v-model="post.form_id"
+            type="hidden"
+            class="form-control"
+          >
+          <div
+            class="m-1"
+          >
+&nbsp;
+          </div>
+          <StandardButtons
+            :onGo="runAJax"
+          />
         </form>
       </div>
     </div>
@@ -35,14 +78,20 @@ import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
 import CurrentUser     from "@/services/CurrentUser";
 export default {
-  name: "auth_reset_password_with_code",
-  data() {
+  name:       "AuthResetPasswordWithCode",
+  components: {
+    StandardButtons
+  },
+
+  data()
+  {
     return {
       registrationAllowed: String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
-      options: {
+      options:             {
         url: `${ConfigApi.url_base}/auth/ResetPasswordWithCode`
       },
-      post:    {
+
+      post: {
         mail:             '',
         reset_code:       '',
         password:         '',
@@ -51,19 +100,19 @@ export default {
       }
     }
   },
-  components: {
-    StandardButtons
-  },
-  methods:    {
-    runAJax() {
+
+  methods: {
+    runAJax()
+    {
       const oAjax = AjaxAlina.newInst({
         url:        this.options.url,
         postParams: this.post,
         method:     'POST',
-        onDone:     (aja) => {
+        onDone:     (aja) =>
+        {
         }
       })
-      .go();
+        .go();
     }
   }
 };

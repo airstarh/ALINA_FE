@@ -1,20 +1,54 @@
 <template>
   <div>
-    <div class="container mt-3 mb-3 p-0">
-      <div class="row g-0 mt-2 mb-2">
-        <div class="col"></div>
-        <div class="col-auto row g-0 justify-content-end" style="gap:5mm;">
-          <sup class="f-left text-sm">[ID {{ post.id }}: {{ roleSummary(post) }}]</sup>
-          <button v-if="options.modeEdit && CU.ownsOrAdminOrModerator(post.id)" @click="ajaDeleteUser(post)" class="btn btn-a" style="min-width: 8ch;">{{ $t("i_delete") }}</button>
-          <button v-if="CU.ownsOrAdminOrModerator(post.id) && !options.modeEdit" @click="options.modeEdit = !options.modeEdit" class="btn btn-a">{{ options.modeEdit ? $t("i_cancel") : $t("i_edit") }}</button>
-          <StandardButtons v-if="CU.ownsOrAdminOrModerator(post.id) && options.modeEdit" :onGo="runAJax"></StandardButtons>
+    <div
+      class="container mt-3 mb-3 p-0"
+    >
+      <div
+        class="row g-0 mt-2 mb-2"
+      >
+        <div
+          class="col"
+        />
+        <div
+          class="col-auto row g-0 justify-content-end"
+          style="gap:5mm;"
+        >
+          <sup
+            class="f-left text-sm"
+          >[ID {{ post.id }}: {{ roleSummary(post) }}]</sup>
+          <button
+            v-if="options.modeEdit && CU.ownsOrAdminOrModerator(post.id)"
+            class="btn btn-a"
+            style="min-width: 8ch;"
+            @click="ajaDeleteUser(post)"
+          >
+            {{ $t("i_delete") }}
+          </button>
+          <button
+            v-if="CU.ownsOrAdminOrModerator(post.id) && !options.modeEdit"
+            class="btn btn-a"
+            @click="options.modeEdit = !options.modeEdit"
+          >
+            {{ options.modeEdit ? $t("i_cancel") : $t("i_edit") }}
+          </button>
+          <StandardButtons
+            v-if="CU.ownsOrAdminOrModerator(post.id) && options.modeEdit"
+            :onGo="runAJax"
+          />
         </div>
       </div>
     </div>
 
-    <div class="container-fluid container-bio">
-      <div class="row g-0 row-bio" style="gap:7mm;">
-        <div class="col item-bio item-photo">
+    <div
+      class="container-fluid container-bio"
+    >
+      <div
+        class="row g-0 row-bio"
+        style="gap:7mm;"
+      >
+        <div
+          class="col item-bio item-photo"
+        >
           <aInput
             v-if="options.modeEdit"
             type="file"
@@ -24,100 +58,132 @@
             accept="image/*"
             :multiple="false"
             :idNameKey="ConfigApi.ALINA_FILE_UPLOAD_KEY"
-            @change="onChangeFileField" />
-          <div></div>
-          <img v-if="post.emblem" :src="emblemUrl" class="avatar rounded">
-          <img v-if="!post.emblem" src="@/assets/anarki.png" class="avatar">
+            @change="onChangeFileField"
+          />
+          <div />
+          <img
+            v-if="post.emblem"
+            :src="emblemUrl"
+            class="avatar rounded"
+          >
+          <img
+            v-if="!post.emblem"
+            src="@/assets/anarki.png"
+            class="avatar"
+          >
         </div>
-        <div class="col item-bio item-about-info">
-          <div class="item-about">
-            <div class="text-center">
-              <h1 class="profile-name notranslate font-weight-bold mb-4 d-flex flex-wrap justify-content-center">
-                <aInput v-model="post.firstname" :modeEdit="options.modeEdit" :placeholder="$t('First name')" inputAlign="center"/>
-                <aInput v-model="post.lastname" :modeEdit="options.modeEdit" :placeholder="$t('Last name')" inputAlign="center"/>
+        <div
+          class="col item-bio item-about-info"
+        >
+          <div
+            class="item-about"
+          >
+            <div
+              class="text-center"
+            >
+              <h1
+                class="profile-name notranslate font-weight-bold mb-4 d-flex flex-wrap justify-content-center"
+              >
+                <aInput
+                  v-model="post.firstname"
+                  :modeEdit="options.modeEdit"
+                  :placeholder="$t('First name')"
+                  inputAlign="center"
+                />
+                <aInput
+                  v-model="post.lastname"
+                  :modeEdit="options.modeEdit"
+                  :placeholder="$t('Last name')"
+                  inputAlign="center"
+                />
               </h1>
 
-              <div class="mb-4">
-                <AlinaDatePicker v-model="post.birth" label="Birth" idq="birth" class="notranslate" format="dateTime" :modeEdit="options.modeEdit"></AlinaDatePicker>
+              <div
+                class="mb-4"
+              >
+                <AlinaDatePicker
+                  v-model="post.birth"
+                  label="Birth"
+                  idq="birth"
+                  class="notranslate"
+                  format="dateTime"
+                  :modeEdit="options.modeEdit"
+                />
               </div>
 
-              <div class="mb-4">
-                <aInput v-model="post.mail" type="email" :formatter="UtilsStr.transformEmail" />
+              <div
+                class="mb-4"
+              >
+                <aInput
+                  v-model="post.mail"
+                  type="email"
+                  :formatter="UtilsStr.transformEmail"
+                />
               </div>
-
             </div>
           </div>
-          <div class="item-info">
-            <BorgEditor :modeEdit="options.modeEdit" v-model="post.about_myself" />
+          <div
+            class="item-info"
+          >
+            <BorgEditor
+              v-model="post.about_myself"
+              :modeEdit="options.modeEdit"
+            />
           </div>
         </div>
-
       </div>
     </div>
 
-    <StandardButtons v-if="options.modeEdit" :onGo="runAJax" class="mt-5"></StandardButtons>
+    <StandardButtons
+      v-if="options.modeEdit"
+      :onGo="runAJax"
+      class="mt-5"
+    />
 
-    <UserAdminBlock v-if="canAdministrateUsers && post.id" :key="post.id" :userId="post.id"
-                    @saved="applyAdministrativeUpdate" @roles-changed="applyRoleSelection" />
+    <UserAdminBlock
+      v-if="canAdministrateUsers && post.id"
+      :key="post.id"
+      :userId="post.id"
+      @saved="applyAdministrativeUpdate"
+      @roles-changed="applyRoleSelection"
+    />
 
-    <div class="mt-5">&nbsp;</div>
+    <div
+      class="mt-5"
+    >
+&nbsp;
+    </div>
     <tale_feed
-      v-if="this.curId"
+      v-if="curId"
       route-context="profile"
       :doShowAuthorInfo="false"
-      :queryProps="{owner: this.curId}">
-    </tale_feed>
-
+      :queryProps="{owner: curId}"
+    />
   </div>
 </template>
 
 <script>
 // @ is an alias to /src
 import StandardButtons from "@/components/elements/form/StandardButtons.vue";
-import aInput from "@/components/elements/form/aInput.vue";
-import ConfigApi from "@/configs/ConfigApi";
-import AjaxAlina from "@/services/AjaxAlina";
-import CurrentUser from "@/services/CurrentUser";
+import aInput          from "@/components/elements/form/aInput.vue";
+import ConfigApi       from "@/configs/ConfigApi";
+import AjaxAlina       from "@/services/AjaxAlina";
+import CurrentUser     from "@/services/CurrentUser";
 import AlinaDatePicker from "@/components/elements/form/AlinaDatePicker.vue";
-import tale_feed from "@/views/tale/feed.vue";
-import UtilsObject from "@/Utils/UtilsObject";
-import UtilsStr from "@/Utils/UtilsStr";
-import UtilsDate from "../../Utils/UtilsDate";
-import BorgEditor from "@/components/BorgEditor/index.vue";
-import UserAdminBlock from "@/components/auth/UserAdminBlock.vue";
+import tale_feed       from "@/views/tale/feed.vue";
+import UtilsObject     from "@/Utils/UtilsObject";
+import UtilsStr        from "@/Utils/UtilsStr";
+import UtilsDate       from "../../Utils/UtilsDate";
+import BorgEditor      from "@/components/BorgEditor/index.vue";
+import UserAdminBlock  from "@/components/auth/UserAdminBlock.vue";
 import {
   createProfileSessionKey,
   readSessionState,
   writeSessionState,
-} from "@/services/FeedSessionState";
+}                      from "@/services/FeedSessionState";
 //#####
 export default {
-  name: "auth_profile",
-  data() {
-    return {
-      UtilsStr,
-      ConfigApi: ConfigApi,
-      CU: CurrentUser.obj(),
-      savedScrollPosition: 0,
-      options: {
-        url: `${ConfigApi.url_base}/auth/profile`,
-        urlEmblem: `${ConfigApi.url_base}/FileUpload/CkEditor`,
-        urlDelete: `${ConfigApi.url_base}/auth/UserDelete`,
-        dateFields: ['birth'],
-        modeEdit: false,
-      },
-      post: {
-        id: '',
-        mail: '',
-        firstname: '',
-        lastname: '',
-        birth: null,
-        about_myself: '',
-        emblem: '',
-        form_id: 'profile',
-      }
-    }
-  },
+  name:       "AuthProfile",
   components: {
     StandardButtons,
     aInput,
@@ -126,72 +192,183 @@ export default {
     BorgEditor,
     UserAdminBlock,
   },
-  created() {
-    if (!this.restoreSessionState()) {
+
+  beforeRouteLeave(to, from)
+  {
+    this.savedScrollPosition = window.scrollY;
+    this.saveSessionState();
+  },
+
+  data()
+  {
+    return {
+      UtilsStr,
+      ConfigApi:           ConfigApi,
+      CU:                  CurrentUser.obj(),
+      savedScrollPosition: 0,
+      options:             {
+        url:        `${ConfigApi.url_base}/auth/profile`,
+        urlEmblem:  `${ConfigApi.url_base}/FileUpload/CkEditor`,
+        urlDelete:  `${ConfigApi.url_base}/auth/UserDelete`,
+        dateFields: ['birth'],
+        modeEdit:   false,
+      },
+
+      post: {
+        id:           '',
+        mail:         '',
+        firstname:    '',
+        lastname:     '',
+        birth:        null,
+        about_myself: '',
+        emblem:       '',
+        form_id:      'profile',
+      }
+    }
+  },
+
+  computed: {
+    canAdministrateUsers()
+    {
+      return this.CU.isAdmin() || this.CU.isModerator();
+    },
+
+    emblemUrl()
+    {
+      const path = this.post.emblem;
+
+      if (!path || /^https?:\/\//i.test(path))
+      {
+        return path;
+      }
+
+      const baseUrl = import.meta.env.VITE_APP_ALINA_DOMAIN || window.location.origin;
+
+      try
+      {
+        return new URL(path, baseUrl).href;
+      }
+      catch
+      {
+        return path;
+      }
+    },
+
+    UtilsDate()
+    {
+      return UtilsDate
+    },
+
+    curId()
+    {
+      let id = null;
+
+      if (this?.$route?.params?.id)
+      {
+        id = this.$route.params.id;
+      }
+      else
+      {
+        id = CurrentUser.obj().attributes.id;
+      }
+
+      return id;
+    }
+  },
+
+  watch: {
+    curId: function (newVal)
+    {
+      this.fetchProfile(newVal);
+    }
+  },
+
+  created()
+  {
+    if (!this.restoreSessionState())
+    {
       this.fetchProfile(this.curId);
     }
   },
-  mounted() {
+
+  mounted()
+  {
     window.addEventListener("pagehide", this.saveSessionState);
   },
-  activated() {
-    this.$nextTick(() => {
+
+  activated()
+  {
+    this.$nextTick(() =>
+    {
       window.scrollTo({
-        left: 0,
-        top: this.savedScrollPosition,
+        left:     0,
+        top:      this.savedScrollPosition,
         behavior: "auto",
       });
     });
   },
-  beforeRouteLeave(to, from) {
-    this.savedScrollPosition = window.scrollY;
-    this.saveSessionState();
-  },
-  beforeUnmount() {
+
+  beforeUnmount()
+  {
     window.removeEventListener("pagehide", this.saveSessionState);
     this.saveSessionState();
   },
+
   methods: {
-    roleSummary(person) {
+    roleSummary(person)
+    {
       const roles = [...new Set((person.roles || []).map(role => String(role).trim()).filter(Boolean))];
       return roles.length ? roles.map(role => this.$t(role)).join(', ') : this.$t('NO_ROLES');
     },
-    mergeProfile(user) {
-      const roles = Array.isArray(user?.roles)
+
+    mergeProfile(user)
+    {
+      const roles     = Array.isArray(user?.roles)
         ? [...new Set(user.roles.map(role => String(role).trim()).filter(Boolean))]
         : [...(this.post.roles || [])];
-      this.post = UtilsObject.mergeRecursively(this.post, user);
+      this.post       = UtilsObject.mergeRecursively(this.post, user);
       this.post.roles = roles;
     },
-    sessionKey(owner = this.curId) {
+
+    sessionKey(owner = this.curId)
+    {
       return createProfileSessionKey(owner);
     },
-    saveSessionState() {
+
+    saveSessionState()
+    {
       this.savedScrollPosition = window.scrollY;
       writeSessionState(sessionStorage, this.sessionKey(), {
-        post: this.post,
+        post:           this.post,
         scrollPosition: this.savedScrollPosition,
       });
     },
-    restoreSessionState() {
+
+    restoreSessionState()
+    {
       const saved = readSessionState(sessionStorage, this.sessionKey());
 
-      if (!saved?.post || String(saved.post.id) !== String(this.curId) || !Array.isArray(saved.post.roles)) {
+      if (!saved?.post || String(saved.post.id) !== String(this.curId) || !Array.isArray(saved.post.roles))
+      {
         return false;
       }
 
-      this.post = saved.post;
+      this.post                = saved.post;
       this.savedScrollPosition = Number(saved.scrollPosition) || 0;
       return true;
     },
+
     //##################################################
     //region Define User
-    fetchProfile(id, callback) {
+    fetchProfile(id, callback)
+    {
       AjaxAlina.newInst({
-        url: `${this.options.url}/${id}`,
+        url:    `${this.options.url}/${id}`,
         method: 'GET',
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             this.mergeProfile(aja.respBody.data.user);
             this.options.modeEdit = false;
             this.saveSessionState();
@@ -201,41 +378,50 @@ export default {
         .go();
     }, //endregion Define User
     //##################################################
-    ajaDeleteUser(post) {
+    ajaDeleteUser(post)
+    {
       if (!confirm("Are you sure?")) { return; }
+
       if (!confirm("Are you REALLY sure???")) { return; }
-      const _t = this;
+
+      const _t     = this;
       post.form_id = 'actionUserDelete';
       AjaxAlina.newInst({
-        method: 'POST',
-        url: `${this.options.urlDelete}/${post.id}`,
+        method:     'POST',
+        url:        `${this.options.urlDelete}/${post.id}`,
         postParams: post,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             _t.$router.replace({ path: `/tale/feed` });
           }
         }
       })
         .go();
     }, //##################################################
-    runAJax() {
+    runAJax()
+    {
       const editableFields = ['id', 'mail', 'firstname', 'lastname', 'birth', 'about_myself', 'emblem', 'language'];
-      const postParams = Object.fromEntries(
+      const postParams     = Object.fromEntries(
         editableFields
           .filter(field => Object.prototype.hasOwnProperty.call(this.post, field))
           .map(field => [field, this.post[field]])
       );
-      postParams.form_id = 'profile';
+      postParams.form_id   = 'profile';
       AjaxAlina.newInst({
         method: 'POST',
-        url: this.options.url,
+        url:    this.options.url,
         postParams,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             const savedUser = aja.respBody.data.user;
             this.mergeProfile(savedUser);
 
-            if (this.CU.owns(savedUser.id ?? this.post.id)) {
+            if (this.CU.owns(savedUser.id ?? this.post.id))
+            {
               this.CU.applyAttributes({
                 ...this.CU.attributes,
                 ...savedUser,
@@ -249,17 +435,21 @@ export default {
       })
         .go();
     }, //##################################################
-    onChangeFileField(fileList) {
+    onChangeFileField(fileList)
+    {
       AjaxAlina.newInst({
-        method: 'POST',
-        url: this.options.urlEmblem,
-        enctype: 'multipart/form-data',
+        method:     'POST',
+        url:        this.options.urlEmblem,
+        enctype:    'multipart/form-data',
         postParams: {
-          "form_id": "actionCommon",
+          "form_id":  "actionCommon",
           "userfile": fileList,
         },
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             this.post.emblem = aja.respBody.data.url;
             this.saveSessionState();
           }
@@ -267,53 +457,23 @@ export default {
       })
         .go();
     },
-    applyAdministrativeUpdate(savedUser) {
+
+    applyAdministrativeUpdate(savedUser)
+    {
       this.mergeProfile(savedUser);
-      if (this.CU.owns(savedUser.id)) {
+
+      if (this.CU.owns(savedUser.id))
+      {
         this.CU.applyAttributes({...this.CU.attributes, ...savedUser});
       }
+
       this.saveSessionState();
     },
-    applyRoleSelection(roles) {
+
+    applyRoleSelection(roles)
+    {
       this.post.roles = [...new Set(roles)];
     },
-  },
-  computed: {
-    canAdministrateUsers() {
-      return this.CU.isAdmin() || this.CU.isModerator();
-    },
-    emblemUrl() {
-      const path = this.post.emblem;
-
-      if (!path || /^https?:\/\//i.test(path)) {
-        return path;
-      }
-
-      const baseUrl = import.meta.env.VITE_APP_ALINA_DOMAIN || window.location.origin;
-
-      try {
-        return new URL(path, baseUrl).href;
-      } catch {
-        return path;
-      }
-    },
-    UtilsDate() {
-      return UtilsDate
-    },
-    curId() {
-      let id = null;
-      if (this?.$route?.params?.id) {
-        id = this.$route.params.id;
-      } else {
-        id = CurrentUser.obj().attributes.id;
-      }
-      return id;
-    }
-  },
-  watch: {
-    curId: function (newVal) {
-      this.fetchProfile(newVal);
-    }
   }
 };
 </script>

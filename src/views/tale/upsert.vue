@@ -576,7 +576,6 @@
 
 <script>
 import UtilsData                from "@/Utils/UtilsData";
-import StandardButtons          from "@/components/elements/form/StandardButtons.vue";
 import ConfigApi                from "@/configs/ConfigApi";
 import AjaxAlina                from "@/services/AjaxAlina";
 import CurrentUser              from "@/services/CurrentUser";
@@ -611,7 +610,6 @@ export default {
     btnEditSaveCancelDelete,
     Share,
     AlinaYandexMap,
-    StandardButtons,
     Comment,
     Like,
     AlinaDatePicker,

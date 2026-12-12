@@ -1,9 +1,25 @@
 <template>
-  <main class="users-feed">
-    <header class="users-feed-header">
-      <h1 :title="$t('Users')" :aria-label="$t('Users')">👥</h1>
-      <aInput v-model="search" type="text" :modeEdit="true" componentDisplay="block" class="users-feed-search"
-              :placeholder="$t('Search users by name…')" @update:modelValue="scheduleSearch" />
+  <main
+    class="users-feed"
+  >
+    <header
+      class="users-feed-header"
+    >
+      <h1
+        :title="$t('Users')"
+        :aria-label="$t('Users')"
+      >
+        👥
+      </h1>
+      <aInput
+        v-model="search"
+        type="text"
+        :modeEdit="true"
+        componentDisplay="block"
+        class="users-feed-search"
+        :placeholder="$t('Search users by name…')"
+        @update:model-value="scheduleSearch"
+      />
     </header>
 
     <Paginator
@@ -11,26 +27,72 @@
       :pageSize="Number(pagination.pageSize)"
       :rowsTotal="Number(pagination.rowsTotal)"
       :pagesTotal="Number(pagination.pagesTotal)"
-      :onClickPage="pageChange" />
+      :onClickPage="pageChange"
+    />
 
-    <p v-if="loading" class="users-feed-state">{{ $t('i_loading') }}</p>
-    <p v-else-if="error" class="users-feed-state users-feed-error">{{ error }}</p>
-    <p v-else-if="!users.length" class="users-feed-state">{{ $t('No users found.') }}</p>
+    <p
+      v-if="loading"
+      class="users-feed-state"
+    >
+      {{ $t('i_loading') }}
+    </p>
+    <p
+      v-else-if="error"
+      class="users-feed-state users-feed-error"
+    >
+      {{ error }}
+    </p>
+    <p
+      v-else-if="!users.length"
+      class="users-feed-state"
+    >
+      {{ $t('No users found.') }}
+    </p>
 
-    <section v-else class="users-feed-list" :aria-label="$t('Users')">
-      <article v-for="person in users" :key="person.id" class="users-feed-card">
-        <router-link :to="`/auth/profile/${person.id}`" class="users-feed-photo">
-          <img v-if="person.emblem" :src="emblemUrl(person.emblem)" :alt="fullName(person)" />
-          <img v-else src="@/assets/anarki.png" :alt="fullName(person)" />
+    <section
+      v-else
+      class="users-feed-list"
+      :aria-label="$t('Users')"
+    >
+      <article
+        v-for="person in users"
+        :key="person.id"
+        class="users-feed-card"
+      >
+        <router-link
+          :to="`/auth/profile/${person.id}`"
+          class="users-feed-photo"
+        >
+          <img
+            v-if="person.emblem"
+            :src="emblemUrl(person.emblem)"
+            :alt="fullName(person)"
+          >
+          <img
+            v-else
+            src="@/assets/anarki.png"
+            :alt="fullName(person)"
+          >
         </router-link>
-        <div class="users-feed-info">
-          <div class="users-feed-identity">
-            <router-link :to="`/auth/profile/${person.id}`" class="users-feed-name">
+        <div
+          class="users-feed-info"
+        >
+          <div
+            class="users-feed-identity"
+          >
+            <router-link
+              :to="`/auth/profile/${person.id}`"
+              class="users-feed-name"
+            >
               {{ fullName(person) }}
             </router-link>
             <small>[ID {{ person.id }}: {{ roleSummary(person) }}]</small>
           </div>
-          <div v-if="person.about_myself" class="users-feed-bio ck ck-content" v-html="bio(person.about_myself)"></div>
+          <div
+            v-if="person.about_myself"
+            class="users-feed-bio ck ck-content"
+            v-html="bio(person.about_myself)"
+          />
         </div>
       </article>
     </section>
@@ -40,7 +102,8 @@
       :pageSize="Number(pagination.pageSize)"
       :rowsTotal="Number(pagination.rowsTotal)"
       :pagesTotal="Number(pagination.pagesTotal)"
-      :onClickPage="pageChange" />
+      :onClickPage="pageChange"
+    />
   </main>
 </template>
 
@@ -48,78 +111,109 @@
 import AjaxAlina from '@/services/AjaxAlina';
 import ConfigApi from '@/configs/ConfigApi';
 import Paginator from '@/components/elements/form/Paginator.vue';
-import aInput from '@/components/elements/form/aInput.vue';
-import UtilsStr from '@/Utils/UtilsStr';
+import aInput    from '@/components/elements/form/aInput.vue';
+import UtilsStr  from '@/Utils/UtilsStr';
 
 export default {
-  name: 'AuthUsers',
+  name:       'AuthUsers',
   components: {Paginator, aInput},
-  data() {
+
+  data()
+  {
     return {
-      users: [],
-      search: '',
-      loading: false,
-      error: '',
-      searchTimer: null,
+      users:           [],
+      search:          '',
+      loading:         false,
+      error:           '',
+      searchTimer:     null,
       requestSequence: 0,
-      pagination: {pageCurrentNumber: 1, pageSize: 50, rowsTotal: 0, pagesTotal: 0},
+      pagination:      {pageCurrentNumber: 1, pageSize: 50, rowsTotal: 0, pagesTotal: 0},
     };
   },
-  created() {
+
+  created()
+  {
     this.loadUsers();
   },
-  beforeUnmount() {
+
+  beforeUnmount()
+  {
     clearTimeout(this.searchTimer);
     this.requestSequence++;
   },
+
   methods: {
-    loadUsers(page = this.pagination.pageCurrentNumber) {
+    loadUsers(page = this.pagination.pageCurrentNumber)
+    {
       const request = ++this.requestSequence;
-      this.loading = true;
-      this.error = '';
+      this.loading  = true;
+      this.error    = '';
       AjaxAlina.newInst({
-        method: 'GET',
-        url: `${ConfigApi.url_base}/auth/users/${page}`,
+        method:    'GET',
+        url:       `${ConfigApi.url_base}/auth/users/${page}`,
         getParams: {query: this.search.trim()},
-        onDone: aja => {
+
+        onDone: aja =>
+        {
           if (request !== this.requestSequence) return;
-          if (aja.respBody.meta.alina_response_success == 1) {
-            this.users = aja.respBody.data.users || [];
+
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
+            this.users      = aja.respBody.data.users || [];
             this.pagination = {...this.pagination, ...(aja.respBody.meta.user || {})};
-          } else {
+          }
+          else
+          {
             this.error = this.$t('Could not load users.');
           }
+
           this.loading = false;
         },
       }).go();
     },
-    scheduleSearch() {
+
+    scheduleSearch()
+    {
       clearTimeout(this.searchTimer);
-      this.searchTimer = setTimeout(() => {
+      this.searchTimer = setTimeout(() =>
+      {
         this.pagination.pageCurrentNumber = 1;
         this.loadUsers(1);
       }, 300);
     },
-    pageChange(pageSize, page) {
+
+    pageChange(pageSize, page)
+    {
       if (page < 1 || page > this.pagination.pagesTotal) return;
       this.loadUsers(page);
       window.scrollTo({top: 0, behavior: 'smooth'});
     },
-    fullName(person) {
+
+    fullName(person)
+    {
       return [person.firstname, person.lastname].filter(Boolean).join(' ') || `User ${person.id}`;
     },
-    emblemUrl(path) {
+
+    emblemUrl(path)
+    {
       if (!path || /^https?:\/\//i.test(path)) return path;
-      try {
+      try
+      {
         return new URL(path, ConfigApi.url_base).href;
-      } catch {
+      }
+      catch
+      {
         return path;
       }
     },
-    bio(value) {
+
+    bio(value)
+    {
       return UtilsStr.content(value || '');
     },
-    roleSummary(person) {
+
+    roleSummary(person)
+    {
       const roles = [...new Set((person.roles || []).map(role => String(role).trim()).filter(Boolean))];
       return roles.length ? roles.map(role => this.$t(role)).join(', ') : this.$t('NO_ROLES');
     },
