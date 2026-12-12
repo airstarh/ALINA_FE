@@ -1,17 +1,25 @@
 <template>
-  <div class="vertical-file-list">
+  <div
+    class="vertical-file-list"
+  >
     <div
       v-for="(row, index) in pJson"
       :key="row.id ?? index"
-      class="vertical-file-item">
-      <div class="vertical-file-preview">
+      class="vertical-file-item"
+    >
+      <div
+        class="vertical-file-preview"
+      >
         <AlinAFile
           :p-file-json="row"
           display-mode="vertical"
-          :show-caption="false" />
+          :show-caption="false"
+        />
       </div>
 
-      <div class="vertical-file-details">
+      <div
+        class="vertical-file-details"
+      >
         <aInput
           v-model="row.name_human"
           :maxLength="200"
@@ -20,62 +28,101 @@
           :href="modeEdit && isCurrentUserAllowedEdit(row) ? null : fileUrl(row)"
           target="_blank"
           :download="flagShowDownload(row.fType) ? row.name_human : null"
-          :placeholder="$t('File Name')" />
+          :placeholder="$t('File Name')"
+        />
 
-        <div class="file-meta">
+        <div
+          class="file-meta"
+        >
           <button
             v-if="isCurrentUserAllowedEdit(row)"
             type="button"
             class="file-delete-button"
             :title="$t('Delete')"
             :aria-label="$t('Delete')"
-            @click="$emit('onDelete', row, index)">{{ $t("i_delete") }}</button>
-          <small v-if="formattedFileSize(row.size)" class="file-size">
+            @click="$emit('onDelete', row, index)"
+          >
+            {{ $t("i_delete") }}
+          </button>
+          <small
+            v-if="formattedFileSize(row.size)"
+            class="file-size"
+          >
             {{ formattedFileSize(row.size) }}
           </small>
-          <button type="button" class="file-copy-button" :title="$t('Copy URL')" :aria-label="$t('Copy URL')" @click="copyFileUrl(row)">
+          <button
+            type="button"
+            class="file-copy-button"
+            :title="$t('Copy URL')"
+            :aria-label="$t('Copy URL')"
+            @click="copyFileUrl(row)"
+          >
             {{ $t(copiedFileId === row.id ? 'i_ok' : 'i_copy') }}
           </button>
         </div>
-        <router-link v-if="row.source_path" :to="row.source_path" class="file-source-link">
+        <router-link
+          v-if="row.source_path"
+          :to="row.source_path"
+          class="file-source-link"
+        >
           {{ sourceLabel(row) }}
         </router-link>
-        <span v-else-if="row.source_type" class="file-source-link">{{ sourceLabel(row) }}</span>
+        <span
+          v-else-if="row.source_type"
+          class="file-source-link"
+        >{{ sourceLabel(row) }}</span>
 
-        <template v-if="modeEdit && isCurrentUserAllowedEdit(row)">
-          <div class="file-order-controls">
+        <template
+          v-if="modeEdit && isCurrentUserAllowedEdit(row)"
+        >
+          <div
+            class="file-order-controls"
+          >
             <aInput
-              type="number"
               v-model="row.order"
+              type="number"
               :modeEdit="true"
               :disabled="true"
               inputWidth="8ch"
               :placeholder="$t('File Order')"
-              componentDisplay="block" />
+              componentDisplay="block"
+            />
             <b-button
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
               :disabled="index === 0"
-              @click="$emit('onMove', index, -1)">{{ $t("i_up") }}</b-button>
+              @click="$emit('onMove', index, -1)"
+            >
+              {{ $t("i_up") }}
+            </b-button>
             <b-button
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
               :disabled="index === pJson.length - 1"
-              @click="$emit('onMove', index, 1)">{{ $t("i_down") }}</b-button>
+              @click="$emit('onMove', index, 1)"
+            >
+              {{ $t("i_down") }}
+            </b-button>
             <b-button
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
               :disabled="index === 0"
-              @click="$emit('onMoveTo', index, 0)">{{ $t("i_first") }}</b-button>
+              @click="$emit('onMoveTo', index, 0)"
+            >
+              {{ $t("i_first") }}
+            </b-button>
             <b-button
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
               :disabled="index === pJson.length - 1"
-              @click="$emit('onMoveTo', index, pJson.length - 1)">{{ $t("i_last") }}</b-button>
+              @click="$emit('onMoveTo', index, pJson.length - 1)"
+            >
+              {{ $t("i_last") }}
+            </b-button>
           </div>
 
           <!-- Individual save is intentionally disabled: files are saved by the top bulk-save button.
@@ -87,78 +134,99 @@
           </div>
           -->
         </template>
-
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import CurrentUser from "@/services/CurrentUser";
-import UtilsFS from "@/Utils/UtilsFS";
-import AlinAFile from "@/components/AlinaHorizontalScrollJson/AlinAFile.vue";
-import aInput from "@/components/elements/form/aInput.vue";
+import CurrentUser             from "@/services/CurrentUser";
+import UtilsFS                 from "@/Utils/UtilsFS";
+import AlinAFile               from "@/components/AlinaHorizontalScrollJson/AlinAFile.vue";
+import aInput                  from "@/components/elements/form/aInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
-  name: "AlinaVerticalScrollJson",
-  emits: ["onDelete", "onChange", "onMove", "onMoveTo"],
+  name:       "AlinaVerticalScrollJson",
   components: {
     AlinAFile,
     aInput,
   },
+
   props: {
     pJson: {
-      type: Array,
+      type:    Array,
       default: () => [],
     },
+
     modeEdit: {
-      type: Boolean,
+      type:    Boolean,
       default: false,
     },
+
     smartOrdering: {
-      type: Boolean,
+      type:    Boolean,
       default: true,
     },
   },
-  data() {
+
+  emits: ["onDelete", "onChange", "onMove", "onMoveTo"],
+
+  data()
+  {
     return {
-      CurrentUser: CurrentUser.obj(),
+      CurrentUser:  CurrentUser.obj(),
       copiedFileId: null,
-      copyTimer: null,
+      copyTimer:    null,
     };
   },
-  mounted() {
+
+  mounted()
+  {
     AlinaPageGlobalAnalyzer.AlinaAudioPlayer.addAudioEventHandlers();
   },
-  updated() {
+
+  updated()
+  {
     AlinaPageGlobalAnalyzer.AlinaAudioPlayer.addAudioEventHandlers();
   },
-  beforeUnmount() {
+
+  beforeUnmount()
+  {
     clearTimeout(this.copyTimer);
   },
+
   methods: {
-    isCurrentUserAllowedEdit(file) {
+    isCurrentUserAllowedEdit(file)
+    {
       return this.CurrentUser.owns(file.owner_id)
         || this.CurrentUser.isAdmin()
         || this.CurrentUser.isModerator();
     },
-    fileUrl(file) {
+
+    fileUrl(file)
+    {
       const path = file.url_path;
 
-      if (!path) {
+      if (!path)
+      {
         return "";
       }
 
       const baseUrl = import.meta.env.VITE_APP_ALINA_DOMAIN || window.location.origin;
 
-      try {
+      try
+      {
         return new URL(path, baseUrl).href;
-      } catch {
+      }
+      catch
+      {
         return path;
       }
     },
-    flagShowDownload(fType) {
+
+    flagShowDownload(fType)
+    {
       return ![
         UtilsFS.typeImage,
         UtilsFS.typePdf,
@@ -168,23 +236,33 @@ export default {
         UtilsFS.typeWeb,
       ].includes(fType);
     },
-    formattedFileSize(size) {
+
+    formattedFileSize(size)
+    {
       return UtilsFS.formatFileSize(size);
     },
-    sourceLabel(file) {
+
+    sourceLabel(file)
+    {
       const labels = {tale: 'Tale', comment: 'Comment', user: 'Profile'};
-      const label = this.$t(labels[file.source_type] || file.source_type);
+      const label  = this.$t(labels[file.source_type] || file.source_type);
       return `${label} #${file.entity_id}`;
     },
-    async copyFileUrl(file) {
-      try {
+
+    async copyFileUrl(file)
+    {
+      try
+      {
         await navigator.clipboard.writeText(this.fileUrl(file));
         this.copiedFileId = file.id;
         clearTimeout(this.copyTimer);
-        this.copyTimer = setTimeout(() => {
+        this.copyTimer = setTimeout(() =>
+        {
           this.copiedFileId = null;
         }, 3000);
-      } catch {
+      }
+      catch
+      {
         this.copiedFileId = null;
       }
     },

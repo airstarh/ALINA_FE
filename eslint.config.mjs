@@ -7,15 +7,15 @@ const alignStatementsPlugin = {
     "align-assignments-and-imports": {
       meta: { fixable: "whitespace" },
 
-      create(context) 
+      create(context)
       {
         const sourceCode = context.sourceCode ?? context.getSourceCode();
 
-        function alignGroup(nodes, getTargetToken) 
+        function alignGroup(nodes, getTargetToken)
         {
           if (nodes.length < 2) return;
           const items = nodes
-            .map((node) => 
+            .map((node) =>
             {
               const token = getTargetToken(node);
 
@@ -28,17 +28,17 @@ const alignStatementsPlugin = {
           if (items.length < 2) return;
           const targetCol = Math.max(...items.map((i) => i.minEnd));
 
-          for (const { token, prev } of items) 
+          for (const { token, prev } of items)
           {
             const currentSpaces = token.loc.start.column - prev.loc.end.column;
             const neededSpaces  = targetCol - prev.loc.end.column;
 
-            if (currentSpaces !== neededSpaces) 
+            if (currentSpaces !== neededSpaces)
             {
               context.report({
                 node:    token,
                 message: "Align operator/keyword",
-                fix(fixer) 
+                fix(fixer)
                 {
                   return fixer.replaceTextRange(
                     [prev.range[1], token.range[0]],
@@ -50,7 +50,7 @@ const alignStatementsPlugin = {
           }
         }
 
-        function insertBlankLineBeforeNode(node, message) 
+        function insertBlankLineBeforeNode(node, message)
         {
           const leadingComments = sourceCode.getCommentsBefore(node);
           const targetNode      = leadingComments.length > 0 ? leadingComments[0] : node;
@@ -58,12 +58,12 @@ const alignStatementsPlugin = {
 
           if (!prevToken) return;
 
-          if (targetNode.loc.start.line - prevToken.loc.end.line === 1) 
+          if (targetNode.loc.start.line - prevToken.loc.end.line === 1)
           {
             context.report({
               node,
               message,
-              fix(fixer) 
+              fix(fixer)
               {
                 return fixer.insertTextAfter(prevToken, "\n");
               },
@@ -71,26 +71,26 @@ const alignStatementsPlugin = {
           }
         }
 
-        function processBody(body) 
+        function processBody(body)
         {
           let group    = [];
           let lastLine = -2;
 
-          const flush = () => 
+          const flush = () =>
           {
-            alignGroup(group, (node) => 
+            alignGroup(group, (node) =>
             {
-              if (node.type === "ImportDeclaration") 
+              if (node.type === "ImportDeclaration")
               {
                 return sourceCode.getTokens(node).find((t) => t.value === "from");
               }
 
-              if (node.type === "VariableDeclaration" && node.declarations.length === 1) 
+              if (node.type === "VariableDeclaration" && node.declarations.length === 1)
               {
                 return sourceCode.getTokenBefore(node.declarations[0].init, (t) => t.value === "=");
               }
 
-              if (node.type === "ExpressionStatement" && node.expression.type === "AssignmentExpression") 
+              if (node.type === "ExpressionStatement" && node.expression.type === "AssignmentExpression")
               {
                 return sourceCode.getTokenBefore(node.expression.right, (t) => t.value === "=");
               }
@@ -100,20 +100,20 @@ const alignStatementsPlugin = {
             group = [];
           };
 
-          for (let i = 0; i < body.length; i++) 
+          for (let i = 0; i < body.length; i++)
           {
             const stmt = body[i];
 
-            if (i > 0 && stmt.type === "IfStatement") 
+            if (i > 0 && stmt.type === "IfStatement")
             {
               insertBlankLineBeforeNode(stmt, "Add blank line before if");
             }
 
-            if (i < body.length - 1 && sourceCode.getLastToken(stmt)?.value === "}") 
+            if (i < body.length - 1 && sourceCode.getLastToken(stmt)?.value === "}")
             {
               const nextStmt = body[i + 1];
 
-              if (nextStmt.type !== "IfStatement") 
+              if (nextStmt.type !== "IfStatement")
               {
                 insertBlankLineBeforeNode(nextStmt, "Add blank line after }");
               }
@@ -124,11 +124,11 @@ const alignStatementsPlugin = {
               (stmt.type === "VariableDeclaration" && stmt.declarations[0]?.init) ||
               (stmt.type === "ExpressionStatement" && stmt.expression.type === "AssignmentExpression");
 
-            if (isAlignable && stmt.loc.start.line === lastLine + 1) 
+            if (isAlignable && stmt.loc.start.line === lastLine + 1)
             {
               group.push(stmt);
             }
-            else 
+            else
             {
               flush();
 
@@ -146,40 +146,40 @@ const alignStatementsPlugin = {
 
           BlockStatement(node) { processBody(node.body); },
 
-          ObjectExpression(node) 
+          ObjectExpression(node)
           {
             const props = node.properties;
-            for (let i = 0; i < props.length - 1; i++) 
+            for (let i = 0; i < props.length - 1; i++)
             {
               const prop = props[i];
 
-              if (sourceCode.getLastToken(prop)?.value === "}") 
+              if (sourceCode.getLastToken(prop)?.value === "}")
               {
                 insertBlankLineBeforeNode(props[i + 1], "Add blank line after }");
               }
             }
           },
 
-          "Program:exit"(node) 
+          "Program:exit"(node)
           {
             const lines     = sourceCode.lines;
             let emptyRun    = 0;
             let runStartIdx = -1;
 
-            for (let i = 0; i < lines.length; i++) 
+            for (let i = 0; i < lines.length; i++)
             {
-              if (lines[i].trim() === "") 
+              if (lines[i].trim() === "")
               {
-                if (emptyRun === 0) 
+                if (emptyRun === 0)
                 {
                   runStartIdx = sourceCode.getIndexFromLoc({ line: i + 1, column: 0 });
                 }
 
                 emptyRun++;
               }
-              else 
+              else
               {
-                if (emptyRun > 1) 
+                if (emptyRun > 1)
                 {
                   const runEndIdx = sourceCode.getIndexFromLoc({ line: i + 1, column: 0 });
                   context.report({
@@ -187,7 +187,7 @@ const alignStatementsPlugin = {
                     loc: { line: i + 1, column: 0 },
 
                     message: "Maximum 1 empty line allowed",
-                    fix(fixer) 
+                    fix(fixer)
                     {
                       return fixer.replaceTextRange([runStartIdx, runEndIdx], "\n");
                     },
@@ -202,7 +202,7 @@ const alignStatementsPlugin = {
 
         // Safe HTML attribute line-breaker: preserves attribute strings/quotes 100% untouched
         const templateVisitor = {
-          VStartTag(node) 
+          VStartTag(node)
           {
             const attrs = node.attributes;
 
@@ -211,7 +211,7 @@ const alignStatementsPlugin = {
             const tagIndent  = " ".repeat(node.loc.start.column);
             const attrIndent = tagIndent + "  ";
 
-            for (let i = 0; i < attrs.length; i++) 
+            for (let i = 0; i < attrs.length; i++)
             {
               const attr     = attrs[i];
               const prevEnd  = i === 0
@@ -221,12 +221,12 @@ const alignStatementsPlugin = {
                 ? node.loc.start.line
                 : attrs[i - 1].loc.end.line;
 
-              if (attr.loc.start.line === prevLine) 
+              if (attr.loc.start.line === prevLine)
               {
                 context.report({
                   node:    attr,
                   message: "Place HTML attribute on a new line",
-                  fix(fixer) 
+                  fix(fixer)
                   {
                     return fixer.replaceTextRange(
                       [prevEnd, attr.range[0]],
@@ -239,7 +239,7 @@ const alignStatementsPlugin = {
           },
         };
 
-        if (sourceCode.parserServices?.defineTemplateBodyVisitor) 
+        if (sourceCode.parserServices?.defineTemplateBodyVisitor)
         {
           return sourceCode.parserServices.defineTemplateBodyVisitor(templateVisitor, scriptVisitor);
         }
@@ -276,8 +276,26 @@ export default [
       "@stylistic/indent": ["error", 2, { SwitchCase: 1 }],
       "vue/script-indent": "off",
 
-      // Preserve template strings, quotes, and inner attribute whitespace untouched
-      "vue/html-indent":               "off",
+      // Indents HTML tags, closing tags, closing `>` brackets, and `{{ }}` content cleanly
+      "vue/html-indent": [
+        "error",
+        2,
+        {
+          attribute:                 1,
+          baseIndent:                1,
+          closeBracket:              0,
+          alignAttributesVertically: false,
+        },
+      ],
+      "vue/html-closing-bracket-newline": [
+        "error",
+        {
+          singleline: "never",
+          multiline:  "always",
+        },
+      ],
+
+      // Preserve template strings and quotes untouched; custom-align wraps attributes safely
       "vue/html-quotes":               "off",
       "vue/max-attributes-per-line":   "off",
       "vue/first-attribute-linebreak": "off",
