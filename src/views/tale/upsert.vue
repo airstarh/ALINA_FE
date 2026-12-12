@@ -580,7 +580,7 @@ import ConfigApi                from "@/configs/ConfigApi";
 import AjaxAlina                from "@/services/AjaxAlina";
 import CurrentUser              from "@/services/CurrentUser";
 import CmpComment               from "@/components/_elements/CmpComment.vue";
-import CmpLike                  from "@/components/_elements/Like.vue";
+import CmpLike                  from "@/components/_elements/CmpLike.vue";
 import CmpDatePicker            from "@/components/_elements/AlinaDatePicker.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
 import CmpShare                 from "@/components/_elements/Share.vue";
