@@ -121,7 +121,7 @@
 <script>
 import AjaxAlina                                                 from "@/services/AjaxAlina";
 import AlinaPageGlobalAnalyzer                                   from "@/services/AlinaPageGlobalAnalyzer";
-import { normalizeOptions, filterOptionTree, flattenOptionTree } from "./form/aSelectOptions";
+import { normalizeOptions, filterOptionTree, flattenOptionTree } from "./aSelectOptions";
 
 export default {
   name:  "ASelect",
