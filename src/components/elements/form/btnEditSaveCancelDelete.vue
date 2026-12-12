@@ -5,36 +5,36 @@
   >
     <!--Edit-->
     <button
-      @click="onEdit"
-      class="col btn btn-a"
       v-if="!modeEdit"
+      class="col btn btn-a"
+      @click="onEdit"
     >
       {{ $t("i_edit") }}
     </button>
 
     <!--Save-->
     <button
-      @click="onSave"
-      class="col btn btn-a"
       v-if="modeEdit"
+      class="col btn btn-a"
+      @click="onSave"
     >
       {{ $t("i_ok") }}
     </button>
 
     <!--Cancel-->
     <button
-      @click="onCancel"
-      class="col btn btn-a"
       v-if="modeEdit"
+      class="col btn btn-a"
+      @click="onCancel"
     >
       {{ $t("i_undo") }}
     </button>
 
     <!--Delete-->
     <button
-      @click="onDelete"
-      class="col btn btn-a"
       v-if="modeEdit"
+      class="col btn btn-a"
+      @click="onDelete"
     >
       {{ $t("i_delete") }}
     </button>
@@ -42,51 +42,61 @@
 </template>
 
 <script>
-import CurrentUser from "@/services/CurrentUser";
-import ConfigApi from "@/configs/ConfigApi";
+import CurrentUser             from "@/services/CurrentUser";
+import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
-  name: "btnEditSaveCancelDelete",
-  emits: ["onSave", "onEdit", "onCancel", "onDelete"],
+  name:  "BtnEditSaveCancelDelete",
   props: {
     subject: {
-      type: Object,
+      type:    Object,
       default: {},
     },
+
     owner_id: {
-      type: Number,
+      type:    Number,
       default: () => null,
     },
+
     modeEdit: {
-      type: Boolean,
+      type:    Boolean,
       default: false,
     },
   },
-  data() {
+
+  emits: ["onSave", "onEdit", "onCancel", "onDelete"],
+  data()
+  {
     return {
       CU: CurrentUser.obj(),
       ConfigApi,
     };
   },
+
   methods: {
-    onSave() {
+    onSave()
+    {
       this.$emit("onSave", this.subject);
     },
 
-    onEdit() {
+    onEdit()
+    {
       this.$emit("onEdit", this.subject);
     },
 
-    onCancel() {
+    onCancel()
+    {
       this.$emit("onCancel", this.subject);
     },
 
-    onDelete() {
+    onDelete()
+    {
       this.$emit("onDelete", this.subject);
     },
 
-    pageIsInIframe() {
+    pageIsInIframe()
+    {
       return AlinaPageGlobalAnalyzer.pageIsInIframe();
     },
   },

@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/no-v-html -->
 <template>
   <div
     v-if="tale.id"
@@ -9,12 +10,18 @@
         'container': !pageIsInIframe,
         'container-fluid': pageIsInIframe,
       },
-    ]">
-    <div :class="['row', 'g-0', `alina-tale-id-${tale.id}`, pageIsInIframe ? '' : 'divine-shadow']">
-      <div class="col-12">
+    ]"
+  >
+    <div
+      :class="['row', 'g-0', `alina-tale-id-${tale.id}`, pageIsInIframe ? '' : 'divine-shadow']"
+    >
+      <div
+        class="col-12"
+      >
         <div
           v-if="!pageIsInIframe && tale.is_header_hidden != 1"
-          style="position: relative">
+          style="position: relative"
+        >
           <h1
             :class="[
               'notranslate m-0 p-2 text-start rounded-bottom alina-tale-header',
@@ -22,20 +29,24 @@
                 'bg-danger': tale.is_adult_denied == 1,
               },
             ]"
-            :lang="tale.lang">
+            :lang="tale.lang"
+          >
             <aInput
               v-model="tale.header"
               :placeholder="$t('Header').toString()"
               :modeEdit="dConf.modeEdit"
               componentDisplay="block"
-              :href="UtilsSys.hrefToBackend(tale, 'tale/upsert')" />
+              :href="UtilsSys.hrefToBackend(tale, 'tale/upsert')"
+            />
           </h1>
           <div
             v-if="tale.is_date_hidden != 1"
-            class="notranslate alina-tale-date">
+            class="notranslate alina-tale-date"
+          >
             <router-link
               :to="'/tale/upsert/' + tale.id"
-              class="btn-sm text-start mb-1 corporate-bg-gradient no-decoration alina-tale-date-link">
+              class="btn-sm text-start mb-1 corporate-bg-gradient no-decoration alina-tale-date-link"
+            >
               {{ UtilsDate.fromUnixToDateTime(tale.publish_at) }}
             </router-link>
           </div>
@@ -43,8 +54,11 @@
 
         <div
           v-if="!pageIsInIframe"
-          class="row g-0 mt-2 mb-2 align-items-center justify-content-between mb-3 mt-3">
-          <div class="col">
+          class="row g-0 mt-2 mb-2 align-items-center justify-content-between mb-3 mt-3"
+        >
+          <div
+            class="col"
+          >
             <!-- region  AVATAR -->
             <UserAvatar
               v-if="tale.is_avatar_hidden == 0"
@@ -53,37 +67,46 @@
               :userLastName="tale.owner_lastname"
               :emblemUrl="tale.owner_emblem"
               emblemWidth="7vmax"
-              :someDate="null" />
+              :someDate="null"
+            />
             <!-- endregion  AVATAR -->
           </div>
           <div
             v-if="CU.ownsOrAdminOrModerator(tale.owner_id)"
-            class="col-2">
+            class="col-2"
+          >
             <!-- region BUTTONS -->
             <btnEditSaveCancelDelete
               :modeEdit="dConf.modeEdit"
               :owner_id="tale.owner_id"
               :subject="tale"
-              @onSave="ajaPostTale"
-              @onEdit="onEdit"
-              @onCancel="onCancel"
-              @onDelete="ajaDeleteTale" />
+              @on-save="ajaPostTale"
+              @on-edit="onEdit"
+              @on-cancel="onCancel"
+              @on-delete="ajaDeleteTale"
+            />
             <!-- endregion BUTTONS -->
           </div>
         </div>
 
         <BorgEditor
           v-if="!pageIsInIframe"
-          :modeEdit="dConf.modeEdit"
           v-model="tale.body"
-          class="ps-1 pe-1" />
+          :modeEdit="dConf.modeEdit"
+          class="ps-1 pe-1"
+        />
 
-        <div class="mb-3">&nbsp;</div>
+        <div
+          class="mb-3"
+        >
+&nbsp;
+        </div>
 
         <!-- region BODY FREE -->
         <div
           v-if="!dConf.modeEdit && tale.body_free"
-          v-html="tale.body_free"></div>
+          v-html="tale.body_free"
+        />
         <!-- endregion BODY FREE -->
 
         <!-- region iframe VIEW -->
@@ -94,14 +117,22 @@
           :label="$t('iframe')"
           :placeholder="$t('iframe').toString()"
           :modeEdit="dConf.modeEdit"
-          componentDisplay="block" />
+          componentDisplay="block"
+        />
         <!-- endregion iframe VIEW -->
 
         <!-- # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  -->
 
         <!-- region EDIT -->
-        <div v-if="!pageIsInIframe && dConf.modeEdit" class="ps-4 pe-4">
-          <div class="mb-3">&nbsp;</div>
+        <div
+          v-if="!pageIsInIframe && dConf.modeEdit"
+          class="ps-4 pe-4"
+        >
+          <div
+            class="mb-3"
+          >
+&nbsp;
+          </div>
 
           <!-- region DATE -->
           <AlinaDatePicker
@@ -109,20 +140,25 @@
             label="Publish at"
             idq="publish_at"
             class="notranslate"
-            :modeEdit="dConf.modeEdit" />
+            :modeEdit="dConf.modeEdit"
+          />
           <!-- endregion DATE -->
 
-          <div style="margin-top: 50px; margin-bottom: 50px">
+          <div
+            style="margin-top: 50px; margin-bottom: 50px"
+          >
             <!-- region ADVANCED EDIT BUTTONS -->
             <div
               class="d-flex justify-content-start flex-wrap mb-3"
-              style="gap: 1mm">
+              style="gap: 1mm"
+            >
               <b-button
                 class="btn-a"
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'main',
                 }"
-                @click="toggleEditBlock('main')">
+                @click="toggleEditBlock('main')"
+              >
                 {{ $t("Main") }}
               </b-button>
 
@@ -132,7 +168,8 @@
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'alias',
                 }"
-                @click="toggleEditBlock('alias')">
+                @click="toggleEditBlock('alias')"
+              >
                 {{ $t("Page Alias") }}
               </b-button>
 
@@ -142,7 +179,8 @@
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'iframe',
                 }"
-                @click="toggleEditBlock('iframe')">
+                @click="toggleEditBlock('iframe')"
+              >
                 {{ $t("iframe") }}
               </b-button>
 
@@ -152,7 +190,8 @@
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'body-free',
                 }"
-                @click="toggleEditBlock('body-free')">
+                @click="toggleEditBlock('body-free')"
+              >
                 {{ $t("body_free") }}
               </b-button>
             </div>
@@ -162,127 +201,167 @@
             <b-collapse
               :id="`tale-main-${tale.id}`"
               :model-value="expandedEditBlock === 'main'"
-              class="mt-3">
-              <div class="row g-0 tale-view-settings">
-                <div class="col-md">
-                  <div class="mb-3">
+              class="mt-3"
+            >
+              <div
+                class="row g-0 tale-view-settings"
+              >
+                <div
+                  class="col-md"
+                >
+                  <div
+                    class="mb-3"
+                  >
                     <!-- is_header_hidden -->
                     <aInput
-                      :label="$t('Hide header').toString()"
                       v-model="tale.is_header_hidden"
+                      :label="$t('Hide header').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="true" />
+                      :modeEdit="true"
+                    />
                   </div>
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <!-- is_date_hidden -->
                     <aInput
-                      :label="$t('Hide date').toString()"
                       v-model="tale.is_date_hidden"
+                      :label="$t('Hide date').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <!-- is_avatar_hidden -->
                     <aInput
-                      :label="$t('Hide avatar').toString()"
                       v-model="tale.is_avatar_hidden"
+                      :label="$t('Hide avatar').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <!-- is_social_sharing_hidden -->
                     <aInput
-                      :label="$t('Hide social sharing').toString()"
                       v-model="tale.is_social_sharing_hidden"
+                      :label="$t('Hide social sharing').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <!-- is_comment_denied -->
                     <aInput
-                      :label="$t('Comments denied').toString()"
                       v-model="tale.is_comment_denied"
+                      :label="$t('Comments denied').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <!-- is_comment_for_owner -->
                     <aInput
-                      :label="$t('Comments only for owner').toString()"
                       v-model="tale.is_comment_for_owner"
+                      :label="$t('Comments only for owner').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
                 </div>
-                <div class="col-md">
-
+                <div
+                  class="col-md"
+                >
                   <!-- is_sticked -->
                   <div
                     v-if="CU.isAdmin() || CU.isModerator()"
-                    class="mb-3">
+                    class="mb-3"
+                  >
                     <aInput
-                      :label="$t('Sticked').toString()"
                       v-model="tale.is_sticked"
+                      :label="$t('Sticked').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
 
                   <!-- is_adult_denied -->
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <aInput
-                      :label="$t('Not for kids').toString()"
                       v-model="tale.is_adult_denied"
+                      :label="$t('Not for kids').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
 
                   <!-- is_adv -->
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <aInput
-                      :label="$t('Advertisement').toString()"
                       v-model="tale.is_adv"
+                      :label="$t('Advertisement').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
 
                   <!-- is_draft -->
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <aInput
-                      :label="$t('Hide on feed').toString()"
                       v-model="tale.is_draft"
+                      :label="$t('Hide on feed').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
 
                   <!-- is_for_registered -->
-                  <div class="mb-3">
+                  <div
+                    class="mb-3"
+                  >
                     <aInput
-                      :label="$t('Only for registered users').toString()"
                       v-model="tale.is_for_registered"
+                      :label="$t('Only for registered users').toString()"
                       type="checkbox"
                       :flagLabelFirst="false"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
 
                   <!-- seo_index -->
                   <div
                     v-if="CU.isAdmin() || CU.isModerator()"
-                    class="mb-3">
+                    class="mb-3"
+                  >
                     <aInput
                       v-model="tale.seo_index"
                       :label="$t('SEO Index')"
                       :placeholder="$t('SEO Index')"
-                      :modeEdit="dConf.modeEdit" />
+                      :modeEdit="dConf.modeEdit"
+                    />
                   </div>
                 </div>
               </div>
@@ -294,7 +373,8 @@
               v-if="CU.isAdmin() || CU.isModerator() || CU.isPrivileged()"
               :id="`tale-alias-${tale.id}`"
               :model-value="expandedEditBlock === 'alias'"
-              class="mt-3">
+              class="mt-3"
+            >
               <div>
                 {{ taleUrl }}
               </div>
@@ -304,7 +384,8 @@
                 :label="$t('Page Alias').toString()"
                 :placeholder="$t('Page Alias').toString()"
                 :modeEdit="dConf.modeEdit"
-                componentDisplay="block" />
+                componentDisplay="block"
+              />
             </b-collapse>
             <!-- endregion ALIAS -->
 
@@ -313,23 +394,27 @@
               v-if="CU.isAdmin() || CU.isModerator() || CU.isPrivileged()"
               :id="`tale-iframe-${tale.id}`"
               :model-value="expandedEditBlock === 'iframe'"
-              class="mt-3">
+              class="mt-3"
+            >
               <aInput
                 v-model="tale.iframe"
                 :src="tale.iframe"
                 :label="$t('iframe')"
                 :placeholder="$t('iframe').toString()"
                 :modeEdit="dConf.modeEdit"
-                componentDisplay="block" />
+                componentDisplay="block"
+              />
 
               <div
                 v-if="tale.iframe"
-                class="mt-3 mb-3">
+                class="mt-3 mb-3"
+              >
                 <iframe
                   :src="tale.iframe"
                   frameborder="1"
                   width="98%"
-                  height="300px"></iframe>
+                  height="300px"
+                />
               </div>
             </b-collapse>
             <!-- endregion iframe -->
@@ -339,20 +424,30 @@
               v-if="CU.isAdmin()"
               :id="`tale-body-free-${tale.id}`"
               :model-value="expandedEditBlock === 'body-free'"
-              class="mt-3">
-              <div class="input-group input-group mb-3">
+              class="mt-3"
+            >
+              <div
+                class="input-group input-group mb-3"
+              >
                 <!-- body_free -->
-                <span class="input-group-text bg-dark text-light">{{
+                <span
+                  class="input-group-text bg-dark text-light"
+                >{{
                   $t("body_free")
-                  }}</span>
+                }}</span>
                 <textarea
+                  v-model="tale.body_free"
                   class="form-control"
                   :placeholder="$t('body_free').toString()"
-                  v-model="tale.body_free"
-                  rows="20"></textarea>
+                  rows="20"
+                />
               </div>
-              <div class="mt-3 mb-3">
-                <div v-html="tale.body_free"></div>
+              <div
+                class="mt-3 mb-3"
+              >
+                <div
+                  v-html="tale.body_free"
+                />
               </div>
             </b-collapse>
             <!-- endregion BODY FREE -->
@@ -368,11 +463,15 @@
           :style="dConf.modeEdit
             ? { marginTop: '50px', marginBottom: '50px' }
             : null
-            ">
-          <div class="col">
+          "
+        >
+          <div
+            class="col"
+          >
             <AlinaYandexMap
               :item="tale"
-              :mode-edit="dConf.modeEdit"></AlinaYandexMap>
+              :mode-edit="dConf.modeEdit"
+            />
           </div>
         </div>
         <!-- endregion Yandex Map-->
@@ -380,7 +479,9 @@
         <!--##################################################-->
 
         <!-- region FILES -->
-        <div class="mt-3 mb-3">
+        <div
+          class="mt-3 mb-3"
+        >
           <AlinaFileUploader
             ref="fileUploader"
             :entity_id="tale.id"
@@ -390,25 +491,41 @@
             :videoUploadAllowed="tale.is_submitted == 1"
             :ownLength="tale.count_files"
             :expanded="taleUiState.filesExpanded"
-            @update:expanded="handleFilesExpandedChanged" />
+            @update:expanded="handleFilesExpandedChanged"
+          />
         </div>
         <!-- endregion FILES -->
 
         <!--##################################################-->
-        <div class="mt-2">&nbsp;</div>
+        <div
+          class="mt-2"
+        >
+&nbsp;
+        </div>
         <!--##################################################-->
 
         <!-- region Share & Likes-->
         <div
+          v-if="tale.is_social_sharing_hidden != 1"
           class="row g-0 ps-1 pe-1"
-          v-if="tale.is_social_sharing_hidden != 1">
-          <div class="col">
-            <div class="text-start m-buttons-1">
-              <Share :tale="tale"></Share>
+        >
+          <div
+            class="col"
+          >
+            <div
+              class="text-start m-buttons-1"
+            >
+              <Share
+                :tale="tale"
+              />
             </div>
           </div>
-          <div class="col-auto">
-            <div class="text-end">
+          <div
+            class="col-auto"
+          >
+            <div
+              class="text-end"
+            >
               <Like
                 v-if="tale.is_comment_denied != 1"
                 :pAmountLikes="tale.count_like"
@@ -416,23 +533,29 @@
                 :pAmountDislikes="tale.count_dislike"
                 :pCurrentUserDisliked="tale.current_user_disliked"
                 ref_table="tale"
-                :ref_id="tale.id"></Like>
+                :ref_id="tale.id"
+              />
             </div>
           </div>
         </div>
         <!-- endregion Share & Likes-->
 
         <!--##################################################-->
-        <div class="mt-2">&nbsp;</div>
+        <div
+          class="mt-2"
+        >
+&nbsp;
+        </div>
         <!--##################################################-->
 
         <!-- region COMMENTS -->
         <div
           v-if="tale.is_comment_denied != 1"
-          class="mb-5">
+          class="mb-5"
+        >
           <Comment
-            ref="comments"
             v-if="tale.level < 2"
+            ref="comments"
             :level="tale.level + 1"
             type="COMMENT"
             :root_tale_id="tale.root_tale_id ? tale.root_tale_id : tale.id"
@@ -440,7 +563,8 @@
             :count_by_answer_to_tale_id="tale.count_root_tale_id"
             :root_tale_object="tale"
             :expanded-collapse-ids="taleUiState.commentsExpanded"
-            @expanded-changed="handleCommentExpandedChanged"></Comment>
+            @expanded-changed="handleCommentExpandedChanged"
+          />
         </div>
         <!-- endregion COMMENTS -->
 
@@ -451,110 +575,36 @@
 </template>
 
 <script>
-import UtilsData from "@/Utils/UtilsData";
-import StandardButtons from "@/components/elements/form/StandardButtons.vue";
-import ConfigApi from "@/configs/ConfigApi";
-import AjaxAlina from "@/services/AjaxAlina";
-import CurrentUser from "@/services/CurrentUser";
-import Comment from "@/components/elements/form/Comment.vue";
-import Like from "@/components/elements/form/Like.vue";
-import AlinaDatePicker from "@/components/elements/form/AlinaDatePicker.vue";
-import UtilsStr from "@/Utils/UtilsStr";
-import Share from "@/components/elements/form/Share.vue";
-import AlinaYandexMap from "@/components/elements/form/AlinaYandexMap.vue";
-import UtilsSys from "@/Utils/UtilsSys";
-import btnEditSaveCancelDelete from "@/components/elements/form/btnEditSaveCancelDelete.vue";
-import AlinaFileUploader from "@/components/elements/form/AlinaFileUploader.vue";
-import UserAvatar from "@/components/UserAvatar.vue";
-import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
-import UtilsDate from "../../Utils/UtilsDate";
-import BorgEditor from "@/components/BorgEditor/index.vue";
-import aInput from "@/components/elements/form/aInput.vue";
+import UtilsData                from "@/Utils/UtilsData";
+import StandardButtons          from "@/components/elements/form/StandardButtons.vue";
+import ConfigApi                from "@/configs/ConfigApi";
+import AjaxAlina                from "@/services/AjaxAlina";
+import CurrentUser              from "@/services/CurrentUser";
+import Comment                  from "@/components/elements/form/Comment.vue";
+import Like                     from "@/components/elements/form/Like.vue";
+import AlinaDatePicker          from "@/components/elements/form/AlinaDatePicker.vue";
+import UtilsStr                 from "@/Utils/UtilsStr";
+import Share                    from "@/components/elements/form/Share.vue";
+import AlinaYandexMap           from "@/components/elements/form/AlinaYandexMap.vue";
+import UtilsSys                 from "@/Utils/UtilsSys";
+import btnEditSaveCancelDelete  from "@/components/elements/form/btnEditSaveCancelDelete.vue";
+import AlinaFileUploader        from "@/components/elements/form/AlinaFileUploader.vue";
+import UserAvatar               from "@/components/UserAvatar.vue";
+import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
+import UtilsDate                from "../../Utils/UtilsDate";
+import BorgEditor               from "@/components/BorgEditor/index.vue";
+import aInput                   from "@/components/elements/form/aInput.vue";
 import { consumeChatTaleDraft } from "@/services/ChatTaleDraft.js";
 import {
   createTaleSessionKey,
   markFeedDataStale,
   readSessionState,
   writeSessionState,
-} from "@/services/FeedSessionState";
+}                               from "@/services/FeedSessionState";
 //#####
 export default {
-  name: "tale_upsert",
-  emits: ["deleted", "taleChanged", "modeEditChanged"],
-  props: {
-    pTale: {
-      type: Object,
-      default: null,
-    },
-    pFlagInFeed: {
-      type: Boolean,
-      default: false,
-    },
-  },
-  data() {
-    return {
-      UtilsSys,
-      UtilsStr,
-      CU: CurrentUser.obj(),
-      ConfigApi,
-      expandedEditBlock: null,
-      dConf: {
-        url: `${ConfigApi.url_base}/tale/upsert`,
-        urlDelete: `${ConfigApi.url_base}/tale/delete`,
-        modeEdit: false,
-      },
-      tale: {
-        id: null,
-        header: "",
-        body: "",
-        body_free: "",
-        publish_at: "",
-        is_submitted: 0,
-        type: "POST",
-        form_id: "actionUpsert",
-        is_adult_denied: 0,
-        is_adv: 0,
-        owner_emblem: "",
-        owner_firstname: "",
-        owner_lastname: "",
-        owner_id: -1,
-        count_like: "",
-        current_user_liked: "",
-        count_dislike: "",
-        current_user_disliked: "",
-        router_alias: "",
-        router_alias_id: null,
-        iframe: null,
-        count_root_tale_id: 0,
-        is_draft: 0,
-        is_comment_denied: 0,
-        is_sticked: 0,
-        is_sticked_on_home: 0, //ToDo: Seems not in use
-        is_header_hidden: 0,
-        is_date_hidden: 0,
-        is_avatar_hidden: 0,
-        is_social_sharing_hidden: 0,
-        is_for_registered: 1,
-        is_comment_for_owner: 0,
-        seo_index: 0.1,
-        geo_latitude: 0,
-        geo_longitude: 0,
-        geo_map_type: "map",
-        geo_zoom: "4",
-        geo_is_map_shown: "0",
-        count_files: 0,
-      },
-      storage: {
-        keyTaleLastTouched: "keyTaleLastTouched",
-      },
-      taleUiState: {
-        filesExpanded: false,
-        commentsExpanded: [],
-        scrollPosition: 0,
-      },
-      hasBeenActivated: false,
-    };
-  },
+  name: "TaleUpsert",
+
   components: {
     aInput,
     UserAvatar,
@@ -568,63 +618,123 @@ export default {
     AlinaFileUploader,
     BorgEditor,
   },
-  created() {
-    this.restoreTaleUiState(this.pTale?.id ?? this.routerTaleId);
-    const id = this.routerTaleId;
-    this.ajaxGetTale(id);
-  },
 
-  mounted() {
-    if (!this.pFlagInFeed) {
-      window.addEventListener("pagehide", this.handlePageHide);
-    }
-  },
-
-  activated() {
-    if (!this.pFlagInFeed) {
-      if (
-        this.$route.path === "/tale/upsert"
-        && this.tale.id
-        && this.tale.is_submitted == 1
-      ) {
-        this.startNewTale();
-      } else if (this.hasBeenActivated) {
-        this.refreshExpandedLocalData();
-      }
-      this.hasBeenActivated = true;
-      this.restoreScrollPosition();
-    }
-  },
-
-  beforeRouteLeave(to, from) {
-    if (!this.pFlagInFeed) {
+  beforeRouteLeave(to, from)
+  {
+    if (!this.pFlagInFeed)
+    {
       this.taleUiState.scrollPosition = window.scrollY;
       this.saveTaleUiState();
     }
   },
 
-  beforeUnmount() {
-    if (!this.pFlagInFeed) {
-      window.removeEventListener("pagehide", this.handlePageHide);
-      this.taleUiState.scrollPosition = window.scrollY;
-    }
-    this.saveTaleUiState();
+  props: {
+    pTale: {
+      type:    Object,
+      default: null,
+    },
+
+    pFlagInFeed: {
+      type:    Boolean,
+      default: false,
+    },
+  },
+
+  emits: ["deleted", "taleChanged", "modeEditChanged"],
+  data()
+  {
+    return {
+      UtilsSys,
+      UtilsStr,
+      CU:                CurrentUser.obj(),
+      ConfigApi,
+      expandedEditBlock: null,
+      dConf:             {
+        url:       `${ConfigApi.url_base}/tale/upsert`,
+        urlDelete: `${ConfigApi.url_base}/tale/delete`,
+        modeEdit:  false,
+      },
+
+      tale: {
+        id:                       null,
+        header:                   "",
+        body:                     "",
+        body_free:                "",
+        publish_at:               "",
+        is_submitted:             0,
+        type:                     "POST",
+        form_id:                  "actionUpsert",
+        is_adult_denied:          0,
+        is_adv:                   0,
+        owner_emblem:             "",
+        owner_firstname:          "",
+        owner_lastname:           "",
+        owner_id:                 -1,
+        count_like:               "",
+        current_user_liked:       "",
+        count_dislike:            "",
+        current_user_disliked:    "",
+        router_alias:             "",
+        router_alias_id:          null,
+        iframe:                   null,
+        count_root_tale_id:       0,
+        is_draft:                 0,
+        is_comment_denied:        0,
+        is_sticked:               0,
+        is_sticked_on_home:       0, //ToDo: Seems not in use
+        is_header_hidden:         0,
+        is_date_hidden:           0,
+        is_avatar_hidden:         0,
+        is_social_sharing_hidden: 0,
+        is_for_registered:        1,
+        is_comment_for_owner:     0,
+        seo_index:                0.1,
+        geo_latitude:             0,
+        geo_longitude:            0,
+        geo_map_type:             "map",
+        geo_zoom:                 "4",
+        geo_is_map_shown:         "0",
+        count_files:              0,
+      },
+
+      storage: {
+        keyTaleLastTouched: "keyTaleLastTouched",
+      },
+
+      taleUiState: {
+        filesExpanded:    false,
+        commentsExpanded: [],
+        scrollPosition:   0,
+      },
+
+      hasBeenActivated: false,
+    };
   },
 
   computed: {
-    UtilsDate() {
+    UtilsDate()
+    {
       return UtilsDate;
     },
-    taleUrl() {
+
+    taleUrl()
+    {
       let res = ConfigApi.url_base;
-      if (this.tale.router_alias) {
+
+      if (this.tale.router_alias)
+      {
         res += `/${this.tale.router_alias}`;
-      } else {
+      }
+      else
+      {
         res += `/tale/upsert/${this.tale.id}`;
       }
+
       return res;
     },
-    pageIsInIframe() {
+
+    pageIsInIframe()
+    {
       return AlinaPageGlobalAnalyzer.pageIsInIframe();
     },
 
@@ -633,76 +743,149 @@ export default {
      * @type {(this: Vue) => string|number|null}
      * @returns {string|number|null} The tale ID or null if not present
      */
-    routerTaleId() {
-      let res = null;
+    routerTaleId()
+    {
+      let res     = null;
       const route = this.$route;
-      if (route && route.params && route.params.id) {
+
+      if (route && route.params && route.params.id)
+      {
         res = route.params.id;
       }
+
       return res;
     },
-    currentTaleId() {
-      let res = null;
+
+    currentTaleId()
+    {
+      let res    = null;
       const tale = this.tale;
-      if (tale && tale.hasOwnProperty("id")) {
+
+      if (tale && tale.hasOwnProperty("id"))
+      {
         res = tale.id;
       }
+
       return res;
     },
   },
+
   watch: {
-    "dConf.modeEdit"(newVal) {
+    "dConf.modeEdit"(newVal)
+    {
       this.$emit("modeEditChanged", {
-        taleId: this.tale.id,
+        taleId:   this.tale.id,
         modeEdit: newVal,
       });
     },
 
-    "tale.id": function (valNew, valOld) {
-      if (this.tale.is_submitted === 1) {
+    "tale.id": function (valNew, valOld)
+    {
+      if (this.tale.is_submitted === 1)
+      {
         this.dConf.modeEdit = false;
       }
     },
 
     tale: {
-      handler(newVal, oldVal) {
-        if (this.dConf.modeEdit) {
+      handler(newVal, oldVal)
+      {
+        if (this.dConf.modeEdit)
+        {
           this.taleLastTouchedRemember(newVal);
           this.$emit("taleChanged", newVal);
         }
       },
+
       deep: true,
     },
 
-    routerTaleId: function (valNew, valOld) {
-      if (this.pFlagInFeed || !this.$route.path.startsWith("/tale/upsert")) {
+    routerTaleId: function (valNew, valOld)
+    {
+      if (this.pFlagInFeed || !this.$route.path.startsWith("/tale/upsert"))
+      {
         return;
       }
 
       this.saveTaleUiState(valOld);
       this.restoreTaleUiState(valNew);
-      if (valNew) {
+
+      if (valNew)
+      {
         this.ajaxGetTale(valNew);
-      } else {
+      }
+      else
+      {
         this.startNewTale();
       }
     },
   },
 
+  created()
+  {
+    this.restoreTaleUiState(this.pTale?.id ?? this.routerTaleId);
+    const id = this.routerTaleId;
+    this.ajaxGetTale(id);
+  },
+
+  mounted()
+  {
+    if (!this.pFlagInFeed)
+    {
+      window.addEventListener("pagehide", this.handlePageHide);
+    }
+  },
+
+  activated()
+  {
+    if (!this.pFlagInFeed)
+    {
+      if (
+        this.$route.path === "/tale/upsert"
+        && this.tale.id
+        && this.tale.is_submitted == 1
+      )
+      {
+        this.startNewTale();
+      }
+      else if (this.hasBeenActivated)
+      {
+        this.refreshExpandedLocalData();
+      }
+
+      this.hasBeenActivated = true;
+      this.restoreScrollPosition();
+    }
+  },
+
+  beforeUnmount()
+  {
+    if (!this.pFlagInFeed)
+    {
+      window.removeEventListener("pagehide", this.handlePageHide);
+      this.taleUiState.scrollPosition = window.scrollY;
+    }
+
+    this.saveTaleUiState();
+  },
+
   methods: {
-    toggleEditBlock(blockName) {
+    toggleEditBlock(blockName)
+    {
       this.expandedEditBlock =
         this.expandedEditBlock === blockName ? null : blockName;
     },
 
-    handlePageHide() {
+    handlePageHide()
+    {
       this.taleUiState.scrollPosition = window.scrollY;
       this.saveTaleUiState();
     },
 
-    startNewTale() {
-      this.tale = {
-        id: null,
+    startNewTale()
+    {
+      this.tale           = {
+        id:           null,
         is_submitted: 0,
       };
       this.dConf.modeEdit = false;
@@ -710,19 +893,25 @@ export default {
       this.ajaxGetTale(null);
     },
 
-    refreshExpandedLocalData() {
-      if (this.taleUiState.filesExpanded) {
+    refreshExpandedLocalData()
+    {
+      if (this.taleUiState.filesExpanded)
+      {
         this.$refs.fileUploader?.loadFileList();
       }
+
       this.$refs.comments?.refreshExpanded();
     },
 
-    taleStateId() {
+    taleStateId()
+    {
       return this.pTale?.id ?? this.routerTaleId ?? this.tale.id;
     },
 
-    saveTaleUiState(taleId = this.taleStateId()) {
-      if (!taleId) {
+    saveTaleUiState(taleId = this.taleStateId())
+    {
+      if (!taleId)
+      {
         return;
       }
 
@@ -733,13 +922,14 @@ export default {
       );
     },
 
-    restoreTaleUiState(taleId = this.taleStateId()) {
+    restoreTaleUiState(taleId = this.taleStateId())
+    {
       const saved = taleId
         ? readSessionState(sessionStorage, createTaleSessionKey(taleId))
         : null;
 
       this.taleUiState = {
-        filesExpanded: saved?.filesExpanded === true,
+        filesExpanded:    saved?.filesExpanded === true,
         commentsExpanded: Array.isArray(saved?.commentsExpanded)
           ? saved.commentsExpanded
           : [],
@@ -747,28 +937,35 @@ export default {
       };
     },
 
-    restoreScrollPosition() {
-      this.$nextTick(() => {
+    restoreScrollPosition()
+    {
+      this.$nextTick(() =>
+      {
         window.scrollTo({
-          left: 0,
-          top: this.taleUiState.scrollPosition,
+          left:     0,
+          top:      this.taleUiState.scrollPosition,
           behavior: "auto",
         });
       });
     },
 
-    handleFilesExpandedChanged(expanded) {
+    handleFilesExpandedChanged(expanded)
+    {
       this.taleUiState.filesExpanded = expanded;
       this.saveTaleUiState();
     },
 
-    handleCommentExpandedChanged({ collapseId, expanded }) {
+    handleCommentExpandedChanged({ collapseId, expanded })
+    {
       const expandedIds = this.taleUiState.commentsExpanded;
-      const index = expandedIds.indexOf(collapseId);
+      const index       = expandedIds.indexOf(collapseId);
 
-      if (expanded && index === -1) {
+      if (expanded && index === -1)
+      {
         expandedIds.push(collapseId);
-      } else if (!expanded && index !== -1) {
+      }
+      else if (!expanded && index !== -1)
+      {
         expandedIds.splice(index, 1);
       }
 
@@ -777,61 +974,79 @@ export default {
 
     // ##################################################
     // region Functional Actions
-    taleLastTouchedRemember(tale) {
+    taleLastTouchedRemember(tale)
+    {
       localStorage.setItem(
         this.storage.keyTaleLastTouched,
         JSON.stringify(tale)
       );
     },
 
-    taleLastTouchedRecall() {
+    taleLastTouchedRecall()
+    {
       const taleLastTouchedString = localStorage.getItem(
         this.storage.keyTaleLastTouched
       );
-      if (taleLastTouchedString) {
+
+      if (taleLastTouchedString)
+      {
         const taleLastTouchedObj = JSON.parse(taleLastTouchedString);
-        if (taleLastTouchedObj && taleLastTouchedObj.id) {
-          if (taleLastTouchedObj?.body?.length > 10) {
-            if (taleLastTouchedObj.id == this.tale.id) {
+
+        if (taleLastTouchedObj && taleLastTouchedObj.id)
+        {
+          if (taleLastTouchedObj?.body?.length > 10)
+          {
+            if (taleLastTouchedObj.id == this.tale.id)
+            {
               Object.assign(this.tale, taleLastTouchedObj);
             }
           }
         }
       }
     },
+
     // endregion Functional Actions
     // ##################################################
     // region Event Handlers
 
-    onEdit() {
+    onEdit()
+    {
       this.dConf.modeEdit = true;
       this.taleLastTouchedRecall();
     },
 
-    onCancel() {
+    onCancel()
+    {
       this.dConf.modeEdit = false;
       this.taleLastTouchedRemember({});
 
-      if (this.tale.is_submitted == 0) {
+      if (this.tale.is_submitted == 0)
+      {
         this.$router.replace({ path: "/" });
-      } else {
+      }
+      else
+      {
         this.ajaxGetTale(this.tale.id, true);
       }
 
       return null;
     },
+
     // endregion Event Handlers
     // ##################################################
     // region CRUD
 
-    ajaPostTale() {
+    ajaPostTale()
+    {
       this.tale.is_submitted = 1;
       AjaxAlina.newInst({
-        method: "POST",
-        url: this.dConf.url,
+        method:     "POST",
+        url:        this.dConf.url,
         postParams: this.tale,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             Object.assign(this.tale, aja.respBody.data);
             this.dConf.modeEdit = false;
             this.taleLastTouchedRemember({});
@@ -841,53 +1056,73 @@ export default {
       }).go();
     },
 
-    ajaxGetTale(id, forceGet = false) {
+    ajaxGetTale(id, forceGet = false)
+    {
       const _t = this;
+
       //###############
-      if (this.pFlagInFeed) {
-        if (this.pTale) {
+      if (this.pFlagInFeed)
+      {
+        if (this.pTale)
+        {
           Object.assign(_t.tale, this.pTale);
           return null;
         }
       }
+
       //###############
       //region Fix Double get
-      if (!UtilsData.empty(id) && id == _t.tale.id) {
-        if (!forceGet) {
+      if (!UtilsData.empty(id) && id == _t.tale.id)
+      {
+        if (!forceGet)
+        {
           return null;
         }
       }
+
       //endregion Fix Double get
       //###############
       AjaxAlina.newInst({
         method: "GET",
-        url: id ? `${_t.dConf.url}/${id}` : `${_t.dConf.url}`,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
-            if (!UtilsData.empty(_t.routerTaleId)) {
-              if (aja.respBody.data.id != _t.routerTaleId) {
+        url:    id ? `${_t.dConf.url}/${id}` : `${_t.dConf.url}`,
+        onDone: (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
+            if (!UtilsData.empty(_t.routerTaleId))
+            {
+              if (aja.respBody.data.id != _t.routerTaleId)
+              {
                 _t.$router.replace({
                   path: `/tale/upsert/${aja.respBody.data.id}`,
                 });
                 return null;
               }
             }
+
             Object.assign(_t.tale, aja.respBody.data);
             _t.restoreScrollPosition();
-            if (_t.tale.is_submitted == 0) {
-              if (_t.CU.ownsOrAdminOrModerator(_t.tale.owner_id)) {
+
+            if (_t.tale.is_submitted == 0)
+            {
+              if (_t.CU.ownsOrAdminOrModerator(_t.tale.owner_id))
+              {
                 _t.dConf.modeEdit = true;
                 _t.taleLastTouchedRecall();
                 const chatDraft = consumeChatTaleDraft(sessionStorage);
-                if (chatDraft) {
+
+                if (chatDraft)
+                {
                   _t.tale.header = chatDraft.header;
-                  _t.tale.body = chatDraft.body;
+                  _t.tale.body   = chatDraft.body;
                   _t.taleLastTouchedRemember(_t.tale);
                 }
               }
             }
+
             //###############
-            if (UtilsData.empty(id) && !UtilsData.empty(_t.tale.id)) {
+            if (UtilsData.empty(id) && !UtilsData.empty(_t.tale.id))
+            {
               _t.$router.replace({ path: `/tale/upsert/${_t.tale.id}` });
             }
             //###############
@@ -896,23 +1131,29 @@ export default {
       }).go();
     },
 
-    ajaDeleteTale(tale) {
-      if (!confirm("Are you sure?")) {
+    ajaDeleteTale(tale)
+    {
+      if (!confirm("Are you sure?"))
+      {
         return;
       }
-      const _t = this;
+
+      const _t     = this;
       tale.form_id = "actionDelete";
       AjaxAlina.newInst({
-        method: "POST",
-        url: `${this.dConf.urlDelete}/${tale.id}`,
+        method:     "POST",
+        url:        `${this.dConf.urlDelete}/${tale.id}`,
         postParams: tale,
-        onDone: (aja) => {
-          if (aja.respBody.meta.alina_response_success == 1) {
+        onDone:     (aja) =>
+        {
+          if (aja.respBody.meta.alina_response_success == 1)
+          {
             markFeedDataStale(sessionStorage);
             _t.tale = {};
             _t.$emit("deleted");
 
-            if (!_t.$route.path.includes("tale/feed")) {
+            if (!_t.$route.path.includes("tale/feed"))
+            {
               _t.$router.replace({ path: `/tale/feed` });
             }
           }

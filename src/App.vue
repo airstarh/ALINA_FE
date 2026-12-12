@@ -10,49 +10,60 @@
     }"
   >
     <div
-      class="alina-flex-vertical-header"
       v-if="!fullScreen"
+      class="alina-flex-vertical-header"
     >
-      <MenuHorizontalMain></MenuHorizontalMain>
+      <MenuHorizontalMain />
     </div>
-    <div class="alina-flex-vertical-content" :class="{'alina-chat-page-content': $route.meta.chat}">
+    <div
+      class="alina-flex-vertical-content"
+      :class="{'alina-chat-page-content': $route.meta.chat}"
+    >
       <Messages />
       <Spinner />
       <Popup />
-      <router-view v-slot="{ Component }">
-        <KeepAlive :include="['tale_feed', 'auth_profile', 'tale_upsert']">
-          <component :is="Component" />
+      <router-view
+        v-slot="{ Component }"
+      >
+        <KeepAlive
+          :include="['tale_feed', 'auth_profile', 'tale_upsert']"
+        >
+          <component
+            :is="Component"
+          />
         </KeepAlive>
       </router-view>
     </div>
     <div
-      class="alina-flex-vertical-footer"
       v-if="!fullScreen"
+      class="alina-flex-vertical-footer"
     >
-      <Footer></Footer>
+      <Footer />
     </div>
   </div>
 </template>
 <script>
-import {defineAsyncComponent} from "vue";
-import Messages from "@/components/global/Messages.vue";
-import Spinner from "@/components/global/Spinner.vue";
-import Popup from "@/components/global/Popup.vue";
-import AlinaStorage from "@/services/AlinaStorage";
-import PageSettings from "@/services/PageSettings";
-import ConfigApi from "@/configs/ConfigApi";
+import {defineAsyncComponent}  from "vue";
+import Messages                from "@/components/global/Messages.vue";
+import Spinner                 from "@/components/global/Spinner.vue";
+import Popup                   from "@/components/global/Popup.vue";
+import AlinaStorage            from "@/services/AlinaStorage";
+import PageSettings            from "@/services/PageSettings";
+import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
-const menuModules = import.meta.glob("@/components/_specific/*/MenuHorizontalMain.vue");
-const footerModules = import.meta.glob("@/components/_specific/*/Footer.vue");
+const menuModules    = import.meta.glob("@/components/_specific/*/MenuHorizontalMain.vue");
+const footerModules  = import.meta.glob("@/components/_specific/*/Footer.vue");
 const specificFolder = import.meta.env.VITE_APP_ALINA_FOLDER || "_specific/default";
 
-function loadSpecificComponent(modules, componentName) {
+function loadSpecificComponent(modules, componentName)
+{
   const configuredPath = `/src/components/${specificFolder}/${componentName}.vue`;
-  const fallbackPath = `/src/components/_specific/default/${componentName}.vue`;
-  const loader = modules[configuredPath] || modules[fallbackPath];
+  const fallbackPath   = `/src/components/_specific/default/${componentName}.vue`;
+  const loader         = modules[configuredPath] || modules[fallbackPath];
 
-  if (!loader) {
+  if (!loader)
+  {
     throw new Error(`${componentName} not found in ${specificFolder} or _specific/default`);
   }
 
@@ -60,28 +71,61 @@ function loadSpecificComponent(modules, componentName) {
 }
 
 export default {
-  name: "App",
+  name:       "App",
   components: {
     Messages,
     Spinner,
     Popup,
     MenuHorizontalMain: loadSpecificComponent(menuModules, "MenuHorizontalMain"),
-    Footer: loadSpecificComponent(footerModules, "Footer"),
+    Footer:             loadSpecificComponent(footerModules, "Footer"),
   },
-  data() {
+
+  data()
+  {
     return {
       PageSettings,
       AlinaStorage,
       ConfigApi,
     };
   },
-  created() {
+
+  computed: {
+    pageIsInIframe()
+    {
+      return AlinaPageGlobalAnalyzer.pageIsInIframe();
+    },
+
+    fullScreen()
+    {
+      if (this.pageIsInIframe)
+      {
+        return true;
+      }
+
+      if (this.PageSettings.showMainMenu === false)
+      {
+        return true;
+      }
+
+      return false;
+    },
+  },
+
+  watch: {
+    $route(to, from) {},
+  },
+
+  created()
+  {
     let _this = this;
 
     // region KEY PRESS
-    document.addEventListener("keyup", function (event) {
-      if (event.ctrlKey && event.altKey) {
-        if (event.key == "f") {
+    document.addEventListener("keyup", function (event)
+    {
+      if (event.ctrlKey && event.altKey)
+      {
+        if (event.key == "f")
+        {
           _this.toggleFullScreen();
         }
         //_this.log(event);
@@ -89,27 +133,13 @@ export default {
     });
     // endregion KEY PRESS
   },
-  computed: {
-    pageIsInIframe() {
-      return AlinaPageGlobalAnalyzer.pageIsInIframe();
-    },
-    fullScreen() {
-      if (this.pageIsInIframe) {
-        return true;
-      }
-      if (this.PageSettings.showMainMenu === false) {
-        return true;
-      }
-      return false;
-    },
-  },
-  watch: {
-    $route(to, from) {},
-  },
+
   methods: {
-    toggleFullScreen() {
+    toggleFullScreen()
+    {
       this.PageSettings.showMainMenu = !this.PageSettings.showMainMenu;
     },
+
     log() {},
   },
 };
