@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="CU.ownsOrAdminOrModerator(owner_id) && !pageIsInIframe()"
-    class="row g-0 btnEditSaveCancelDelete"
+    class="row g-0 BtnEditSaveCancelDelete"
   >
     <!--Edit-->
     <button
@@ -51,7 +51,7 @@ export default {
   props: {
     subject: {
       type:    Object,
-      default: {},
+      default: () => {return {};},
     },
 
     owner_id: {
@@ -104,7 +104,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.btnEditSaveCancelDelete {
+.BtnEditSaveCancelDelete {
   &.row {
     gap: 2px;
   }
