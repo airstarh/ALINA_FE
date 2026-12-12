@@ -284,7 +284,7 @@
 </template>
 
 <script>
-import StandardButtons from "../components/_elements/form/StandardButtons";
+import StandardButtons from "../components/_elements/StandardButtons";
 import BtstrpBadge     from "../components/_elements/BtstrpBadge";
 import UtilsURL        from "@/Utils/UtilsURL";
 import UtilsData       from "@/Utils/UtilsData";
