@@ -295,7 +295,7 @@
 import CurrentUser   from "@/services/CurrentUser";
 import ConfigApi     from "@/configs/ConfigApi";
 import CurrentLocale from "@/services/CurrentLocale";
-import aSelect       from "@/components/_elements/aSelect.vue";
+import aSelect       from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "MenuHorizontalMain",
