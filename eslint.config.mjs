@@ -213,7 +213,7 @@ const alignStatementsPlugin = {
               const atEof         = end >= sourceCode.text.length;
               const reportLocLine = atEof
                 ? lines.length
-                : (sourceCode.getLocFromIndex(end).line);
+                : sourceCode.getLocFromIndex(end).line;
 
               context.report({
                 node,
@@ -270,19 +270,28 @@ const alignStatementsPlugin = {
             const tagIndent  = " ".repeat(node.loc.start.column);
             const attrIndent = tagIndent + "  ";
 
-            // First attribute offset: end of the tag name token.
-            const nameToken     = sourceCode.getFirstToken(node);
-            const firstBoundary = nameToken && nameToken.value !== "<"
-              ? nameToken.range[1]
-              : node.range[0] + 1;
+            // In vue-eslint-parser, getFirstToken(VStartTag) is the "<" token.
+            // The tag name lives on the parent VElement as `rawName` and exactly matches
+            // the source text (handles b-button, router-link, svg:circle, etc.).
+            const ltToken   = sourceCode.getFirstToken(node);
+            const rawName   = node.parent?.rawName;
+            const nameStart = ltToken ? ltToken.range[1] : node.range[0] + 1;
+
+            // End of the tag-name token (where the first attribute may begin).
+            const nameEnd = rawName
+              ? nameStart + rawName.length
+              : (sourceCode.getTokenAfter(ltToken, (t) => t.type === "Punctuator" && t.value === ">")?.range[0] ?? nameStart);
+
+            // Line where the tag name ends — first attribute on the same line triggers a break.
+            const nameEndLine = rawName
+              ? node.loc.start.line + (rawName.split("\n").length - 1)
+              : (ltToken ? ltToken.loc.end.line : node.loc.start.line);
 
             for (let i = 0; i < attrs.length; i++)
             {
               const attr     = attrs[i];
-              const prevEnd  = i === 0 ? firstBoundary : attrs[i - 1].range[1];
-              const prevLine = i === 0
-                ? (nameToken ? nameToken.loc.end.line : node.loc.start.line)
-                : attrs[i - 1].loc.end.line;
+              const prevEnd  = i === 0 ? nameEnd : attrs[i - 1].range[1];
+              const prevLine = i === 0 ? nameEndLine : attrs[i - 1].loc.end.line;
 
               if (attr.loc.start.line === prevLine)
               {
