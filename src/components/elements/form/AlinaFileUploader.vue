@@ -150,8 +150,14 @@ import {
 }                                from "@/services/FileJobUpload";
 
 export default {
-  name:  "AlinaFileUploader",
-  emits: ["update:expanded"],
+  name: "AlinaFileUploader",
+
+  components: {
+    aInput,
+    AlinaHorizontalScrollJson,
+    AlinaVerticalScrollJson,
+  },
+
   props: {
     entity_id: {
       type:    Number,
@@ -230,6 +236,8 @@ export default {
       default: true,
     },
   },
+
+  emits: ["update:expanded"],
 
   data()
   {
@@ -673,12 +681,6 @@ export default {
         heightRefClassName
       );
     },
-  },
-
-  components: {
-    aInput,
-    AlinaHorizontalScrollJson,
-    AlinaVerticalScrollJson,
   },
 };
 </script>
