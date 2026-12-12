@@ -1,3 +1,5 @@
+// npm install -D eslint eslint-plugin-vue @stylistic/eslint-plugin
+
 // @ts-nocheck
 import pluginVue from "eslint-plugin-vue";
 import stylistic from "@stylistic/eslint-plugin";
