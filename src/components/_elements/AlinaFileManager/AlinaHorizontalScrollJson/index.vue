@@ -114,7 +114,7 @@ import aInput                  from "@/components/_elements/form/aInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
-  name:       "AlinaHorizontalScroll",
+  name:       "AlinaHorizontalScrollJson",
   components: {
     AlinAFile,
     aInput,
