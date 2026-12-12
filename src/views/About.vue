@@ -852,7 +852,7 @@ import iconVi                               from "@/assets/svg/socialnets/viber.
 import BorgEditor                           from "@/components/_elements/BorgEditor/index.vue";
 import CurrentUser                          from "@/services/CurrentUser";
 import UtilsStr                             from "@/Utils/UtilsStr";
-import AlinaTableJson                       from "@/components/_widget/CmpTableJson/index.vue";
+import AlinaTableJson                       from "@/components/_elements/CmpTableJson/index.vue";
 import AlinaFileUploader                    from "@/components/_elements/CmpFileManager/AlinaFileUploader.vue";
 import aInput                               from "@/components/_elements/CmpInput.vue";
 import aSelect                              from "@/components/_elements/CmpSelect/index.vue";
