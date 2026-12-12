@@ -1,6 +1,10 @@
 <template>
-  <div :class="['alina-file', pFileJson.fType, displayMode]">
-    <div class="icon">
+  <div
+    :class="['alina-file', pFileJson.fType, displayMode]"
+>
+    <div
+      class="icon"
+>
       <video
         v-if="UtilsFS.typeVideo === pFileJson.fType"
         :src="fileUrl"
@@ -23,7 +27,7 @@
         :alt="pFileJson.name_human"
         :title="pFileJson.name_human"
         @click="popupOpen"
-      />
+      >
 
       <a
         v-else
@@ -40,19 +44,20 @@
           :src="iconFilePdf"
           class="file-type-icon file-type-icon-pdf"
           alt=""
-        />
+        >
         <img
           v-else
           :src="iconFileGeneric"
           class="file-type-icon"
           alt=""
-        />
+        >
       </a>
     </div>
 
     <div
       v-if="showCaption"
-      class="text wrap-extreme">
+      class="text wrap-extreme"
+>
       <a
         :href="fileUrl"
         :title="pFileJson.name_human"
@@ -63,26 +68,45 @@
       >
         {{ pFileJson.name_human }}
       </a>
-      <span class="file-meta">
-        <small v-if="fileSize" class="file-size">{{ fileSize }}</small>
-        <button type="button" class="file-copy-button" :title="$t('Copy URL')" :aria-label="$t('Copy URL')" @click="copyFileUrl">
+      <span
+        class="file-meta"
+>
+        <small
+          v-if="fileSize"
+          class="file-size"
+>{{ fileSize }}</small>
+        <button
+          type="button"
+          class="file-copy-button"
+          :title="$t('Copy URL')"
+          :aria-label="$t('Copy URL')"
+          @click="copyFileUrl"
+>
           {{ $t(copied ? 'i_ok' : 'i_copy') }}
         </button>
-        <slot name="meta-actions" />
+        <slot
+          name="meta-actions"
+/>
       </span>
-      <router-link v-if="pFileJson.source_path" :to="pFileJson.source_path" class="file-source-link">
+      <router-link
+        v-if="pFileJson.source_path"
+        :to="pFileJson.source_path"
+        class="file-source-link"
+>
         {{ sourceLabel }}
       </router-link>
-      <span v-else-if="pFileJson.source_type" class="file-source-link">{{ sourceLabel }}</span>
+      <span
+        v-else-if="pFileJson.source_type"
+        class="file-source-link"
+>{{ sourceLabel }}</span>
     </div>
-
-  </div>
+</div>
 </template>
 
 <script>
-import UtilsFS from "@/Utils/UtilsFS";
-import PopupObj from "@/services/PopupObj";
-import iconFilePdf from "bootstrap-icons/icons/file-earmark-pdf.svg?url&no-inline";
+import UtilsFS         from "@/Utils/UtilsFS";
+import PopupObj        from "@/services/PopupObj";
+import iconFilePdf     from "bootstrap-icons/icons/file-earmark-pdf.svg?url&no-inline";
 import iconFileGeneric from "bootstrap-icons/icons/file-earmark-richtext.svg?url&no-inline";
 
 export default {
@@ -90,67 +114,81 @@ export default {
 
   props: {
     displayMode: {
-      type: String,
-      default: "horizontal",
+      type:      String,
+      default:   "horizontal",
       validator: (value) => ["horizontal", "vertical"].includes(value),
     },
+
     showCaption: {
-      type: Boolean,
+      type:    Boolean,
       default: true,
     },
+
     pFileJson: {
-      type: Object,
-      required: true,
-      default: () => ({
-        url_path: "",
+      type:     Object,
+      required: false,
+      default:  () => ({
+        url_path:   "",
         name_human: "",
-        fType: "generic",
+        fType:      "generic",
       }),
     },
   },
 
-  data() {
+  data()
+  {
     return {
       UtilsFS,
       iconFilePdf,
       iconFileGeneric,
-      copied: false,
+      copied:    false,
       copyTimer: null,
     };
   },
 
   computed: {
-    fileUrl() {
+    fileUrl()
+    {
       const path = this.pFileJson.url_path;
 
-      if (!path) {
+      if (!path)
+      {
         return "";
       }
 
       const baseUrl = import.meta.env.VITE_APP_ALINA_DOMAIN || window.location.origin;
 
-      try {
+      try
+      {
         return new URL(path, baseUrl).href;
-      } catch {
+      }
+      catch
+      {
         return path;
       }
     },
-    fileSize() {
+
+    fileSize()
+    {
       return UtilsFS.formatFileSize(this.pFileJson.size);
     },
-    sourceLabel() {
+
+    sourceLabel()
+    {
       const labels = {tale: 'Tale', comment: 'Comment', user: 'Profile'};
-      const label = this.$t(labels[this.pFileJson.source_type] || this.pFileJson.source_type);
+      const label  = this.$t(labels[this.pFileJson.source_type] || this.pFileJson.source_type);
       return `${label} #${this.pFileJson.entity_id}`;
     },
   },
 
-  beforeUnmount() {
+  beforeUnmount()
+  {
     clearTimeout(this.copyTimer);
   },
 
   methods: {
-    flagShowDownLoad(fType) {
+    flagShowDownLoad(fType)
+    {
       return (
         UtilsFS.typeImage !== fType &&
         UtilsFS.typePdf !== fType &&
@@ -161,22 +199,29 @@ export default {
       );
     },
 
-    popupOpen() {
-      PopupObj.item.id = this.pFileJson.id;
-      PopupObj.item.url = this.fileUrl;
+    popupOpen()
+    {
+      PopupObj.item.id    = this.pFileJson.id;
+      PopupObj.item.url   = this.fileUrl;
       PopupObj.item.title = this.pFileJson.name_human;
-      PopupObj.item.type = this.pFileJson.fType;
-      PopupObj.isOn = true;
+      PopupObj.item.type  = this.pFileJson.fType;
+      PopupObj.isOn       = true;
     },
-    async copyFileUrl() {
-      try {
+
+    async copyFileUrl()
+    {
+      try
+      {
         await navigator.clipboard.writeText(this.fileUrl);
         this.copied = true;
         clearTimeout(this.copyTimer);
-        this.copyTimer = setTimeout(() => {
+        this.copyTimer = setTimeout(() =>
+        {
           this.copied = false;
         }, 3000);
-      } catch {
+      }
+      catch
+      {
         this.copied = false;
       }
     },
