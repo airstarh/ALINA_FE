@@ -60,7 +60,7 @@
             class="col"
           >
             <!-- region  AVATAR -->
-            <UserAvatar
+            <CmpUserAvatar
               v-if="tale.is_avatar_hidden == 0"
               :userId="tale.owner_id"
               :userFirstName="tale.owner_firstname"
@@ -76,7 +76,7 @@
             class="col-2"
           >
             <!-- region BUTTONS -->
-            <btnEditSaveCancelDelete
+            <CmpBtnCrud
               :modeEdit="dConf.modeEdit"
               :owner_id="tale.owner_id"
               :subject="tale"
@@ -89,7 +89,7 @@
           </div>
         </div>
 
-        <BorgEditor
+        <CmpEditor
           v-if="!pageIsInIframe"
           v-model="tale.body"
           :modeEdit="dConf.modeEdit"
@@ -135,7 +135,7 @@
           </div>
 
           <!-- region DATE -->
-          <AlinaDatePicker
+          <CmpDatePicker
             v-model="tale.publish_at"
             label="Publish at"
             idq="publish_at"
@@ -468,7 +468,7 @@
           <div
             class="col"
           >
-            <AlinaYandexMap
+            <CmpYandexMap
               :item="tale"
               :mode-edit="dConf.modeEdit"
             />
@@ -482,7 +482,7 @@
         <div
           class="mt-3 mb-3"
         >
-          <AlinaFileUploader
+          <CmpFileUploader
             ref="fileUploader"
             :entity_id="tale.id"
             entity_table="tale"
@@ -515,7 +515,7 @@
             <div
               class="text-start m-buttons-1"
             >
-              <Share
+              <CmpShare
                 :tale="tale"
               />
             </div>
@@ -526,7 +526,7 @@
             <div
               class="text-end"
             >
-              <Like
+              <CmpLike
                 v-if="tale.is_comment_denied != 1"
                 :pAmountLikes="tale.count_like"
                 :pCurrentUserLiked="tale.current_user_liked"
@@ -553,7 +553,7 @@
           v-if="tale.is_comment_denied != 1"
           class="mb-5"
         >
-          <Comment
+          <CmpComment
             v-if="tale.level < 2"
             ref="comments"
             :level="tale.level + 1"
@@ -579,20 +579,20 @@ import UtilsData                from "@/Utils/UtilsData";
 import ConfigApi                from "@/configs/ConfigApi";
 import AjaxAlina                from "@/services/AjaxAlina";
 import CurrentUser              from "@/services/CurrentUser";
-import Comment                  from "@/components/_elements/Comment.vue";
-import Like                     from "@/components/_elements/Like.vue";
-import AlinaDatePicker          from "@/components/_elements/AlinaDatePicker.vue";
+import CmpComment               from "@/components/_elements/CmpComment.vue";
+import CmpLike                  from "@/components/_elements/Like.vue";
+import CmpDatePicker            from "@/components/_elements/AlinaDatePicker.vue";
 import UtilsStr                 from "@/Utils/UtilsStr";
-import Share                    from "@/components/_elements/Share.vue";
-import AlinaYandexMap           from "@/components/_elements/AlinaYandexMap.vue";
+import CmpShare                 from "@/components/_elements/Share.vue";
+import CmpYandexMap             from "@/components/_elements/AlinaYandexMap.vue";
 import UtilsSys                 from "@/Utils/UtilsSys";
-import BtnEditSaveCancelDelete  from "@/components/_elements/BtnEditSaveCancelDelete.vue";
-import AlinaFileUploader        from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
-import UserAvatar               from "@/components/_widget/UserAvatar.vue";
+import CmpBtnCrud               from "@/components/_elements/CmpBtnCrud.vue";
+import CmpFileUploader          from "@/components/_elements/AlinaFileManager/AlinaFileUploader.vue";
+import CmpUserAvatar            from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
-import BorgEditor               from "@/components/_elements/BorgEditor/index.vue";
-import aInput                   from "@/components/_elements/aInput.vue";
+import CmpEditor                from "@/components/_elements/BorgEditor/index.vue";
+import CmpInput                 from "@/components/_elements/aInput.vue";
 import { consumeChatTaleDraft } from "@/services/ChatTaleDraft.js";
 import {
   createTaleSessionKey,
@@ -605,16 +605,16 @@ export default {
   name: "TaleUpsert",
 
   components: {
-    aInput,
-    UserAvatar,
-    BtnEditSaveCancelDelete,
-    Share,
-    AlinaYandexMap,
-    Comment,
-    Like,
-    AlinaDatePicker,
-    AlinaFileUploader,
-    BorgEditor,
+    aInput:          CmpInput,
+    CmpUserAvatar:   CmpUserAvatar,
+    CmpBtnCrud:      CmpBtnCrud,
+    CmpShare:        CmpShare,
+    CmpYandexMap:    CmpYandexMap,
+    CmpComment:      CmpComment,
+    CmpLike:         CmpLike,
+    CmpDatePicker:   CmpDatePicker,
+    CmpFileUploader: CmpFileUploader,
+    CmpEditor:       CmpEditor,
   },
 
   beforeRouteLeave(to, from)

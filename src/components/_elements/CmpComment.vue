@@ -318,7 +318,7 @@ import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 import BorgEditor              from "@/components/_elements/BorgEditor/index.vue";
 
 export default {
-  name:       "Comment",
+  name:       "CmpComment",
   components: {
     UserAvatar,
     Paginator,
