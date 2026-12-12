@@ -278,8 +278,8 @@
 </template>
 
 <script>
-import StandardButtons from "../components/_elements/StandardButtons";
-import BtstrpBadge     from "../components/_elements/BtstrpBadge";
+import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
+import BtstrpBadge     from "../components/_elements/CmpBadge.vue";
 import Ajax            from "../services/Ajax";
 import AjaxAlina       from "../services/AjaxAlina";
 import aInput          from "@/components/_elements/aInput";

@@ -284,8 +284,8 @@
 </template>
 
 <script>
-import StandardButtons from "../components/_elements/StandardButtons";
-import BtstrpBadge     from "../components/_elements/BtstrpBadge";
+import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
+import BtstrpBadge     from "../components/_elements/CmpBadge.vue";
 import UtilsURL        from "@/Utils/UtilsURL";
 import UtilsData       from "@/Utils/UtilsData";
 import UtilsStr        from "@/Utils/UtilsStr";
