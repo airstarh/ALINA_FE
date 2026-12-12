@@ -1,54 +1,76 @@
 <template>
   <div>
-    <div class="scrolling-wrapper">
+    <div
+      class="scrolling-wrapper"
+>
       <div
+        v-for="(row, index) in pJson"
+        :key="index"
         class="scrolling-item"
-        v-for="(row, index) in pJson">
+>
         <div
           v-if="modeEdit"
-          class="text-start">
+          class="text-start"
+>
           <div
             v-if="isCurrentUserAllowedEdit(row)"
-            class="mt-2">
+            class="mt-2"
+>
             <aInput
-              :maxLength="200"
               v-model="row.name_human"
+              :maxLength="200"
               :modeEdit="modeEdit"
               componentDisplay="block"
-              :placeholder="$t('File Name')" />
-            <div class="file-order-controls">
+              :placeholder="$t('File Name')"
+/>
+            <div
+              class="file-order-controls"
+>
               <aInput
-                type="number"
                 v-model="row.order"
+                type="number"
                 :modeEdit="modeEdit"
                 :disabled="true"
                 inputWidth="8ch"
                 :placeholder="$t('File Order')"
-                componentDisplay="block" />
+                componentDisplay="block"
+/>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === 0"
-                @click="$emit('onMove', index, -1)">{{ $t("i_up") }}</b-button>
+                @click="$emit('onMove', index, -1)"
+>
+{{ $t("i_up") }}
+</b-button>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === pJson.length - 1"
-                @click="$emit('onMove', index, 1)">{{ $t("i_down") }}</b-button>
+                @click="$emit('onMove', index, 1)"
+>
+{{ $t("i_down") }}
+</b-button>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === 0"
-                @click="$emit('onMoveTo', index, 0)">{{ $t("i_first") }}</b-button>
+                @click="$emit('onMoveTo', index, 0)"
+>
+{{ $t("i_first") }}
+</b-button>
               <b-button
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
                 :disabled="index === pJson.length - 1"
-                @click="$emit('onMoveTo', index, pJson.length - 1)">{{ $t("i_last") }}</b-button>
+                @click="$emit('onMoveTo', index, pJson.length - 1)"
+>
+{{ $t("i_last") }}
+</b-button>
             </div>
             <!-- Individual save is intentionally disabled: files are saved by the top bulk-save button.
             <div class="d-flex mt-3 mb-3" style="gap:5mm;">
@@ -62,14 +84,22 @@
           </div>
         </div>
 
-        <AlinAFile :p-file-json="row">
-          <template v-if="isCurrentUserAllowedEdit(row)" #meta-actions>
+        <AlinAFile
+          :p-file-json="row"
+>
+          <template
+            v-if="isCurrentUserAllowedEdit(row)"
+            #meta-actions
+>
             <button
               type="button"
               class="file-delete-button"
               :title="$t('Delete')"
               :aria-label="$t('Delete')"
-              @click="$emit('onDelete', row, index)">{{ $t("i_delete") }}</button>
+              @click="$emit('onDelete', row, index)"
+>
+{{ $t("i_delete") }}
+</button>
           </template>
         </AlinAFile>
       </div>
@@ -78,60 +108,80 @@
 </template>
 
 <script>
-import CurrentUser from "@/services/CurrentUser";
-import AlinAFile from "@/components/AlinaHorizontalScrollJson/AlinAFile.vue";
-import aInput from "@/components/elements/form/aInput.vue";
+import CurrentUser             from "@/services/CurrentUser";
+import AlinAFile               from "@/components/AlinaHorizontalScrollJson/AlinAFile.vue";
+import aInput                  from "@/components/elements/form/aInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
-  name: "AlinaHorizontalScroll",
-  emits: ["onDelete", "onChange", "onMove", "onMoveTo"],
+  name:       "AlinaHorizontalScroll",
   components: {
     AlinAFile,
     aInput,
   },
+
   props: {
     pJson: {
       default: [],
     },
+
     showOnly: {
-      default() {
+      default()
+      {
         return [];
       },
     },
+
     modeEdit: {
       default: false,
     },
+
     smartOrdering: {
-      type: Boolean,
+      type:    Boolean,
       default: true,
     },
+
     modeHideHeaders: {
       default: true,
     },
   },
-  data() {
+
+  emits: ["onDelete", "onChange", "onMove", "onMoveTo"],
+
+  data()
+  {
     return {
-      dJson: [],
-      arrHeaders: [],
-      arrData: [],
+      dJson:       [],
+      arrHeaders:  [],
+      arrData:     [],
       CurrentUser: CurrentUser.obj(),
     };
   },
-  created() {
+
+  created()
+  {
     this.defineHeaders();
   },
-  beforeUpdate() {
+
+  beforeUpdate()
+  {
     this.defineHeaders();
   },
-  updated() {
+
+  updated()
+  {
     AlinaPageGlobalAnalyzer.AlinaAudioPlayer.addAudioEventHandlers();
   },
+
   methods: {
-    defineHeaders() {
-      if (this.showOnly.length > 0) {
+    defineHeaders()
+    {
+      if (this.showOnly.length > 0)
+      {
         this.arrHeaders = this.showOnly;
-      } else {
+      }
+      else
+      {
         this.arrHeaders = Object.keys(
           Array.isArray(this.pJson) && this.pJson.length > 0
             ? this.pJson[this.pJson.length - 1]
@@ -139,13 +189,17 @@ export default {
         );
       }
     },
-    isCurrentUserAllowedEdit(obj) {
+
+    isCurrentUserAllowedEdit(obj)
+    {
       const isOwner = CurrentUser.obj().owns(obj.owner_id);
       return (
         isOwner || this.CurrentUser.isAdmin() || this.CurrentUser.isModerator()
       );
     },
-    isHeaderAsHtml(header) {
+
+    isHeaderAsHtml(header)
+    {
       const arrHtmlHeaders = ["url", "img", "icon", "link"];
       return arrHtmlHeaders.includes(header);
     },
