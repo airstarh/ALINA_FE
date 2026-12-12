@@ -588,7 +588,7 @@ import AlinaYandexMap           from "@/components/elements/form/AlinaYandexMap.
 import UtilsSys                 from "@/Utils/UtilsSys";
 import btnEditSaveCancelDelete  from "@/components/elements/form/btnEditSaveCancelDelete.vue";
 import AlinaFileUploader        from "@/components/elements/form/AlinaFileUploader.vue";
-import UserAvatar               from "@/components/UserAvatar.vue";
+import UserAvatar               from "@/components/_widget/UserAvatar.vue";
 import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
 import BorgEditor               from "@/components/BorgEditor/index.vue";

@@ -68,7 +68,7 @@
 
 <script>
 import UtilsStr  from "@/Utils/UtilsStr";
-import UtilsDate from "../Utils/UtilsDate";
+import UtilsDate from "../../Utils/UtilsDate";
 import UtilsData from "@/Utils/UtilsData";
 
 export default {

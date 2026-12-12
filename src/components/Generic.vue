@@ -1,3 +1,4 @@
+<!-- @unused -->
 <template>
   <div
     class="Generic"
