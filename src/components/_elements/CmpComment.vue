@@ -313,7 +313,7 @@ import Like                    from "@/components/_elements/CmpLike.vue";
 import Paginator               from "@/components/_elements/CmpPaginator.vue";
 import CurrentUser             from "@/services/CurrentUser";
 import AlinaStorage            from "@/services/AlinaStorage";
-import UserAvatar              from "@/components/_widget/CmpUserAvatar.vue";
+import UserAvatar              from "@/components/_elements/CmpUserAvatar.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 import BorgEditor              from "@/components/_elements/BorgEditor/index.vue";
 
