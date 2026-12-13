@@ -344,6 +344,8 @@ export default [
       "vue/require-prop-types":         "off",
       "vue/require-default-prop":       "off",
       "vue/multi-word-component-names": "off",
+      "vue/no-mutating-props":          ["error", { shallowOnly: true }],
+      "vue/no-v-html":                  "off",
 
       "@stylistic/indent": ["error", 2, { SwitchCase: 1 }],
       "vue/script-indent": "off",
