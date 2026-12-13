@@ -123,15 +123,12 @@
 
 <script>
 import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import BtstrpBadge     from "../components/_elements/CmpBadge.vue";
-import UtilsURL        from "@/Utils/UtilsURL";
-import UtilsData       from "@/Utils/UtilsData";
-import UtilsStr        from "@/Utils/UtilsStr";
+import CmpBadge        from "../components/_elements/CmpBadge.vue";
 export default {
   name:       "CliParser",
   components: {
     StandardButtons,
-    BtstrpBadge
+    BtstrpBadge: CmpBadge
   },
 
   data()

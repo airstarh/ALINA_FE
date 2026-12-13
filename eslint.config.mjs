@@ -1,8 +1,9 @@
 // npm install -D eslint eslint-plugin-vue @stylistic/eslint-plugin
 
 // @ts-nocheck
-import pluginVue from "eslint-plugin-vue";
-import stylistic from "@stylistic/eslint-plugin";
+import pluginVue     from "eslint-plugin-vue";
+import stylistic     from "@stylistic/eslint-plugin";
+import unusedImports from "eslint-plugin-unused-imports";
 
 const alignStatementsPlugin = {
   rules: {
@@ -332,20 +333,22 @@ export default [
     },
 
     plugins: {
-      "@stylistic":   stylistic,
-      "custom-align": alignStatementsPlugin,
+      "@stylistic":     stylistic,
+      "custom-align":   alignStatementsPlugin,
+      "unused-imports": unusedImports,
     },
 
     rules: {
-      "camelcase":                      "off",
-      "vue/prop-name-casing":           "off",
-      "vue/attribute-hyphenation":      "off",
-      "vue/custom-event-name-casing":   "off",
-      "vue/require-prop-types":         "off",
-      "vue/require-default-prop":       "off",
-      "vue/multi-word-component-names": "off",
-      "vue/no-mutating-props":          ["error", { shallowOnly: true }],
-      "vue/no-v-html":                  "off",
+      "camelcase":                        "off",
+      "vue/prop-name-casing":             "off",
+      "vue/attribute-hyphenation":        "off",
+      "vue/custom-event-name-casing":     "off",
+      "vue/require-prop-types":           "off",
+      "vue/require-default-prop":         "off",
+      "vue/multi-word-component-names":   "off",
+      "vue/no-mutating-props":            ["error", { shallowOnly: true }],
+      "vue/no-v-html":                    "off",
+      "unused-imports/no-unused-imports": "error",
 
       "@stylistic/indent": ["error", 2, { SwitchCase: 1 }],
       "vue/script-indent": "off",
