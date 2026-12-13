@@ -1,6 +1,5 @@
 //import VueCookies          from 'vue-cookies';
 import UtilsData  from "@/Utils/UtilsData";
-import UtilsArray from "@/Utils/UtilsArray";
 
 export default class UtilsStr
 {

@@ -1,6 +1,5 @@
 import UtilsData   from "@/Utils/UtilsData";
 import * as lodash from "lodash";
-import UtilsStr    from "@/Utils/UtilsStr";
 export default class UtilsURL
 {
   /*

@@ -1,6 +1,5 @@
 import ConfigApi   from "@/configs/ConfigApi";
 import CurrentUser from "@/services/CurrentUser";
-import MessagesObj from "@/services/MessagesObj";
 import SpinnerObj  from "@/services/SpinnerObj";
 import UtilsSys    from "@/Utils/UtilsSys";
 

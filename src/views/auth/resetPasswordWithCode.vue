@@ -76,7 +76,6 @@
 import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
-import CurrentUser     from "@/services/CurrentUser";
 export default {
   name:       "AuthResetPasswordWithCode",
   components: {

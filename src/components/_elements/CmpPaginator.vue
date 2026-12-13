@@ -62,8 +62,6 @@
 </template>
 
 <script>
-import AjaxAlina from "@/services/AjaxAlina";
-import ConfigApi from "@/configs/ConfigApi";
 
 export default {
   name:  "Paginator",
