@@ -132,8 +132,8 @@
 </template>
 
 <script>
-import AlinaHorizontalScrollJson from "@/components/_elements/CmpFileManager/AlinaHorizontalScrollJson/index.vue";
-import AlinaVerticalScrollJson   from "@/components/_elements/CmpFileManager/AlinaVerticalScrollJson/index.vue";
+import AlinaHorizontalScrollJson from "@/components/_elements/CmpFileManager/CmpScrollHorizon/index.vue";
+import AlinaVerticalScrollJson   from "@/components/_elements/CmpFileManager/CmpScrollVertical/index.vue";
 import ConfigApi                 from "@/configs/ConfigApi";
 import AjaxAlina                 from "@/services/AjaxAlina";
 import UtilsArray                from "@/Utils/UtilsArray";
