@@ -38,7 +38,7 @@
       v-if="!fullScreen"
       class="alina-flex-vertical-footer"
     >
-      <Footer />
+      <SiteFooter />
     </div>
   </div>
 </template>
@@ -77,7 +77,7 @@ export default {
     Spinner,
     Popup,
     MenuHorizontalMain: loadSpecificComponent(menuModules, "MenuHorizontalMain"),
-    Footer:             loadSpecificComponent(footerModules, "Footer"),
+    SiteFooter:         loadSpecificComponent(footerModules, "Footer"),
   },
 
   data()
