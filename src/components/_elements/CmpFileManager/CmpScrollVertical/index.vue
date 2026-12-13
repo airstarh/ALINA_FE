@@ -147,7 +147,7 @@ import aInput                  from "@/components/_elements/CmpInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
-  name:       "AlinaVerticalScrollJson",
+  name:       "CmpScrollVertical",
   components: {
     AlinAFile,
     aInput,

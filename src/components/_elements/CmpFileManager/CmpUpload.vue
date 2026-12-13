@@ -105,7 +105,7 @@
             @change="onChangeFileField"
           />
         </div>
-        <AlinaHorizontalScrollJson
+        <CmpScrollHorizon
           v-if="viewMode === 'horizontal'"
           :pJson="dArrFiles"
           :showOnly="['url']"
@@ -116,7 +116,7 @@
           @on-move="onMove"
           @on-move-to="onMoveTo"
         />
-        <AlinaVerticalScrollJson
+        <CmpScrollVertical
           v-else
           :pJson="dArrFiles"
           :modeEdit="dModeEdit"
@@ -132,30 +132,30 @@
 </template>
 
 <script>
-import AlinaHorizontalScrollJson from "@/components/_elements/CmpFileManager/CmpScrollHorizon/index.vue";
-import AlinaVerticalScrollJson   from "@/components/_elements/CmpFileManager/CmpScrollVertical/index.vue";
-import ConfigApi                 from "@/configs/ConfigApi";
-import AjaxAlina                 from "@/services/AjaxAlina";
-import UtilsArray                from "@/Utils/UtilsArray";
-import CurrentUser               from "@/services/CurrentUser";
-import UtilsData                 from "@/Utils/UtilsData";
-import AlinaPageGlobalAnalyzer   from "@/services/AlinaPageGlobalAnalyzer";
-import UtilsFS                   from "@/Utils/UtilsFS";
-import aInput                    from "@/components/_elements/CmpInput.vue";
-import MessagesObj               from "@/services/MessagesObj";
+import CmpScrollHorizon        from "@/components/_elements/CmpFileManager/CmpScrollHorizon/index.vue";
+import CmpScrollVertical       from "@/components/_elements/CmpFileManager/CmpScrollVertical/index.vue";
+import ConfigApi               from "@/configs/ConfigApi";
+import AjaxAlina               from "@/services/AjaxAlina";
+import UtilsArray              from "@/Utils/UtilsArray";
+import CurrentUser             from "@/services/CurrentUser";
+import UtilsData               from "@/Utils/UtilsData";
+import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
+import UtilsFS                 from "@/Utils/UtilsFS";
+import aInput                  from "@/components/_elements/CmpInput.vue";
+import MessagesObj             from "@/services/MessagesObj";
 import {
   FileJobSocket,
   FileUploadNavigationLock,
   partitionUploadFiles,
-}                                from "@/services/FileJobUpload";
+}                              from "@/services/FileJobUpload";
 
 export default {
   name: "AlinaFileUploader",
 
   components: {
     aInput,
-    AlinaHorizontalScrollJson,
-    AlinaVerticalScrollJson,
+    CmpScrollHorizon,
+    CmpScrollVertical,
   },
 
   props: {
