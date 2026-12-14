@@ -6,8 +6,8 @@
 	],
 	"settings": {
 		"vite.autoStart": false,
-		"typescript.tsdk": "node_modules/typescript/lib",
-		"typescript.enablePromptUseWorkspaceTsdk": true,
+		"js/ts.tsdk.path": "node_modules/typescript/lib",
+		"js/ts.tsdk.promptToUseWorkspaceVersion": true,
 		"vue.format.wrapAttributes": "preserve-aligned",
 		"alignmenthash.operatorPadding": "right",
 		"alignmenthash.indentBase": "dontchange",
