@@ -55,7 +55,7 @@
             :aria-label="placeholder"
             @input="onInput"
             @change="onChange"
-          >
+          />
 
           <div
             v-if="type === 'checkbox'"
@@ -99,7 +99,7 @@
           frameborder="1"
           width="98%"
           height="800px"
-        />
+        ></iframe>
 
         <span
           v-else

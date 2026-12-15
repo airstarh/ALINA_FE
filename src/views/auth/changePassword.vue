@@ -3,23 +3,25 @@
     class="alina-form p-3 m-5 container mx-auto"
   >
     <h1>{{ $t("TXT_CHANGE_PASS") }}</h1>
-    <input
+    <CmpInput
       v-model="post.password"
       type="password"
       :placeholder="$t('TXT_PASSWORD')"
-      class="form-control"
+      :modeEdit="true"
+      componentDisplay="block"
     />
     <br />
-    <input
+    <CmpInput
       v-model="post.confirm_password"
       type="password"
       :placeholder="$t('TXT_REPEAT')"
-      class="form-control"
+      :modeEdit="true"
+      componentDisplay="block"
     />
-    <input
+    <CmpInput
       v-model="post.form_id"
       type="hidden"
-      class="form-control"
+      :modeEdit="true"
     />
     <div
       class="m-1"
@@ -39,10 +41,12 @@
 import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
 
 export default {
   name:       "AuthChangePassword",
   components: {
+    CmpInput,
     StandardButtons
   },
 

@@ -4,7 +4,7 @@
   >
     <div
       class="alina-feed-start"
-    />
+    ></div>
     <!--##################################################-->
 
     <!--##################################################-->
@@ -24,7 +24,7 @@
           >
             <i
               class="bi bi-search"
-            />
+            ></i>
           </button>
           <CmpInput
             v-model="dataGetParams.txt"
@@ -40,7 +40,7 @@
           >
             <i
               class="bi bi-backspace-fill"
-            />
+            ></i>
           </button>
         </div>
       </div>
@@ -159,7 +159,7 @@
                       <img
                         class="img-responsive"
                         src="@/assets/adult.png"
-                      >
+                      />
                       <div
                         class="img-overlay"
                       >
@@ -277,7 +277,7 @@
     <!--##################################################-->
     <div
       class="alina-feed-end"
-    />
+    ></div>
   </div>
 </template>
 <script>
