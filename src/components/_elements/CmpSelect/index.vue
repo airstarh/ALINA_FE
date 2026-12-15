@@ -144,6 +144,7 @@ export default {
     idNameKey: { type: String, default: () => AlinaPageGlobalAnalyzer.idNameKeyNext() }, componentDisplay: { type: String, default: "inline-flex" },
 
     labelAlign: { type: String, default: "left" }, inputWidth: { type: String, default: "100%" }, labelWidth: { type: String, default: "auto" }, flagLabelFirst: { type: Boolean, default: true },
+
     labelAbove: { type: Boolean, default: false },
   },
 
