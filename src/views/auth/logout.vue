@@ -23,8 +23,8 @@
 <!--##################################################-->
 <script>
 // @ is an alias to /src
-import ConfigApi       from "@/configs/ConfigApi";
-import AjaxAlina       from "@/services/AjaxAlina";
+import ConfigApi from "@/configs/ConfigApi";
+import AjaxAlina from "@/services/AjaxAlina";
 export default {
   name: "AuthLogout",
 
