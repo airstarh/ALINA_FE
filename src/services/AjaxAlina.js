@@ -74,7 +74,7 @@ export default class AjaxAlina extends Ajax
       // ##################################################
       if (this.resp.redirected)
       {
-        if (this.respBody["data"] && this.respBody["data"]["form_id"])
+        if (this.respBody?.data?.form_id)
         {
           const formId       = this.respBody["data"]["form_id"];
           const vocRedirects = ConfigApi.vocRedirects;
