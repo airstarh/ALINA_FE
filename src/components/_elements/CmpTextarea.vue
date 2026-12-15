@@ -61,24 +61,43 @@ export default {
 
   props: {
     modelValue: { type: [String, Number], default: "" },
+
     modeEdit: { type: Boolean, default: false },
+
     label: { type: String, default: "" },
+
     labelAbove: { type: Boolean, default: false },
+
     placeholder: { type: String, default: "" },
+
     rows: { type: Number, default: 3 },
+
     cols: { type: Number, default: null },
+
     maxLength: { type: Number, default: null },
+
     tabindex: { type: Number, default: () => AlinaPageGlobalAnalyzer.tabindexNext() },
+
     disabled: { type: Boolean, default: false },
+
     readonly: { type: Boolean, default: false },
+
     required: { type: Boolean, default: false },
+
     idNameKey: { type: String, default: () => AlinaPageGlobalAnalyzer.idNameKeyNext() },
+
     componentDisplay: { type: String, default: "inline-block" },
+
     labelAlign: { type: String, default: "left" },
+
     inputAlign: { type: String, default: "left" },
+
     labelWidth: { type: String, default: null },
+
     inputWidth: { type: String, default: null },
+
     flagLabelFirst: { type: Boolean, default: true },
+
     formatter: { type: Function, default: (value) => value },
   },
 
