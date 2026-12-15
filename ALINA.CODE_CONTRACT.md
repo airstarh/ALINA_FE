@@ -33,4 +33,5 @@ src/components/_elements/CmpFileManager
 ### Text Editor WYSIWYG
 src/components/_elements/BorgEditor
 
-### //ToDo: textarea
+### Textarea
+src/components/_elements/CmpTextarea.vue
