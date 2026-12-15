@@ -19,7 +19,9 @@
     "build:vov": "vite build --mode vov",
     "build:zero": "vite build --mode zero",
     "build:stage": "vite build --mode stage",
-    "build:all": "npm run build:vov && npm run build:zero"
+    "build:all": "npm run build:vov && npm run build:zero",
+    "lint:fix": "npx eslint src vite.config.js postcss.config.js eslint.config.mjs --fix",
+    "lint:check": "npx eslint src vite.config.js postcss.config.js eslint.config.mjs"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-vue": "^8.2.0",
