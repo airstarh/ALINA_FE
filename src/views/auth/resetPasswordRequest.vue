@@ -20,17 +20,14 @@
       class="alina-form"
     >
       <h1>{{ $t("TXT_RESET_PASS_REQUEST") }}</h1>
-      <input
+      <CmpInput
         v-model="post.mail"
         type="text"
         :placeholder="$t('TXT_MAIL')"
-        class="form-control"
+        :modeEdit="true"
+        componentDisplay="block"
       />
-      <input
-        v-model="post.form_id"
-        type="hidden"
-        class="form-control"
-      />
+
       <div
         class="m-1"
       >
@@ -50,10 +47,12 @@
 import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
 
 export default {
   name:       "AuthResetPasswordRequest",
   components: {
+    CmpInput,
     StandardButtons
   },
 
