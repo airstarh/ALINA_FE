@@ -1,7 +1,5 @@
 # ALINA_FE: Code contract.
 
-# Global page things.
-
 ## Spinner, Popup, Messages
 
 are in:  
@@ -10,8 +8,10 @@ related state objects are in:
 src/services
 
 ## Ajax API calls
-are always done with global ajax api call manager:  
+are always with global ajax api call manager:  
 src/services/AjaxAlina.js
+
+//ToDo: Idempotency with uuid
 
 ## Form elements must be re-used from:
 src/components/_elements  
@@ -31,4 +31,4 @@ src/components/_elements/CmpFileManager
 ### Text Editor WYSIWYG
 src/components/_elements/BorgEditor
 
-//ToDo: textarea
+### //ToDo: textarea

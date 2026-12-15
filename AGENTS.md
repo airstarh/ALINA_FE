@@ -1,4 +1,5 @@
-# Code contracts
+# Contracts
 
-- HTML attributes must be placed on new line.
-- Align Objects, imports, variables assignments.
+## Code conracts: 
+ALINA.CODE_CONTRACT.md
+
