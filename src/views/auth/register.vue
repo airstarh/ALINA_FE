@@ -20,32 +20,35 @@
       class="alina-form"
     >
       <h1>{{ $t("TXT_REGISTER") }}</h1>
-      <input
+      <CmpInput
         v-model="post.mail"
         type="text"
         :placeholder="$t('TXT_MAIL')"
-        class="form-control"
+        :modeEdit="true"
+        componentDisplay="block"
       />
       <br />
-      <input
+      <CmpInput
         v-model="post.password"
         type="password"
         :placeholder="$t('TXT_PASSWORD')"
-        class="form-control"
+        :modeEdit="true"
+        componentDisplay="block"
       />
       <br />
-      <input
+      <CmpInput
         v-model="post.confirm_password"
         type="password"
         :placeholder="$t('TXT_REPEAT')"
-        class="form-control"
+        :modeEdit="true"
+        componentDisplay="block"
       />
       <div
         class="m-1"
       >
 &nbsp;
       </div>
-      <StandardButtons
+      <CmpBtnYesNo
         :onGo="runAJax"
       />
     </div>
@@ -56,15 +59,17 @@
 <!--##################################################-->
 <script>
 // @ is an alias to /src
-import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
-import ConfigApi       from "@/configs/ConfigApi";
-import AjaxAlina       from "@/services/AjaxAlina";
-import CurrentUser     from "@/services/CurrentUser";
+import CmpBtnYesNo from "@/components/_elements/CmpBtnYesNo.vue";
+import ConfigApi   from "@/configs/ConfigApi";
+import AjaxAlina   from "@/services/AjaxAlina";
+import CurrentUser from "@/services/CurrentUser";
+import CmpInput    from "@/components/_elements/CmpInput.vue";
 
 export default {
   name:       "AuthRegister",
   components: {
-    StandardButtons
+    CmpInput,
+    CmpBtnYesNo
   },
 
   data()

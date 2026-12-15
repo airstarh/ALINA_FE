@@ -21,18 +21,20 @@
       @keyup.enter="runAJax"
     >
       <h1>{{ $t("TXT_LOGIN") }}</h1>
-      <input
+      <CmpInput
         v-model="post.mail"
         type="text"
         :placeholder="$t('TXT_MAIL')"
-        class="form-control"
+        :modeEdit="true"
+        componentDisplay="block"
       />
       <br />
-      <input
+      <CmpInput
         v-model="post.password"
         type="password"
         :placeholder="$t('TXT_PASSWORD')"
-        class="form-control"
+        :modeEdit="true"
+        componentDisplay="block"
       />
       <div
         class="m-1"
@@ -54,10 +56,12 @@ import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
 import CurrentUser     from "@/services/CurrentUser";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
 
 export default {
   name:       "AuthLogin",
   components: {
+    CmpInput,
     StandardButtons
   },
 

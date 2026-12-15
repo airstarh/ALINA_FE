@@ -10,7 +10,9 @@
       :modeEdit="true"
       componentDisplay="block"
     />
+
     <br />
+
     <CmpInput
       v-model="post.confirm_password"
       type="password"
@@ -18,11 +20,7 @@
       :modeEdit="true"
       componentDisplay="block"
     />
-    <CmpInput
-      v-model="post.form_id"
-      type="hidden"
-      :modeEdit="true"
-    />
+
     <div
       class="m-1"
     >
