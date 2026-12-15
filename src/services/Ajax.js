@@ -28,9 +28,7 @@ export default class Ajax
     credentials:    "include", //"same-origin", include, *omit
     redirect:       "follow", // manual, *follow, error
     referrer:       "", // no-referrer, *client
-    onDone:         () =>
-    {
-    }
+    onDone:         () => { }
   };
   //endregion Request related
   // ##################################################

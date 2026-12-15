@@ -53,15 +53,15 @@ export default {
         url:        this.options.url,
         postParams: this.post,
         method:     'POST',
-      })
-        .go()
-        .then((aja) =>
+        onDone:     (aja) =>
         {
-          if (aja?.resp?.ok)
+          if (aja.resp?.ok)
           {
             this.$router.replace({ name: "feed" });
           }
-        });
+        },
+      })
+        .go();
     }
   }
 };
