@@ -11,7 +11,7 @@
         <div
           class="col"
         >
-          <aInput
+          <CmpInput
             v-model="item.geo_is_map_shown"
             type="checkbox"
             :modeEdit="true"
@@ -199,12 +199,12 @@
 import UtilsData               from "@/Utils/UtilsData";
 import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
-import aInput                  from "@/components/_elements/CmpInput.vue";
+import CmpInput                from "@/components/_elements/CmpInput.vue";
 
 export default {
   name:       "AlinaYandexMap",
   components: {
-    aInput,
+    CmpInput,
   },
 
   props: {
