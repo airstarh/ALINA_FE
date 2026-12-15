@@ -57,6 +57,8 @@
                 type="text"
                 :modeEdit="true"
                 componentDisplay="block"
+                label-width="22vw"
+                label-align="right"
               />
             </div>
           </div>
@@ -73,7 +75,12 @@
           type="text"
           :modeEdit="true"
           componentDisplay="block"
+          label-width="22vw"
+          label-align="right"
         />
+
+        <br />
+
         <!-- item.geo_longitude -->
         <CmpInput
           v-model="item.geo_longitude"
@@ -82,7 +89,12 @@
           type="text"
           :modeEdit="true"
           componentDisplay="block"
+          label-width="22vw"
+          label-align="right"
         />
+
+        <br />
+
         <!-- item.geo_zoom -->
         <CmpInput
           v-model="item.geo_zoom"
@@ -91,39 +103,33 @@
           type="text"
           :modeEdit="true"
           componentDisplay="block"
+          label-width="22vw"
+          label-align="right"
         />
 
-        <div>
-          <div>
-            <div
-              class="input-group input-group mb-3"
-            >
-              <!-- item.geo_map_type -->
-              <span
-                class="input-group-text bg-dark text-light"
-              >{{
-                $t("Map type")
-              }}</span>
-              <select
-                v-model="item.geo_map_type"
-                class="form-control"
-                @change="onTypeChange(item.geo_map_type)"
-              >
-                <option
-                  disabled
-                  value=""
-                >
-                  -
-                </option>
-                <option>map</option>
-                <option>hybrid</option>
-                <option>satellite</option>
-              </select>
-            </div>
-          </div>
-        </div>
+        <br />
+
+        <CmpSelect
+          v-model="item.geo_map_type"
+          :label='$t("Map type")'
+          :options="[{text:'hybrid', value: 'hybrid'}, {text:'map', value: 'map'}, {text:'satellite', value: 'satellite'}]"
+          :modeEdit="true"
+          :allowEmpty="true"
+          :clearable="false"
+          :searchable="false"
+          valueKey="value"
+          labelKey="text"
+          componentDisplay="block"
+          label-width="22vw"
+          label-align="right"
+        />
+
+        <br />
       </div>
     </div>
+
+    <br />
+
     <yandex-map
       v-if="item.geo_is_map_shown == 1"
       :settings="ConfigApi.YandexMaps"
@@ -156,11 +162,13 @@ import UtilsData               from "@/Utils/UtilsData";
 import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 import CmpInput                from "@/components/_elements/CmpInput.vue";
+import CmpSelect               from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "AlinaYandexMap",
   components: {
     CmpInput,
+    CmpSelect,
   },
 
   props: {
