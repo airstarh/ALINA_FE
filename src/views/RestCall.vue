@@ -142,15 +142,15 @@
               <div
                 class="form-group mt-3"
               >
-                <label
-                  for="reqGet"
-                >GET</label>
-                <textarea
-                  id="reqGet"
+                <CmpTextarea
                   v-model="reqGetTxt"
-                  class="form-control"
-                  rows="11"
-                ></textarea>
+                  idNameKey="reqGet"
+                  label="GET"
+                  :labelAbove="true"
+                  :modeEdit="true"
+                  :rows="11"
+                  componentDisplay="block"
+                />
               </div>
             </div>
             <div
@@ -159,15 +159,15 @@
               <div
                 class="form-group mt-3"
               >
-                <label
-                  for="reqPost"
-                >POST</label>
-                <textarea
-                  id="reqPost"
+                <CmpTextarea
                   v-model="reqPostTxt"
-                  class="form-control"
-                  rows="11"
-                ></textarea>
+                  idNameKey="reqPost"
+                  label="POST"
+                  :labelAbove="true"
+                  :modeEdit="true"
+                  :rows="11"
+                  componentDisplay="block"
+                />
                 <div
                   class="form-check"
                 >
@@ -187,28 +187,28 @@
           <div
             class="form-group mt-3"
           >
-            <label
-              for="reqHeaders"
-            >Headers</label>
-            <textarea
-              id="reqHeaders"
+            <CmpTextarea
               v-model="reqHeadersTxt"
-              class="form-control"
-              rows="5"
-            ></textarea>
+              idNameKey="reqHeaders"
+              label="Headers"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="5"
+              componentDisplay="block"
+            />
           </div>
           <div
             class="form-group mt-3"
           >
-            <label
-              for="reqCookieTxt"
-            >Cookies</label>
-            <textarea
-              id="reqCookieTxt"
+            <CmpTextarea
               v-model="reqCookieTxt"
-              class="form-control"
-              rows="5"
-            ></textarea>
+              idNameKey="reqCookieTxt"
+              label="Cookies"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="5"
+              componentDisplay="block"
+            />
           </div>
           <CmpBtnYesNo
             :onGo="runAJax"
@@ -241,28 +241,28 @@
           <div
             class="mt-3"
           >
-            <label
-              for="respBodyTxt"
-            >Body</label>
-            <textarea
-              id="respBodyTxt"
+            <CmpTextarea
               v-model="respBodyTxt"
-              class="form-control w-100"
-              rows="11"
-            ></textarea>
+              idNameKey="respBodyTxt"
+              label="Body"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="11"
+              componentDisplay="block"
+            />
           </div>
           <div
             class="mt-3"
           >
-            <label
-              for="respHeaderTxt"
-            >Headers</label>
-            <textarea
-              id="respHeaderTxt"
+            <CmpTextarea
               v-model="respHeaderTxt"
-              class="form-control w-100"
-              rows="11"
-            ></textarea>
+              idNameKey="respHeaderTxt"
+              label="Headers"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="11"
+              componentDisplay="block"
+            />
           </div>
         </div>
       </div>
@@ -288,12 +288,14 @@
 import Ajax        from "../services/Ajax";
 import CmpBtnYesNo from "../components/_elements/CmpBtnYesNo.vue";
 import CmpInput    from "@/components/_elements/CmpInput.vue";
+import CmpTextarea from "@/components/_elements/CmpTextarea.vue";
 import CmpSelect   from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "RestCall",
   components: {
     CmpInput,
+    CmpTextarea,
     CmpSelect,
     CmpBtnYesNo,
   },

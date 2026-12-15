@@ -159,11 +159,13 @@
           </div>
 
           <h3>HTML</h3>
-          <textarea
+          <CmpTextarea
             v-model="testEditor.aModel"
-            rows="5"
-            style="width: 100%"
-          ></textarea>
+            :modeEdit="true"
+            :rows="5"
+            componentDisplay="block"
+            inputWidth="100%"
+          />
         </div>
         <div
           class="clear"
@@ -856,6 +858,7 @@ import AlinaTableJson                       from "@/components/_elements/CmpTabl
 import AlinaFileUploader                    from "@/components/_elements/CmpFileManager/CmpUpload.vue";
 import aInput                               from "@/components/_elements/CmpInput.vue";
 import aSelect                              from "@/components/_elements/CmpSelect/index.vue";
+import CmpTextarea                          from "@/components/_elements/CmpTextarea.vue";
 
 export default {
   name:       "About",
@@ -867,6 +870,7 @@ export default {
     BorgEditor,
     aInput,
     aSelect,
+    CmpTextarea,
   },
 
   data()

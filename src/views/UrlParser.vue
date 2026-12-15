@@ -34,15 +34,15 @@
           <div
             class="form-group mt-3"
           >
-            <label
-              for="url"
-            >URL</label>
-            <textarea
-              id="url"
+            <CmpTextarea
               v-model="url"
-              class="form-control"
-              rows="5"
-            ></textarea>
+              idNameKey="url"
+              label="URL"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="5"
+              componentDisplay="block"
+            />
           </div>
           <StandardButtons
             :onGo="fromUrlToDetails"
@@ -192,15 +192,15 @@
           <div
             class="form-group mt-3"
           >
-            <label
-              for="pathnameMultiline"
-            >Path multilined</label>
-            <textarea
-              id="pathnameMultiline"
+            <CmpTextarea
               v-model="pathnameMultiline"
-              class="form-control"
-              rows="15"
-            ></textarea>
+              idNameKey="pathnameMultiline"
+              label="Path multilined"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="15"
+              componentDisplay="block"
+            />
           </div>
 
           <!--getTxt-->
@@ -230,15 +230,15 @@
           <div
             class="form-group mt-3"
           >
-            <label
-              for="getJsonString"
-            >Get as JSON</label>
-            <textarea
-              id="getJsonString"
+            <CmpTextarea
               v-model="getJsonString"
-              class="form-control"
-              rows="15"
-            ></textarea>
+              idNameKey="getJsonString"
+              label="Get as JSON"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="15"
+              componentDisplay="block"
+            />
           </div>
           <!--endregion GET JSON-->
 
@@ -269,15 +269,15 @@
           <div
             class="form-group mt-3"
           >
-            <label
-              for="hashJsonString"
-            >Hash as JSON</label>
-            <textarea
-              id="hashJsonString"
+            <CmpTextarea
               v-model="hashJsonString"
-              class="form-control"
-              rows="15"
-            ></textarea>
+              idNameKey="hashJsonString"
+              label="Hash as JSON"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="15"
+              componentDisplay="block"
+            />
           </div>
         </div>
       </div>
@@ -289,6 +289,7 @@
 <script>
 import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
 import CmpInput        from "@/components/_elements/CmpInput.vue";
+import CmpTextarea     from "@/components/_elements/CmpTextarea.vue";
 import UtilsURL        from "@/Utils/UtilsURL";
 import UtilsData       from "@/Utils/UtilsData";
 import UtilsStr        from "@/Utils/UtilsStr";
@@ -297,6 +298,7 @@ export default {
   components: {
     StandardButtons,
     CmpInput,
+    CmpTextarea,
   },
 
   data()

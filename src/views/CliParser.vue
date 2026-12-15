@@ -34,14 +34,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Single line"
-            />
-            <textarea
+            <CmpTextarea
               v-model="singleLine"
-              class="form-control"
-              rows="5"
-            ></textarea>
+              label="Single line"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="5"
+              componentDisplay="block"
+            />
           </div>
           <StandardButtons
             :onGo="toDetails"
@@ -101,14 +101,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Multi-line"
-            />
-            <textarea
+            <CmpTextarea
               v-model="multiLine"
-              class="form-control"
-              rows="15"
-            ></textarea>
+              label="Multi-line"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="15"
+              componentDisplay="block"
+            />
           </div>
         </div>
       </div>
@@ -119,14 +119,14 @@
 
 <script>
 import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import CmpBadge        from "../components/_elements/CmpBadge.vue";
 import CmpInput        from "@/components/_elements/CmpInput.vue";
+import CmpTextarea     from "@/components/_elements/CmpTextarea.vue";
 export default {
   name:       "CliParser",
   components: {
     StandardButtons,
     CmpInput,
-    BtstrpBadge: CmpBadge
+    CmpTextarea,
   },
 
   data()

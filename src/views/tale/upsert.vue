@@ -435,12 +435,13 @@
                 >{{
                   $t("body_free")
                 }}</span>
-                <textarea
+                <CmpTextarea
                   v-model="tale.body_free"
-                  class="form-control"
                   :placeholder="$t('body_free').toString()"
-                  rows="20"
-                ></textarea>
+                  :modeEdit="true"
+                  :rows="20"
+                  componentDisplay="block"
+                />
               </div>
               <div
                 class="mt-3 mb-3"
@@ -593,6 +594,7 @@ import AlinaPageGlobalAnalyzer  from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsDate                from "../../Utils/UtilsDate";
 import CmpEditor                from "@/components/_elements/BorgEditor/index.vue";
 import CmpInput                 from "@/components/_elements/CmpInput.vue";
+import CmpTextarea              from "@/components/_elements/CmpTextarea.vue";
 import { consumeChatTaleDraft } from "@/services/ChatTaleDraft.js";
 import {
   createTaleSessionKey,
@@ -606,6 +608,7 @@ export default {
 
   components: {
     aInput:          CmpInput,
+    CmpTextarea,
     CmpUserAvatar:   CmpUserAvatar,
     CmpBtnCrud:      CmpBtnCrud,
     CmpShare:        CmpShare,

@@ -170,7 +170,7 @@ export default {
 
 textarea,
 .aTextarea-readonly {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -183,5 +183,11 @@ textarea {
   color: inherit;
   background: #303030;
   resize: vertical;
+}
+
+.aTextarea-label-above textarea {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 3em;
 }
 </style>
