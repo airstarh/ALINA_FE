@@ -60,7 +60,7 @@ export default class UtilsDate
 
   static doExtractDayOfYearNumber(dateObj)
   {
-    return UtilsDate.dateObjFormat(dateObj, 'DDD');
+    return UtilsDate.dateObjFormat(dateObj, 'ddd');
   }
   //endregion Date Obj
   //##################################################

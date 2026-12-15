@@ -1,8 +1,10 @@
 # ALINA_FE: Code contract.
 
+AI, do always follow code traditions!
+
 ## Spinner, Popup, Messages
 
-are in:  
+UI/UX are in:  
 src/components/global  
 related state objects are in:  
 src/services

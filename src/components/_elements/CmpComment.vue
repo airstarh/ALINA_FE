@@ -187,7 +187,7 @@
         >
           &nbsp;
         </div>
-        <Comment
+        <CmpComment
           v-if="tale.level < 2"
           :level="tale.level + 1"
           type="COMMENT"
