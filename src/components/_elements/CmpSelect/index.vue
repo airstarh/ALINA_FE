@@ -243,9 +243,9 @@ export default {
 .aSelect-field.disabled input { cursor:not-allowed; }
 .aSelect-chips { display:flex; flex-wrap:wrap; gap:2px; }
 .aSelect-chip { border:1px solid #666; border-radius:6px; padding:0 1.5mm; background:#120133; }
-.aSelect-single { position:absolute; left:2mm; right:8mm; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; border:1px solid #666; border-radius:6px; padding:0 1.5mm; background:#120133; }
+.aSelect-single { position:absolute; left:2mm; right:5mm; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; border:1px solid #666; border-radius:6px; padding:0 8mm 0 1.5mm; background:#120133; }
 .aSelect-chip button,.aSelect-clear { border:0; color:inherit; background:transparent; }
-.aSelect-clear,.aSelect-arrow { position:absolute; right:4mm; cursor:pointer; }.aSelect-arrow { right:1mm; pointer-events:none; }
+.aSelect-clear,.aSelect-arrow { position:absolute; right:4mm; cursor:pointer; }.aSelect-clear { right:7mm; z-index:1; }.aSelect-arrow { right:1mm; pointer-events:none; }
 .aSelect-menu { position:absolute; z-index:2000; top:calc(100% + 2px); left:0; right:0; max-height:18rem; overflow:auto; border:1px solid #666; border-radius:8px; background:#222; box-shadow:0 8px 20px #0008; }
 .aSelect-group { padding-top:5px; padding-bottom:3px; font-weight:bold; color:#bbb; }
 .aSelect-option,.aSelect-status { padding:5px 6px; }.aSelect-option { cursor:pointer; }.aSelect-option.active,.aSelect-option:hover { background:#333; }.aSelect-option.selected { background:#120133; }.aSelect-option.disabled { opacity:.45; cursor:not-allowed; }
