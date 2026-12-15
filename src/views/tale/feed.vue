@@ -61,7 +61,7 @@
         >
           <!--##################################################-->
           <!-- region PAGINATOR -->
-          <Paginator
+          <CmpPaginator
             :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
             :pageSize="parseInt(feedPagination.pageSize)"
             :rowsTotal="parseInt(feedPagination.rowsTotal)"
@@ -258,7 +258,7 @@
 
           <!--##################################################-->
           <!-- region LAST PAGINATOR -->
-          <Paginator
+          <CmpPaginator
             :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
             :pageSize="parseInt(feedPagination.pageSize)"
             :rowsTotal="parseInt(feedPagination.rowsTotal)"
@@ -283,7 +283,7 @@
 <script>
 import ConfigApi                        from "@/configs/ConfigApi";
 import AjaxAlina                        from "@/services/AjaxAlina";
-import Paginator                        from "@/components/_elements/CmpPaginator.vue";
+import CmpPaginator                     from "@/components/_elements/CmpPaginator.vue";
 import tale_upsert                      from "@/views/tale/upsert.vue";
 import {shouldReloadFeedForRouteChange} from "@/services/FeedNavigation";
 import CmpInput                         from "@/components/_elements/CmpInput.vue";
@@ -299,8 +299,8 @@ export default {
   name: "TaleFeed",
 
   components: {
-    Paginator,
     tale_upsert,
+    CmpPaginator,
     CmpInput,
   },
 
