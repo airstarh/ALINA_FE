@@ -54,7 +54,7 @@
           :placeholder="$t('Search chats')"
           maxlength="200"
           @input="searchChats"
-        >
+        />
       </template>
     </ChatRoomsTable>
     <template

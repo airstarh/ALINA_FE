@@ -23,7 +23,7 @@
               :src="emblemUrl || 'noimage.png'"
               class="a-circle"
               :style="{ width: emblemWidth }"
-            >
+            />
           </router-link>
           <span>&nbsp;</span>
           <router-link

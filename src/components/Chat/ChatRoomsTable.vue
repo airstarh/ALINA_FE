@@ -178,7 +178,7 @@
               <td>
                 <div
                   class="mb-5"
-                />
+                ></div>
               </td>
             </tr>
           </template>

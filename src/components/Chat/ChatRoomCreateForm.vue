@@ -17,7 +17,7 @@
         aria-hidden="true"
       ><i
         class="bi bi-chat-square-text"
-      /></span>
+      ></i></span>
       <input
         :id="inputId"
         v-model="newChatName"
@@ -27,7 +27,7 @@
         required
         :placeholder="$t('Create my chat:')"
         :aria-label="$t('Create my chat:')"
-      >
+      />
       <button
         type="submit"
         class="btn btn-primary"

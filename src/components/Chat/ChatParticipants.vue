@@ -20,7 +20,7 @@
       :placeholder="$t('Search users')"
       maxlength="200"
       @input="$emit('search', searchQuery)"
-    >
+    />
     <p
       v-if="!connected"
       class="chat-muted"
@@ -80,7 +80,7 @@
               alt=""
               class="chat-avatar"
               @error="failedAvatars[person.id] = true"
-            >
+            />
             <span
               v-else
               class="chat-avatar chat-avatar-fallback"
@@ -113,7 +113,7 @@
                 class="chat-online-dot"
                 :class="{'is-online': person.online}"
                 aria-hidden="true"
-              />{{ person.typing ? $t('Typing…') : person.inChat ? $t('In chat') : $t('Not in chat') }}
+              ></span>{{ person.typing ? $t('Typing…') : person.inChat ? $t('In chat') : $t('Not in chat') }}
             </span>
             <div
               v-if="person.id !== selfId"

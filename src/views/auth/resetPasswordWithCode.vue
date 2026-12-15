@@ -31,30 +31,30 @@
             type="text"
             :placeholder="$t('TXT_MAIL')"
             class="form-control"
-          >
+          />
           <input
             v-model="post.reset_code"
             type="text"
             :placeholder="$t('TXT_CODE')"
             class="form-control"
-          >
+          />
           <input
             v-model="post.password"
             type="password"
             :placeholder="$t('TXT_PASSWORD')"
             class="form-control"
-          >
+          />
           <input
             v-model="post.confirm_password"
             type="password"
             :placeholder="$t('TXT_REPEAT')"
             class="form-control"
-          >
+          />
           <input
             v-model="post.form_id"
             type="hidden"
             class="form-control"
-          >
+          />
           <div
             class="m-1"
           >

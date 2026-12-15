@@ -26,7 +26,7 @@
             class="bi"
             :class="statusIcon"
             aria-hidden="true"
-          />
+          ></i>
         </span>
         <label
           class="chat-sr-only"
@@ -41,7 +41,7 @@
           :aria-label="$t('Chat name')"
           @keydown.enter.prevent="saveChatName"
           @blur="saveChatName"
-        >
+        />
         <button
           v-if="canManageChatRoom"
           type="button"
@@ -85,7 +85,7 @@
           :placeholder="$t('Your nickname')"
           :aria-label="$t('Your nickname')"
           @input="changeGuestNickname"
-        >
+        />
         <router-link
           v-if="registrationAllowed && !user.attributes.id"
           to="/auth/register"
@@ -101,7 +101,7 @@
           <i
             class="bi bi-link-45deg"
             aria-hidden="true"
-          />
+          ></i>
         </button>
         <a
           :href="videoChatHref"
@@ -112,7 +112,7 @@
           <i
             class="bi bi-camera-video"
             aria-hidden="true"
-          />
+          ></i>
         </a>
         <button
           type="button"
@@ -145,7 +145,7 @@
             class="bi"
             :class="pageSettings.showMainMenu ? 'bi-fullscreen' : 'bi-fullscreen-exit'"
             aria-hidden="true"
-          />
+          ></i>
         </button>
         <button
           type="button"
@@ -159,7 +159,7 @@
           <i
             class="bi bi-chat-square-text"
             aria-hidden="true"
-          />
+          ></i>
         </button>
       </div>
     </header>
@@ -388,7 +388,7 @@
             @compositionend="updateMentionQuery"
             @keydown="onKeydown"
             @blur="connection?.typing(false)"
-          />
+          ></textarea>
           <input
             ref="fileInput"
             type="file"
@@ -397,7 +397,7 @@
             :aria-label="$t('Attach files')"
             :disabled="uploading || !!forwardingMessageId || !user.attributes.id || !connected"
             @change="uploadFiles"
-          >
+          />
           <button
             type="button"
             class="chat-button chat-attach"
@@ -409,7 +409,7 @@
             <i
               class="bi bi-paperclip"
               aria-hidden="true"
-            />
+            ></i>
           </button>
           <button
             type="button"

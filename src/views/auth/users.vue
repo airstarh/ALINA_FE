@@ -67,12 +67,12 @@
             v-if="person.emblem"
             :src="emblemUrl(person.emblem)"
             :alt="fullName(person)"
-          >
+          />
           <img
             v-else
             src="@/assets/anarki.png"
             :alt="fullName(person)"
-          >
+          />
         </router-link>
         <div
           class="users-feed-info"
@@ -92,7 +92,7 @@
             v-if="person.about_myself"
             class="users-feed-bio ck ck-content"
             v-html="bio(person.about_myself)"
-          />
+          ></div>
         </div>
       </article>
     </section>

@@ -26,7 +26,7 @@
           <i
             class="bi bi-chat-dots-fill"
             aria-hidden="true"
-          />
+          ></i>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
@@ -35,7 +35,7 @@
         >
           <i
             class="bi bi-plus-circle-fill"
-          />
+          ></i>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
@@ -44,7 +44,7 @@
         >
           <i
             class="bi bi-info-circle-fill"
-          />
+          ></i>
           <sup
             v-if="CU.attributes.count_notifications"
             class="btn btn-small btn-warning rounded-circle p-0 m-0 pe-1 ps-1"
@@ -61,7 +61,7 @@
           >
             <i
               class="bi bi-check-square-fill"
-            />
+            ></i>
             {{ $t("TXT_LOGIN") }}
           </button>
         </b-nav-item>
@@ -174,13 +174,13 @@
                 :alt="CU.attributes.firstname"
                 height="40px"
                 class="a-circle"
-              >
+              />
               <img
                 v-if="!CU.isLoggedIn() || !CU.attributes.emblem"
                 src="@/assets/anarki.png"
                 height="40px"
                 class="a-circle"
-              >
+              />
               <span
                 class="me-1 ms-1"
               >{{ CU.attributes.firstname || CU.attributes.mail || 'ツ' }}</span>
@@ -253,8 +253,8 @@
           class="col-12 col-md-9"
         >
           Настоящим уведомляем, что данный сайт содержит информацию, доступ к которой ограничен для лиц младше 18 лет в соответствии с действующим законодательством РФ. Продолжая использование сайта, вы подтверждаете, что достигли возраста 18 лет и принимаете условия ограничения.
-          <br>
-          <br>
+          <br />
+          <br />
           Этот сайт использует cookies. Продолжая просмотр, вы соглашаетесь с использованием файлов cookie.
         </div>
 
@@ -265,7 +265,7 @@
             :src="`${ConfigApi.url_base}/kiss/alina.img/age18.png`"
             alt="18+"
             height="150"
-          >
+          />
         </div>
       </div>
     </div>

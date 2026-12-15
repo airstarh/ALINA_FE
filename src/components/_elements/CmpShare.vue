@@ -8,11 +8,11 @@
       <i
         v-if="!stateCopying"
         class="bi bi-share"
-      />
+      ></i>
       <i
         v-if="stateCopying"
         class="bi bi-check"
-      />
+      ></i>
     </button>
 
     <button
@@ -24,7 +24,7 @@
         class="share-vk-icon"
         :style="{ '--share-icon-url': `url('${iconVk}')` }"
         aria-hidden="true"
-      />
+      ></span>
     </button>
   </span>
 </template>

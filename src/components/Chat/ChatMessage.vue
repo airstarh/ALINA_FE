@@ -69,7 +69,7 @@
           alt=""
           class="chat-avatar chat-message-avatar"
           @error="avatarFailed = true"
-        >
+        />
         <span
           v-else
           class="chat-avatar chat-avatar-fallback chat-message-avatar"
@@ -83,7 +83,7 @@
           :aria-label="$t('Your nickname')"
           @blur="renameGuest"
           @keydown.enter.prevent="$event.target.blur()"
-        >
+        />
         <router-link
           v-else-if="profilePath"
           :to="profilePath"
@@ -184,7 +184,7 @@
               class="chat-shared-image"
               @load="$emit('media-load')"
               @error="failedMedia[index] = true; $emit('media-load')"
-            >
+            />
           </button>
           <video
             v-else-if="part.type === 'video' && !failedMedia[index]"
@@ -195,7 +195,7 @@
             class="chat-shared-video"
             @loadedmetadata="$emit('media-load')"
             @error="failedMedia[index] = true; $emit('media-load')"
-          />
+          ></video>
           <audio
             v-else-if="(part.type === 'voice' || part.type === 'audio') && !failedMedia[index]"
             :src="part.url"
@@ -204,7 +204,7 @@
             class="chat-shared-audio"
             @loadedmetadata="$emit('media-load')"
             @error="failedMedia[index] = true; $emit('media-load')"
-          />
+          ></audio>
           <span
             class="chat-message-link-actions"
           >
@@ -311,7 +311,7 @@
           <i
             class="bi bi-file-earmark-plus"
             aria-hidden="true"
-          />
+          ></i>
         </button>
       </span>
       <span

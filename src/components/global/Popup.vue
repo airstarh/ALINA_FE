@@ -24,7 +24,7 @@
         :alt="PopupObj.item.title"
         :title="PopupObj.item.title"
         @click.self="popupClose"
-      >
+      />
       <video
         v-else-if="UtilsFS.typeVideo === PopupObj.item.type"
         :class="['popup-subject', PopupObj.item.type]"
@@ -33,7 +33,7 @@
         preload="none"
         :title="PopupObj.item.title"
         @click.self="popupClose"
-      />
+      ></video>
       <audio
         v-else-if="UtilsFS.typeAudio === PopupObj.item.type"
         class="popup-subject audio"
@@ -41,14 +41,14 @@
         controls
         autoplay
         :title="PopupObj.item.title"
-      />
+      ></audio>
       <iframe
         v-else-if="UtilsFS.typeWeb === PopupObj.item.type"
         class="popup-subject web"
         :src="PopupObj.item.url"
         :title="PopupObj.item.title"
         referrerpolicy="no-referrer"
-      />
+      ></iframe>
     </div>
   </div>
 </template>

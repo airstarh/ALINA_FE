@@ -59,7 +59,7 @@
           :aria-expanded="isOpen"
           @focus="open"
           @keydown="onKeydown"
-        >
+        />
         <button
           v-if="allowEmpty && clearable && selectedOptions.length && !disabled"
           type="button"

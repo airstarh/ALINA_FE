@@ -62,13 +62,13 @@
                 :src="item.from_emblem"
                 width="50px"
                 class="a-circle"
-              >
+              />
               <img
                 v-if="!item.from_emblem"
                 src="@/assets/anarki.png"
                 width="50px"
                 class="a-circle"
-              >
+              />
             </a>
           </span>
 
@@ -94,7 +94,7 @@
               </span>
             </span>
 
-            <br>
+            <br />
 
             <!-- FROM NAME LINK -->
             <a
@@ -102,7 +102,7 @@
             >
               <span><b>{{ item.from_firstname }} {{ item.from_lastname }}</b></span>
             </a>
-            <br>
+            <br />
             <span>
               <i>{{ UtilsDate.fromUnixToDateTime(item.created_at) }}</i>
             </span>
@@ -117,7 +117,7 @@
               @click="ajaDeleteItem(item.id, index)"
             >{{ $t("TXT_DELETE") }}</button>
           </span>
-          <hr>
+          <hr />
         </div>
         <!-- endregion Feed -->
         <!--##################################################-->

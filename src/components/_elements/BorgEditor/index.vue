@@ -22,7 +22,7 @@
       >
         <div
           v-html="UtilsStr.content(modelValue)"
-        />
+        ></div>
       </div>
     </template>
   </div>

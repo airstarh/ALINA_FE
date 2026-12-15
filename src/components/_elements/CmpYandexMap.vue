@@ -60,7 +60,7 @@
                 type="text"
                 class="form-control"
                 :placeholder="$t('dtLatLongCSV')"
-              >
+              />
             </div>
           </div>
         </div>
@@ -87,7 +87,7 @@
                 type="text"
                 class="form-control"
                 :placeholder="$t('Latitude')"
-              >
+              />
             </div>
           </div>
         </div>
@@ -109,7 +109,7 @@
                 type="text"
                 class="form-control"
                 :placeholder="$t('Longitude')"
-              >
+              />
             </div>
           </div>
         </div>
@@ -131,7 +131,7 @@
                 type="text"
                 class="form-control"
                 :placeholder="$t('Zoom')"
-              >
+              />
             </div>
           </div>
         </div>

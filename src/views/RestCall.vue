@@ -43,7 +43,7 @@
               v-model="reqUri"
               type="text"
               class="form-control"
-            >
+            />
           </div>
           <!--##################################################-->
           <!--##################################################-->
@@ -135,7 +135,7 @@
                   v-model="reqGetTxt"
                   class="form-control"
                   rows="11"
-                />
+                ></textarea>
               </div>
             </div>
             <div
@@ -153,7 +153,7 @@
                   v-model="reqPostTxt"
                   class="form-control"
                   rows="11"
-                />
+                ></textarea>
                 <div
                   class="form-check"
                 >
@@ -162,7 +162,7 @@
                     v-model="reqFlagPostRaw"
                     type="checkbox"
                     class="form-check-input"
-                  >
+                  />
                   <label
                     class="btn btn-primary form-check-label"
                     for="reqFlagPostRaw"
@@ -184,7 +184,7 @@
               v-model="reqHeadersTxt"
               class="form-control"
               rows="5"
-            />
+            ></textarea>
           </div>
           <div
             class="form-group mt-3"
@@ -197,7 +197,7 @@
               v-model="reqCookieTxt"
               class="form-control"
               rows="5"
-            />
+            ></textarea>
           </div>
           <StandardButtons
             :onGo="runAJax"
@@ -225,7 +225,7 @@
               v-model="urlRes"
               type="text"
               class="form-control"
-            >
+            />
           </div>
 
           <div
@@ -239,7 +239,7 @@
               v-model="respBodyTxt"
               class="form-control w-100"
               rows="11"
-            />
+            ></textarea>
           </div>
           <div
             class="mt-3"
@@ -252,7 +252,7 @@
               v-model="respHeaderTxt"
               class="form-control w-100"
               rows="11"
-            />
+            ></textarea>
           </div>
         </div>
       </div>

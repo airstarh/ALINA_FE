@@ -106,7 +106,7 @@
         <div
           v-if="!dConf.modeEdit && tale.body_free"
           v-html="tale.body_free"
-        />
+        ></div>
         <!-- endregion BODY FREE -->
 
         <!-- region iframe VIEW -->
@@ -414,7 +414,7 @@
                   frameborder="1"
                   width="98%"
                   height="300px"
-                />
+                ></iframe>
               </div>
             </b-collapse>
             <!-- endregion iframe -->
@@ -440,14 +440,14 @@
                   class="form-control"
                   :placeholder="$t('body_free').toString()"
                   rows="20"
-                />
+                ></textarea>
               </div>
               <div
                 class="mt-3 mb-3"
               >
                 <div
                   v-html="tale.body_free"
-                />
+                ></div>
               </div>
             </b-collapse>
             <!-- endregion BODY FREE -->

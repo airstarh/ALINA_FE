@@ -32,7 +32,7 @@
           <i
             class="bi bi-plus-circle-fill"
             aria-hidden="true"
-          />
+          ></i>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
@@ -44,7 +44,7 @@
           <i
             class="bi bi-info-circle-fill"
             aria-hidden="true"
-          />
+          ></i>
           <sup
             v-if="CU.attributes.count_notifications"
             class="zero-menu-notification-count btn btn-small btn-warning rounded-circle"
@@ -208,7 +208,7 @@
             <i
               class="bi bi-check-square-fill"
               aria-hidden="true"
-            />
+            ></i>
             <span>{{ $t('TXT_LOGIN') }}</span>
           </template>
           <b-dropdown-item
@@ -249,13 +249,13 @@
               :src="CU.attributes.emblem"
               :alt="userName"
               class="zero-menu-avatar a-circle"
-            >
+            />
             <img
               v-else
               src="@/assets/anarki.png"
               alt=""
               class="zero-menu-avatar a-circle"
-            >
+            />
             <span
               class="zero-menu-user-name"
             >{{ userName }}</span>

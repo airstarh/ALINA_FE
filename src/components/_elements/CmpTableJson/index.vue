@@ -36,7 +36,7 @@
               v-if="isHeaderAsHtml(header)"
               class=""
               v-html="row[header]"
-            />
+            ></span>
             <span
               v-else
             >{{ row[header] }}</span>

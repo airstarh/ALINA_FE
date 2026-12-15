@@ -5,7 +5,7 @@
     <img
       alt="Vue logo"
       src="../assets/logo.png"
-    >
+    />
     <p>Welcome to Your Vue.js App</p>
   </div>
 </template>

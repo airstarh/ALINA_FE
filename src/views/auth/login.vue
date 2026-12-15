@@ -14,8 +14,8 @@
       class="btn btn-sm btn-primary"
     >{{ $t("TXT_RESET_PASS_REQUEST") }}
     </router-link>
-    <br>
-    <br>
+    <br />
+    <br />
     <div
       class="alina-form"
       @keyup.enter="runAJax"
@@ -26,14 +26,14 @@
         type="text"
         :placeholder="$t('TXT_MAIL')"
         class="form-control"
-      >
-      <br>
+      />
+      <br />
       <input
         v-model="post.password"
         type="password"
         :placeholder="$t('TXT_PASSWORD')"
         class="form-control"
-      >
+      />
       <div
         class="m-1"
       >

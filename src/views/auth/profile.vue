@@ -8,7 +8,7 @@
       >
         <div
           class="col"
-        />
+        ></div>
         <div
           class="col-auto row g-0 justify-content-end"
           style="gap:5mm;"
@@ -60,17 +60,17 @@
             :idNameKey="ConfigApi.ALINA_FILE_UPLOAD_KEY"
             @change="onChangeFileField"
           />
-          <div />
+          <div></div>
           <img
             v-if="post.emblem"
             :src="emblemUrl"
             class="avatar rounded"
-          >
+          />
           <img
             v-if="!post.emblem"
             src="@/assets/anarki.png"
             class="avatar"
-          >
+          />
         </div>
         <div
           class="col item-bio item-about-info"

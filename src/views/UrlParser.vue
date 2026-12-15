@@ -41,7 +41,7 @@
               v-model="url"
               class="form-control"
               rows="5"
-            />
+            ></textarea>
           </div>
           <StandardButtons
             :onGo="fromUrlToDetails"
@@ -52,7 +52,7 @@
             >
               <span><i
                 class="bi bi-arrow-down"
-              /></span>
+              ></i></span>
             </template>
           </StandardButtons>
         </form>
@@ -71,7 +71,7 @@
             >
               <span><i
                 class="bi bi-arrow-up"
-              /></span>
+              ></i></span>
             </template>
           </StandardButtons>
           <div
@@ -86,7 +86,7 @@
               type="text"
               class="form-control"
               disabled
-            >
+            />
           </div>
 
           <!--protocol-->
@@ -100,7 +100,7 @@
               v-model="protocol"
               type="text"
               class="form-control"
-            >
+            />
           </div>
 
           <!--username-->
@@ -114,7 +114,7 @@
               v-model="username"
               type="text"
               class="form-control"
-            >
+            />
           </div>
 
           <!--password-->
@@ -128,7 +128,7 @@
               v-model="password"
               type="text"
               class="form-control"
-            >
+            />
           </div>
 
           <!--domain-->
@@ -142,7 +142,7 @@
               v-model="domain"
               type="text"
               class="form-control"
-            >
+            />
           </div>
 
           <!--port-->
@@ -156,7 +156,7 @@
               v-model="port"
               type="text"
               class="form-control"
-            >
+            />
           </div>
 
           <!--pathname-->
@@ -179,7 +179,7 @@
                 type="text"
                 class="form-control"
                 disabled
-              >
+              />
             </div>
           </div>
 
@@ -195,7 +195,7 @@
               v-model="pathnameMultiline"
               class="form-control"
               rows="15"
-            />
+            ></textarea>
           </div>
 
           <!--getTxt-->
@@ -218,7 +218,7 @@
                 type="text"
                 class="form-control"
                 disabled
-              >
+              />
             </div>
           </div>
 
@@ -234,7 +234,7 @@
               v-model="getJsonString"
               class="form-control"
               rows="15"
-            />
+            ></textarea>
           </div>
           <!--endregion GET JSON-->
 
@@ -258,7 +258,7 @@
                 type="text"
                 class="form-control"
                 disabled
-              >
+              />
             </div>
           </div>
 
@@ -274,7 +274,7 @@
               v-model="hashJsonString"
               class="form-control"
               rows="15"
-            />
+            ></textarea>
           </div>
         </div>
       </div>

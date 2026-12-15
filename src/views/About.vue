@@ -72,14 +72,14 @@
               btn - Middle
             </button>
           </div>
-          <br>
+          <br />
 
           <img
             alt="Vue logo"
             src="@/assets/logo.png"
             height="50"
             class="a-circle"
-          >
+          />
         </div>
         <div
           class="clear"
@@ -103,13 +103,13 @@
                 :src="CurrentUser.emblem"
                 width="100px"
                 class="a-circle"
-              >
+              />
               <img
                 v-if="!CurrentUser.emblem"
                 src="@/assets/anarki.png"
                 width="100px"
                 class="a-circle"
-              >
+              />
             </router-link>
             <router-link
               :to="'/auth/profile/' + CurrentUser.id"
@@ -163,7 +163,7 @@
             v-model="testEditor.aModel"
             rows="5"
             style="width: 100%"
-          />
+          ></textarea>
         </div>
         <div
           class="clear"
@@ -366,7 +366,7 @@
           class="alina-ui-test-unit"
         >
           <h1>Ajax tests</h1>
-          <br>
+          <br />
           <button
             class="btn btn-lg btn-primary"
             @click="onClickBadResponse()"
@@ -402,25 +402,25 @@
           <AlinaDatePicker
             v-model="uts"
           />
-          <br>
+          <br />
           <AlinaDatePicker
             v-model="uts"
             format="dateTime"
             :modeEdit="false"
           />
-          <br>
+          <br />
           <AlinaDatePicker
             v-model="uts"
             format="date"
             :modeEdit="false"
           />
-          <br>
+          <br />
           <AlinaDatePicker
             v-model="uts"
             format="time"
             :modeEdit="false"
           />
-          <br>
+          <br />
 
           <p>{{ uts }} -> {{ UtilsDate.fromUnixToDateTime(uts) }}</p>
         </div>
@@ -441,7 +441,7 @@
             <div>Now: {{ UtilsDate.dateObjFormat(new Date(), "dd MMMM yyyy") }}</div>
             <div>Now: {{ UtilsDate.dateObjFormat(new Date(), "dd MMMM yyyy") }}</div>
             <div>Now: {{ UtilsDate.dateObjFormat(new Date(), "X") }}</div>
-            <br>
+            <br />
             {{ dateExample }}
           </div>
         </div>
@@ -494,7 +494,7 @@
               Hello From My Modal!
             </b-modal>
           </div>
-          <br>
+          <br />
           <div>
             <div>
               <p>
@@ -660,13 +660,13 @@
           class="alina-ui-test-unit"
         >
           <h1>aInput</h1>
-          <br><aInput
+          <br /><aInput
             v-model="aInputModel"
-          /> <br><aInput
+          /> <br /><aInput
             v-model="aInputModel"
             modeEdit="true"
           />
-          <br><aInput
+          <br /><aInput
             v-model="aInputModel"
             modeEdit="true"
           />
@@ -675,18 +675,18 @@
             v-model="aInputModel"
             modeEdit="true"
           />
-          <br><aInput
+          <br /><aInput
             v-model="aInputModel"
             modeEdit="true"
             label="Label"
           />
-          <br><aInput
+          <br /><aInput
             v-model="aInputModel"
             modeEdit="true"
             label="Label"
             :flagLabelFirst="false"
           />
-          <br>
+          <br />
           <div>
             <aInput
               v-model="aInputModel"

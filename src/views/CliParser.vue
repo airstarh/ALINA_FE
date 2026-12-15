@@ -41,7 +41,7 @@
               v-model="singleLine"
               class="form-control"
               rows="5"
-            />
+            ></textarea>
           </div>
           <StandardButtons
             :onGo="toDetails"
@@ -52,7 +52,7 @@
             >
               <span><i
                 class="bi bi-arrow-down"
-              /></span>
+              ></i></span>
             </template>
           </StandardButtons>
         </form>
@@ -74,7 +74,7 @@
                   v-model="delimiter"
                   type="text"
                   class="form-control"
-                >
+                />
                 <BtstrpBadge
                   title="DELIMITER"
                   badge="SPACE is default"
@@ -97,7 +97,7 @@
             >
               <span><i
                 class="bi bi-arrow-up"
-              /></span>
+              ></i></span>
             </template>
           </StandardButtons>
 
@@ -112,7 +112,7 @@
               v-model="multiLine"
               class="form-control"
               rows="15"
-            />
+            ></textarea>
           </div>
         </div>
       </div>

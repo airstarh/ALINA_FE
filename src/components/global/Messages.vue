@@ -25,7 +25,7 @@
     >
       <pre
         v-html="itemText(item)"
-      />
+      ></pre>
     </div>
   </b-modal>
 </template>

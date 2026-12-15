@@ -11,7 +11,7 @@
         controls
         preload="metadata"
         :title="pFileJson.name_human"
-      />
+      ></video>
 
       <audio
         v-else-if="UtilsFS.typeAudio === pFileJson.fType"
@@ -19,7 +19,7 @@
         controls
         preload="none"
         :title="pFileJson.name_human"
-      />
+      ></audio>
 
       <img
         v-else-if="UtilsFS.typeImage === pFileJson.fType"
@@ -27,7 +27,7 @@
         :alt="pFileJson.name_human"
         :title="pFileJson.name_human"
         @click="popupOpen"
-      >
+      />
 
       <a
         v-else
@@ -44,13 +44,13 @@
           :src="iconFilePdf"
           class="file-type-icon file-type-icon-pdf"
           alt=""
-        >
+        />
         <img
           v-else
           :src="iconFileGeneric"
           class="file-type-icon"
           alt=""
-        >
+        />
       </a>
     </div>
 

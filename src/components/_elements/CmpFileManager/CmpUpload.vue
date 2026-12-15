@@ -32,7 +32,7 @@
           >
             <i
               class="bi bi-file-earmark-richtext"
-            />
+            ></i>
           </span>
           <span>{{ $t("Attached files") }}</span>
           <span
@@ -79,7 +79,7 @@
         >
           <i
             :class="viewMode === 'horizontal' ? 'bi bi-list-ul' : 'bi bi-layout-three-columns'"
-          />
+          ></i>
         </button>
       </div>
 

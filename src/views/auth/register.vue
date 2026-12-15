@@ -14,8 +14,8 @@
     >{{ $t("TXT_RESET_PASS_REQUEST") }}
     </router-link>
 
-    <br>
-    <br>
+    <br />
+    <br />
     <div
       class="alina-form"
     >
@@ -25,21 +25,21 @@
         type="text"
         :placeholder="$t('TXT_MAIL')"
         class="form-control"
-      >
-      <br>
+      />
+      <br />
       <input
         v-model="post.password"
         type="password"
         :placeholder="$t('TXT_PASSWORD')"
         class="form-control"
-      >
-      <br>
+      />
+      <br />
       <input
         v-model="post.confirm_password"
         type="password"
         :placeholder="$t('TXT_REPEAT')"
         class="form-control"
-      >
+      />
       <div
         class="m-1"
       >

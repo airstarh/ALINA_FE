@@ -58,13 +58,13 @@
                 :src="item.from_emblem"
                 :alt="item.from_firstname"
                 class="a-circle tale-reaction-avatar"
-              >
+              />
               <img
                 v-else
                 src="@/assets/anarki.png"
                 class="a-circle tale-reaction-avatar"
                 alt=""
-              >
+              />
               <span>{{ UtilsStr.fullName(item.from_firstname, item.from_lastname, item.user_id) }}</span>
             </router-link>
             <span
@@ -84,13 +84,13 @@
                 :src="item.from_emblem"
                 :alt="item.from_firstname"
                 class="a-circle tale-reaction-avatar"
-              >
+              />
               <img
                 v-else
                 src="@/assets/anarki.png"
                 class="a-circle tale-reaction-avatar"
                 alt=""
-              >
+              />
               <span>{{ UtilsStr.fullName(item.from_firstname, item.from_lastname, item.user_id) }}</span>
             </router-link>
             <span
