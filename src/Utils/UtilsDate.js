@@ -10,7 +10,7 @@ export default class UtilsDate
 
   static dateObjFormat(dateObj, format = UtilsDate.FORMAT_DB_DATE_TIME)
   {
-    return formatDate(dateObj, format);
+    return formatDate(dateObj, format, { useAdditionalDayOfYearTokens: true });
   }
 
   static toDateObj(d, isUnixSecs = false)
@@ -60,7 +60,7 @@ export default class UtilsDate
 
   static doExtractDayOfYearNumber(dateObj)
   {
-    return UtilsDate.dateObjFormat(dateObj, 'ddd');
+    return UtilsDate.dateObjFormat(dateObj, 'DDD');
   }
   //endregion Date Obj
   //##################################################
