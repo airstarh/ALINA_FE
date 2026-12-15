@@ -50,16 +50,13 @@
               class="input-group input-group mb-3"
             >
               <!--dtLatLongCSV-->
-              <span
-                class="input-group-text bg-dark text-light"
-              >{{
-                $t("dtLatLongCSV")
-              }}</span>
-              <input
+              <CmpInput
                 v-model="dtLatLongCSV"
+                :label='$t("dtLatLongCSV")'
+                :placeholder='$t("dtLatLongCSV")'
                 type="text"
-                class="form-control"
-                :placeholder="$t('dtLatLongCSV')"
+                :modeEdit="true"
+                componentDisplay="block"
               />
             </div>
           </div>
@@ -67,77 +64,36 @@
       </div>
       <div
         v-if="item.geo_is_map_shown == 1"
-        class="row g-0"
       >
-        <div
-          class="col-lg"
-        >
-          <div>
-            <div
-              class="input-group input-group mb-3"
-            >
-              <!-- item.geo_latitude -->
-              <span
-                class="input-group-text bg-dark text-light"
-              >{{
-                $t("Latitude")
-              }}</span>
-              <input
-                v-model="item.geo_latitude"
-                type="text"
-                class="form-control"
-                :placeholder="$t('Latitude')"
-              />
-            </div>
-          </div>
-        </div>
-        <div
-          class="col-lg"
-        >
-          <div>
-            <div
-              class="input-group input-group mb-3"
-            >
-              <!-- item.geo_longitude -->
-              <span
-                class="input-group-text bg-dark text-light"
-              >{{
-                $t("Longitude")
-              }}</span>
-              <input
-                v-model="item.geo_longitude"
-                type="text"
-                class="form-control"
-                :placeholder="$t('Longitude')"
-              />
-            </div>
-          </div>
-        </div>
-        <div
-          class="col-lg"
-        >
-          <div>
-            <div
-              class="input-group input-group mb-3"
-            >
-              <!-- item.geo_zoom -->
-              <span
-                class="input-group-text bg-dark text-light"
-              >{{
-                $t("Zoom")
-              }}</span>
-              <input
-                v-model="item.geo_zoom"
-                type="text"
-                class="form-control"
-                :placeholder="$t('Zoom')"
-              />
-            </div>
-          </div>
-        </div>
-        <div
-          class="col-lg"
-        >
+        <!-- item.geo_latitude -->
+        <CmpInput
+          v-model="item.geo_latitude"
+          :label='$t("Latitude")'
+          :placeholder="$t('Latitude')"
+          type="text"
+          :modeEdit="true"
+          componentDisplay="block"
+        />
+        <!-- item.geo_longitude -->
+        <CmpInput
+          v-model="item.geo_longitude"
+          :label="$t('Longitude')"
+          :placeholder="$t('Longitude')"
+          type="text"
+          :modeEdit="true"
+          componentDisplay="block"
+        />
+        <!-- item.geo_zoom -->
+        <CmpInput
+          v-model="item.geo_zoom"
+          :label="$t('Zoom')"
+          :placeholder="$t('Zoom')"
+          type="text"
+          :modeEdit="true"
+          componentDisplay="block"
+        />
+
+        <div>
           <div>
             <div
               class="input-group input-group mb-3"
