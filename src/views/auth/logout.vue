@@ -59,7 +59,7 @@ export default {
         {
           if (aja?.resp?.ok)
           {
-            this.$router.replace({ path: "/" });
+            this.$router.replace({ name: "feed" });
           }
         });
     }
