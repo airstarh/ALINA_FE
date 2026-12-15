@@ -8,19 +8,19 @@
       type="password"
       :placeholder="$t('TXT_PASSWORD')"
       class="form-control"
-    >
-    <br>
+    />
+    <br />
     <input
       v-model="post.confirm_password"
       type="password"
       :placeholder="$t('TXT_REPEAT')"
       class="form-control"
-    >
+    />
     <input
       v-model="post.form_id"
       type="hidden"
       class="form-control"
-    >
+    />
     <div
       class="m-1"
     >

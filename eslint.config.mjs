@@ -372,6 +372,20 @@ export default [
         },
       ],
 
+      "vue/html-self-closing": [
+        "error",
+        {
+          html: {
+            void:      "always",
+            normal:    "never",
+            component: "always",
+          },
+
+          svg:  "always",
+          math: "always",
+        },
+      ],
+
       // Preserve template strings and quotes untouched; custom-align wraps attributes safely
       "vue/html-quotes":               "off",
       "vue/max-attributes-per-line":   "off",
