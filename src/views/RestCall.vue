@@ -19,7 +19,7 @@
               @click="log"
             >LOG</button></span>
           </h2>
-          <StandardButtons
+          <CmpBtnYesNo
             :onGo="runAJax"
           />
           <div
@@ -210,7 +210,7 @@
               rows="5"
             ></textarea>
           </div>
-          <StandardButtons
+          <CmpBtnYesNo
             :onGo="runAJax"
           />
         </form>
@@ -285,17 +285,17 @@
 </template>
 
 <script>
-import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import Ajax            from "../services/Ajax";
-import CmpInput        from "@/components/_elements/CmpInput.vue";
-import CmpSelect       from "@/components/_elements/CmpSelect/index.vue";
+import Ajax        from "../services/Ajax";
+import CmpBtnYesNo from "../components/_elements/CmpBtnYesNo.vue";
+import CmpInput    from "@/components/_elements/CmpInput.vue";
+import CmpSelect   from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "RestCall",
   components: {
     CmpInput,
     CmpSelect,
-    StandardButtons,
+    CmpBtnYesNo,
   },
 
   data()
