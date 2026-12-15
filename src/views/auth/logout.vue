@@ -22,11 +22,6 @@
           >
             You are logged out
           </div>
-          <input
-            v-model="post.form_id"
-            type="hidden"
-            class="form-control"
-          />
           <StandardButtons
             :onGo="runAJax"
             submit-txt="Bye-bye"
