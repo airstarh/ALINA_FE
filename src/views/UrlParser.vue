@@ -34,10 +34,11 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="URL"
-            />
+            <label
+              for="url"
+            >URL</label>
             <textarea
+              id="url"
               v-model="url"
               class="form-control"
               rows="5"
@@ -77,14 +78,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Clean URL"
-              :greyed="true"
-            />
-            <input
+            <CmpInput
               v-model="urlClean"
+              label="Clean URL"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              componentDisplay="block"
+              labelWidth="11vw"
+              labelAlign="right"
               disabled
             />
           </div>
@@ -93,13 +94,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Protocol"
-            />
-            <input
+            <CmpInput
               v-model="protocol"
+              label="Protocol"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              componentDisplay="block"
+              labelWidth="11vw"
+              labelAlign="right"
             />
           </div>
 
@@ -107,13 +109,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="User Name"
-            />
-            <input
+            <CmpInput
               v-model="username"
+              label="User Name"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              componentDisplay="block"
+              labelWidth="11vw"
+              labelAlign="right"
             />
           </div>
 
@@ -121,13 +124,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Password"
-            />
-            <input
+            <CmpInput
               v-model="password"
+              label="Password"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              componentDisplay="block"
+              labelWidth="11vw"
+              labelAlign="right"
             />
           </div>
 
@@ -135,13 +139,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Domain"
-            />
-            <input
+            <CmpInput
               v-model="domain"
+              label="Domain"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              componentDisplay="block"
+              labelWidth="11vw"
+              labelAlign="right"
             />
           </div>
 
@@ -149,13 +154,14 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Port"
-            />
-            <input
+            <CmpInput
               v-model="port"
+              label="Port"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              componentDisplay="block"
+              labelWidth="11vw"
+              labelAlign="right"
             />
           </div>
 
@@ -163,21 +169,20 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Path"
-              badge="edit it below"
-              :greyed="true"
-            />
             <div
               class="input-group"
             >
               <span
                 class="input-group-addon btn btn-secondary"
               >/</span>
-              <input
+              <CmpInput
                 v-model="pathname"
+                label="Path"
                 type="text"
-                class="form-control"
+                :modeEdit="true"
+                componentDisplay="block"
+                labelWidth="11vw"
+                labelAlign="right"
                 disabled
               />
             </div>
@@ -187,11 +192,11 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Path multilined"
-              badge="each line will be separated with / "
-            />
+            <label
+              for="pathnameMultiline"
+            >Path multilined</label>
             <textarea
+              id="pathnameMultiline"
               v-model="pathnameMultiline"
               class="form-control"
               rows="15"
@@ -202,21 +207,20 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Get string"
-              badge="edit it below"
-              :greyed="true"
-            />
             <div
               class="input-group"
             >
               <span
                 class="input-group-addon btn btn-secondary"
               >?</span>
-              <input
+              <CmpInput
                 v-model="getTxt"
+                label="Get string"
                 type="text"
-                class="form-control"
+                :modeEdit="true"
+                componentDisplay="block"
+                labelWidth="11vw"
+                labelAlign="right"
                 disabled
               />
             </div>
@@ -226,11 +230,11 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Get as JSON"
-              badge='use valid JSON only, eg: "Quuted String", 123, [], {}'
-            />
+            <label
+              for="getJsonString"
+            >Get as JSON</label>
             <textarea
+              id="getJsonString"
               v-model="getJsonString"
               class="form-control"
               rows="15"
@@ -242,21 +246,20 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Hash as string"
-              badge="edit it below"
-              :greyed="true"
-            />
             <div
               class="input-group"
             >
               <span
                 class="input-group-addon btn btn-secondary"
               >#</span>
-              <input
+              <CmpInput
                 v-model="hashTxt"
+                label="Hash as string"
                 type="text"
-                class="form-control"
+                :modeEdit="true"
+                componentDisplay="block"
+                labelWidth="11vw"
+                labelAlign="right"
                 disabled
               />
             </div>
@@ -266,11 +269,11 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Hash as JSON"
-              badge='use valid JSON only, eg: "Quuted String", 123, [], {}'
-            />
+            <label
+              for="hashJsonString"
+            >Hash as JSON</label>
             <textarea
+              id="hashJsonString"
               v-model="hashJsonString"
               class="form-control"
               rows="15"
@@ -285,7 +288,7 @@
 
 <script>
 import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import BtstrpBadge     from "../components/_elements/CmpBadge.vue";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
 import UtilsURL        from "@/Utils/UtilsURL";
 import UtilsData       from "@/Utils/UtilsData";
 import UtilsStr        from "@/Utils/UtilsStr";
@@ -293,7 +296,7 @@ export default {
   name:       "UrlParser",
   components: {
     StandardButtons,
-    BtstrpBadge
+    CmpInput,
   },
 
   data()

@@ -35,63 +35,82 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="URI"
-              badge="reqUri"
-            />
-            <input
+            <CmpInput
               v-model="reqUri"
+              idNameKey="reqUri"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              label="URI"
+              componentDisplay="block"
             />
           </div>
           <!--##################################################-->
           <!--##################################################-->
           <!--##################################################-->
           <div
-            class="row m-3"
+            class="row"
           >
             <div
-              class="col-sm"
+              class="col-3"
             >
-              <div>Method</div>
-              <b-form-select
+              <label
+                for="reqMethod"
+              >Method</label>
+              <CmpSelect
                 v-model="reqMethod"
+                idNameKey="reqMethod"
                 :options="reqMethods"
-                label="Method"
+                :modeEdit="true"
+                :searchable="false"
+                componentDisplay="block"
               />
             </div>
 
             <div
-              class="col-sm"
+              class="col-3"
             >
-              <div>Mode</div>
-              <b-form-select
+              <label
+                for="reqMode"
+              >Mode</label>
+              <CmpSelect
                 v-model="mode"
+                idNameKey="reqMode"
                 :options="modes"
-                label="Mode"
+                :modeEdit="true"
+                :searchable="false"
+                componentDisplay="block"
               />
             </div>
 
             <div
-              class="col-sm"
+              class="col-3"
             >
-              <div>Credential</div>
-              <b-form-select
+              <label
+                for="reqCredentials"
+              >Credential</label>
+              <CmpSelect
                 v-model="credentials"
+                idNameKey="reqCredentials"
                 :options="credentialsList"
-                label="Credential"
+                :modeEdit="true"
+                :searchable="false"
+                componentDisplay="block"
               />
             </div>
 
             <div
-              class="col-sm"
+              class="col-3"
             >
-              <div>Enctype</div>
-              <b-form-select
+              <label
+                for="reqEnctype"
+              >Enctype</label>
+              <CmpSelect
                 v-model="enctype"
+                idNameKey="reqEnctype"
                 :options="enctypes"
-                label="Enctype"
+                :modeEdit="true"
+                :searchable="false"
+                componentDisplay="block"
               />
             </div>
           </div>
@@ -127,11 +146,11 @@
               <div
                 class="form-group mt-3"
               >
-                <BtstrpBadge
-                  title="GET"
-                  badge="reqGet"
-                />
+                <label
+                  for="reqGet"
+                >GET</label>
                 <textarea
+                  id="reqGet"
                   v-model="reqGetTxt"
                   class="form-control"
                   rows="11"
@@ -144,10 +163,9 @@
               <div
                 class="form-group mt-3"
               >
-                <BtstrpBadge
-                  title="POST"
-                  badge="reqPost"
-                />
+                <label
+                  for="reqPost"
+                >POST</label>
                 <textarea
                   id="reqPost"
                   v-model="reqPostTxt"
@@ -157,18 +175,15 @@
                 <div
                   class="form-check"
                 >
-                  <input
+                  <CmpInput
                     id="reqFlagPostRaw"
                     v-model="reqFlagPostRaw"
                     type="checkbox"
-                    class="form-check-input"
+                    :modeEdit="true"
+                    label="reqFlagPostRaw"
+                    :trueValue="true"
+                    :falseValue="false"
                   />
-                  <label
-                    class="btn btn-primary form-check-label"
-                    for="reqFlagPostRaw"
-                  >
-                    reqFlagPostRaw
-                  </label>
                 </div>
               </div>
             </div>
@@ -176,11 +191,11 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Headers"
-              badge="reqHeaders"
-            />
+            <label
+              for="reqHeaders"
+            >Headers</label>
             <textarea
+              id="reqHeaders"
               v-model="reqHeadersTxt"
               class="form-control"
               rows="5"
@@ -189,11 +204,11 @@
           <div
             class="form-group mt-3"
           >
-            <BtstrpBadge
-              title="Cookies"
-              badge="reqCookieTxt"
-            />
+            <label
+              for="reqCookieTxt"
+            >Cookies</label>
             <textarea
+              id="reqCookieTxt"
               v-model="reqCookieTxt"
               class="form-control"
               rows="5"
@@ -217,25 +232,24 @@
           <div
             class="mt-3"
           >
-            <BtstrpBadge
-              title="URI"
-              badge="urlRes"
-            />
-            <input
+            <CmpInput
               v-model="urlRes"
+              idNameKey="urlRes"
               type="text"
-              class="form-control"
+              :modeEdit="true"
+              label="URI"
+              componentDisplay="block"
             />
           </div>
 
           <div
             class="mt-3"
           >
-            <BtstrpBadge
-              title="Body"
-              badge="respBodyTxt"
-            />
+            <label
+              for="respBodyTxt"
+            >Body</label>
             <textarea
+              id="respBodyTxt"
               v-model="respBodyTxt"
               class="form-control w-100"
               rows="11"
@@ -244,11 +258,11 @@
           <div
             class="mt-3"
           >
-            <BtstrpBadge
-              title="Headers"
-              badge="respHeaderTxt"
-            />
+            <label
+              for="respHeaderTxt"
+            >Headers</label>
             <textarea
+              id="respHeaderTxt"
               v-model="respHeaderTxt"
               class="form-control w-100"
               rows="11"
@@ -266,10 +280,7 @@
         <div
           class="m-5"
         >
-          <BtstrpBadge
-            title="iframe"
-            badge="$data->q->respBody"
-          />
+          <label>iframe</label>
         </div>
       </div>
     </div>
@@ -279,16 +290,16 @@
 
 <script>
 import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import BtstrpBadge     from "../components/_elements/CmpBadge.vue";
 import Ajax            from "../services/Ajax";
-import aInput          from "@/components/_elements/CmpInput.vue";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
+import CmpSelect       from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "RestCall",
   components: {
-    aInput,
+    CmpInput,
+    CmpSelect,
     StandardButtons,
-    BtstrpBadge
   },
 
   data()

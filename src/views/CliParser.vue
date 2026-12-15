@@ -62,24 +62,20 @@
           class="row"
         >
           <div
-            class="col-1"
+            class="col"
           >
             <div
-              class="form-inline"
+              class="form-group mt-3"
             >
-              <div
-                class="form-group mt-3"
-              >
-                <input
-                  v-model="delimiter"
-                  type="text"
-                  class="form-control"
-                />
-                <BtstrpBadge
-                  title="DELIMITER"
-                  badge="SPACE is default"
-                />
-              </div>
+              <CmpInput
+                v-model="delimiter"
+                type="text"
+                :modeEdit="true"
+                label="DELIMITER"
+                componentDisplay="block"
+                labelWidth="11vw"
+                labelAlign="right"
+              />
             </div>
           </div>
         </div>
@@ -124,10 +120,12 @@
 <script>
 import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
 import CmpBadge        from "../components/_elements/CmpBadge.vue";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
 export default {
   name:       "CliParser",
   components: {
     StandardButtons,
+    CmpInput,
     BtstrpBadge: CmpBadge
   },
 
