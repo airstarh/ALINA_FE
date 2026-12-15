@@ -13,6 +13,7 @@
       <label
         class="a-flex"
         :for="idNameKey"
+        :class="{ 'a-flex-label-above': labelAbove }"
       >
 
         <!-- Label Left -->
@@ -244,6 +245,11 @@ export default {
     labelAlign: {
       type:    String,
       default: "left",
+    },
+
+    labelAbove: {
+      type:    Boolean,
+      default: false,
     },
 
     inputAlign: {
@@ -497,8 +503,19 @@ export default {
     }
   }
 
+  & label.a-flex-label-above {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  & label.a-flex-label-above .a-item {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
   // region TEXT/NUMBER
   & input[type="text"],
+  & input[type="password"],
   & input[type="number"] {
     display: block;
     box-sizing: border-box;

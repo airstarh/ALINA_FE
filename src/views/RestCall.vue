@@ -53,13 +53,12 @@
             <div
               class="col-3"
             >
-              <label
-                for="reqMethod"
-              >Method</label>
               <CmpSelect
                 v-model="reqMethod"
                 idNameKey="reqMethod"
                 :options="reqMethods"
+                label="Method"
+                :labelAbove="true"
                 :modeEdit="true"
                 :searchable="false"
                 componentDisplay="block"
@@ -69,13 +68,12 @@
             <div
               class="col-3"
             >
-              <label
-                for="reqMode"
-              >Mode</label>
               <CmpSelect
                 v-model="mode"
                 idNameKey="reqMode"
                 :options="modes"
+                label="Mode"
+                :labelAbove="true"
                 :modeEdit="true"
                 :searchable="false"
                 componentDisplay="block"
@@ -85,13 +83,12 @@
             <div
               class="col-3"
             >
-              <label
-                for="reqCredentials"
-              >Credential</label>
               <CmpSelect
                 v-model="credentials"
                 idNameKey="reqCredentials"
                 :options="credentialsList"
+                label="Credential"
+                :labelAbove="true"
                 :modeEdit="true"
                 :searchable="false"
                 componentDisplay="block"
@@ -101,13 +98,12 @@
             <div
               class="col-3"
             >
-              <label
-                for="reqEnctype"
-              >Enctype</label>
               <CmpSelect
                 v-model="enctype"
                 idNameKey="reqEnctype"
                 :options="enctypes"
+                label="Enctype"
+                :labelAbove="true"
                 :modeEdit="true"
                 :searchable="false"
                 componentDisplay="block"

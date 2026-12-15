@@ -6,13 +6,14 @@
   >
     <div
       class="a-flex"
-      :style="{ flexDirection: flagLabelFirst ? 'row' : 'row-reverse' }"
+      :class="{ 'a-flex-label-above': labelAbove }"
+      :style="{ flexDirection: labelAbove ? 'column' : (flagLabelFirst ? 'row' : 'row-reverse') }"
     >
       <label
         v-if="label"
         class="aSelect-label"
         :for="idNameKey"
-        :style="{ textAlign: labelAlign, width: labelWidth }"
+        :style="{ textAlign: labelAbove ? 'left' : labelAlign, width: labelAbove ? '100%' : labelWidth }"
       >{{ label }}</label>
       <span
         v-if="!modeEdit"
@@ -143,6 +144,7 @@ export default {
     idNameKey: { type: String, default: () => AlinaPageGlobalAnalyzer.idNameKeyNext() }, componentDisplay: { type: String, default: "inline-flex" },
 
     labelAlign: { type: String, default: "left" }, inputWidth: { type: String, default: "100%" }, labelWidth: { type: String, default: "auto" }, flagLabelFirst: { type: Boolean, default: true },
+    labelAbove: { type: Boolean, default: false },
   },
 
   emits:    ["update:modelValue", "change", "search", "remote-error", "open", "close"],
@@ -230,6 +232,8 @@ export default {
 <style scoped lang="scss">
 .aSelect { position:relative; flex:0 1 auto; max-width:99%; min-width:0; margin:0; vertical-align:middle; }
 .a-flex { display:flex; flex-flow:row nowrap; align-items:center; gap:2px; width:100%; }
+.a-flex-label-above { flex-flow:column nowrap; align-items:stretch; }
+.a-flex-label-above .aSelect-field { flex:0 0 auto; width:100%; box-sizing:border-box; }
 .aSelect-label { flex:0 0 auto; }
 .aSelect-readonly { padding:2px 2mm; }
 .aSelect-field { position:relative; display:flex; flex:1 1 10rem; align-items:center; flex-wrap:wrap; min-width:8rem; min-height:30px; border:.5px solid #666; border-radius:8px; padding:2px 7mm 2px 2mm; background:#303030; cursor:pointer; }
