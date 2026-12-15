@@ -14,8 +14,6 @@ import auth_reset_password_with_code        from "@/views/auth/resetPasswordWith
 import tale_upsert                          from "@/views/tale/upsert";
 import tale_feed                            from "@/views/tale/feed";
 import notification                         from "@/views/auth/notification";
-import AjaxAlina                            from "@/services/AjaxAlina";
-import ConfigApi                            from "@/configs/ConfigApi";
 import {feedContext}                        from "@/services/FeedNavigation";
 
 export default createRouter({
@@ -133,24 +131,6 @@ export default createRouter({
       path:      "/auth/logout",
       name:      "auth_logout",
       component: auth_logout,
-      beforeEnter(to, from, next)
-      {
-        AjaxAlina.newInst({
-          url:        `${ConfigApi.url_base}/auth/logout`,
-          postParams: {
-            form_id: 'actionLogout',
-          }
-          ,
-
-          method: 'POST',
-          onDone: (aja) =>
-          {
-            //this.$router.replace({path: `/tale/feed`});
-            location.reload();
-          }
-        })
-          .go();
-      }
     },
     {
       path:      "/auth/profile",

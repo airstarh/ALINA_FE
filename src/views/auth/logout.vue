@@ -12,20 +12,7 @@
           class="alina-form"
         >
           <h1>{{ $t("TXT_LOGOUT") }}</h1>
-          <div
-            v-if="CU.isLoggedIn()"
-          >
-            You are logged in
-          </div>
-          <div
-            v-if="!CU.isLoggedIn()"
-          >
-            You are logged out
-          </div>
-          <StandardButtons
-            :onGo="runAJax"
-            submit-txt="Bye-bye"
-          />
+          <div>Logging out...</div>
         </div>
       </div>
     </div>
@@ -36,20 +23,14 @@
 <!--##################################################-->
 <script>
 // @ is an alias to /src
-import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
-import CurrentUser     from "@/services/CurrentUser";
 export default {
-  name:       "AuthLogout",
-  components: {
-    StandardButtons
-  },
+  name: "AuthLogout",
 
   data()
   {
     return {
-      CU:      CurrentUser.obj(),
       options: {
         url: `${ConfigApi.url_base}/auth/logout`
       },
@@ -68,16 +49,19 @@ export default {
   methods: {
     runAJax()
     {
-      const oAjax = AjaxAlina.newInst({
+      AjaxAlina.newInst({
         url:        this.options.url,
         postParams: this.post,
         method:     'POST',
-        onDone:     (aja) =>
-        {
-          this.$router.replace({path: `/tale/feed`});
-        }
       })
-        .go();
+        .go()
+        .then((aja) =>
+        {
+          if (aja?.resp?.ok)
+          {
+            this.$router.replace({ path: "/" });
+          }
+        });
     }
   }
 };
