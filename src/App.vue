@@ -38,7 +38,13 @@
       v-if="!fullScreen"
       class="alina-flex-vertical-footer"
     >
-      <SiteFooter />
+      <div
+        v-if="footerHtml !== null"
+        v-html="footerHtml"
+      ></div>
+      <SiteFooter
+        v-else
+      />
     </div>
   </div>
 </template>
@@ -83,6 +89,7 @@ export default {
   data()
   {
     return {
+      footerHtml: window.ALINA_CONFIGURATOR?.VITE_APP_ALINA_FOOTER ?? null,
       PageSettings,
       AlinaStorage,
       ConfigApi,

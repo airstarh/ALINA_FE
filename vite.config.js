@@ -94,7 +94,7 @@ export default defineConfig(({command, mode}) =>
 
       // Site resources live at the consumer root, outside the SPA base.
       proxy: backendProxy ? {
-        "^/(?:uploads/|kiss/|(?:favicon[.](?:ico|svg)|manifest[.]json|noimage[.]png|robots[.]txt)(?:[?]|$))": backendProxy,
+        "^/(?:AlinaConfigurator/index$|uploads/|kiss/|(?:favicon[.](?:ico|svg)|manifest[.]json|noimage[.]png|robots[.]txt)(?:[?]|$))": backendProxy,
 
         // AjaxAlina calls consumer controllers directly, without an /api prefix.
         "^/[^?]*[?](?:[^&]*&)*isAjax=1(?:&|$)": backendProxy,
