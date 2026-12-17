@@ -45,7 +45,7 @@ export default defineConfig(({command, mode}) =>
   const env             = loadEnv(mode, process.cwd(), "");
   const assetBase       = env.VITE_APP_PUBLIC_PATH || "/apps/vue/";
   const isDevServer     = command === "serve";
-  const assetOrigin     = env.VITE_DEV_BACKEND_ORIGIN || env.VITE_APP_ALINA_DOMAIN;
+  const assetOrigin     = env.VITE_APP_ALINA_DEV_BACKEND_ORIGIN || env.VITE_APP_ALINA_DOMAIN;
   const backendProxy    = assetOrigin && {
     target:       assetOrigin,
     changeOrigin: true,
