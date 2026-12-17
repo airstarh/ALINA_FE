@@ -13,6 +13,23 @@ const projectDirectory = fileURLToPath(new URL(".", import.meta.url));
  */
 const normalizeHtmlOutputName = (isCustomMode, mode, outputDirectory) => ({
   name: "normalize-html-output-name",
+  configureServer(server)
+  {
+    if (!isCustomMode) return;
+    const base = server.config.base;
+    server.middlewares.use((req, res, next) =>
+    {
+      const [pathname] = req.url.split("?");
+
+      if (pathname === base || pathname === base + "index.html")
+      {
+        req.url = base + `index.${mode}.html` + req.url.slice(pathname.length);
+      }
+
+      next();
+    });
+  },
+
   closeBundle() 
   {
     if (!isCustomMode) return;
@@ -28,7 +45,12 @@ export default defineConfig(({command, mode}) =>
   const env             = loadEnv(mode, process.cwd(), "");
   const assetBase       = env.VITE_APP_PUBLIC_PATH || "/apps/vue/";
   const isDevServer     = command === "serve";
-  const publicFolder    = env.VITE_APP_PUBLIC_FOLDER || "public";
+  const assetOrigin     = env.VITE_DEV_BACKEND_ORIGIN || env.VITE_APP_ALINA_DOMAIN;
+  const backendProxy    = assetOrigin && {
+    target:       assetOrigin,
+    changeOrigin: true,
+    secure:       new URL(assetOrigin).hostname !== "zero.home",
+  };
   const outputDirectory = env.VITE_APP_ALINA_DIST
     ? path.resolve(env.VITE_APP_ALINA_DIST)
     : path.resolve(projectDirectory, "dist");
@@ -44,7 +66,7 @@ export default defineConfig(({command, mode}) =>
       },
     },
 
-    publicDir: path.resolve(projectDirectory, publicFolder),
+    publicDir: false,
     plugins:   [vue(), normalizeHtmlOutputName(isCustomMode, mode, outputDirectory)],
     build:     {
       outDir:          outputDirectory,
@@ -70,13 +92,12 @@ export default defineConfig(({command, mode}) =>
         cert: fs.readFileSync(path.resolve(projectDirectory, "cert/040.byrobot.fullchain.pem")),
       },
 
-      // Uploaded links use the sender's window origin, including in development.
-      proxy: env.VITE_APP_ALINA_DOMAIN ? {
-        "/uploads": {
-          target:       env.VITE_APP_ALINA_DOMAIN,
-          changeOrigin: true,
-          secure:       false,
-        },
+      // Site resources live at the consumer root, outside the SPA base.
+      proxy: backendProxy ? {
+        "^/(?:uploads/|kiss/|(?:favicon[.](?:ico|svg)|manifest[.]json|noimage[.]png|robots[.]txt)(?:[?]|$))": backendProxy,
+
+        // AjaxAlina calls consumer controllers directly, without an /api prefix.
+        "^/[^?]*[?](?:[^&]*&)*isAjax=1(?:&|$)": backendProxy,
       } : undefined,
       headers: {
         "Access-Control-Allow-Origin":  "*",

@@ -504,7 +504,7 @@ export default {
           }
 
           this.fileJobSocket = new FileJobSocket({
-            baseUrl: ConfigApi.url_base,
+            baseUrl: ConfigApi.socketBase(ConfigApi.url_base),
             user:    this.CurrentUser,
             onJob:   job => { this.videoJobProgress = Number(job.progress) || 0; },
           });

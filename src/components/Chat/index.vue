@@ -1058,7 +1058,7 @@ watch([normalizedChannel, () => props.apiBaseUrl], async ([channel], previous) =
   try 
   {
     connection = createChatConnection({
-      url:      websocketUrl(props.apiBaseUrl), channel, chatName: props.initialChatName, getUser:  chatUser,
+      url:      websocketUrl(ConfigApi.socketBase(props.apiBaseUrl)), channel, chatName: props.initialChatName, getUser:  chatUser,
       onEvent:  receive,
       onStatus: value => 
       {

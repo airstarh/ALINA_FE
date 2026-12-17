@@ -1,4 +1,9 @@
 const ConfigApi = {
+  socketBase(apiBase)
+  {
+    return (import.meta.env.DEV && import.meta.env.VITE_DEV_BACKEND_ORIGIN) || apiBase;
+  },
+
   "url_base":              import.meta.env.VITE_APP_ALINA_DOMAIN || new URL(window.location.href).origin,
   "ALINA_FILE_UPLOAD_KEY": "userfile[]",
   "YandexMaps":            {
