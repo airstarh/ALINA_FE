@@ -273,6 +273,8 @@
 </template>
 
 <script>
+import ConfigFrontend from "@/configs/ConfigFrontend";
+
 import CurrentUser   from "@/services/CurrentUser";
 import ConfigApi     from "@/configs/ConfigApi";
 import CurrentLocale from "@/services/CurrentLocale";
@@ -286,7 +288,7 @@ export default {
       CU:                  CurrentUser.obj(),
       languageList:        CurrentLocale.variants,
       languageSelected:    CurrentLocale.language,
-      registrationAllowed: String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
     }
   },
 

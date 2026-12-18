@@ -292,6 +292,8 @@
 </template>
 
 <script>
+import ConfigFrontend from "@/configs/ConfigFrontend";
+
 import CurrentUser   from "@/services/CurrentUser";
 import ConfigApi     from "@/configs/ConfigApi";
 import CurrentLocale from "@/services/CurrentLocale";
@@ -308,10 +310,10 @@ export default {
       CU:                  CurrentUser.obj(),
       languageList:        CurrentLocale.variants,
       languageSelected:    CurrentLocale.language,
-      appName:             import.meta.env.VITE_APP_ALINA_NAME || "ZERO",
-      appNameShort:        import.meta.env.VITE_APP_ALINA_NAME_SHORT || import.meta.env.VITE_APP_ALINA_NAME || "Z",
-      toolsAllowed:        String(import.meta.env.VITE_APP_ALINA_MENU_TOOL || "") === "1",
-      registrationAllowed: String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      appName:             ConfigFrontend.VITE_APP_ALINA_NAME || "ZERO",
+      appNameShort:        ConfigFrontend.VITE_APP_ALINA_NAME_SHORT || ConfigFrontend.VITE_APP_ALINA_NAME || "Z",
+      toolsAllowed:        String(ConfigFrontend.VITE_APP_ALINA_MENU_TOOL || "") === "1",
+      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
       mobileMenuOpen:      false,
     };
   },

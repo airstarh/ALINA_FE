@@ -51,6 +51,8 @@
 <!--##################################################-->
 <!--##################################################-->
 <script>
+import ConfigFrontend from "@/configs/ConfigFrontend";
+
 // @ is an alias to /src
 import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
 import ConfigApi       from "@/configs/ConfigApi";
@@ -77,7 +79,7 @@ export default {
   {
     return {
       referer:             null,
-      registrationAllowed: String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
       CurrentUser,
       options:             {
         url: `${ConfigApi.url_base}/auth/login`

@@ -484,6 +484,8 @@
   </section>
 </template>
 <script setup>
+import ConfigFrontend from "@/configs/ConfigFrontend";
+
 import {computed, nextTick, onBeforeUnmount, reactive, ref, useId, watch}                                       from 'vue';
 import {useRoute, useRouter}                                                                                    from 'vue-router';
 import {useI18n}                                                                                                from 'vue-i18n';
@@ -525,7 +527,7 @@ const {t}                       = useI18n();
 const router                    = useRouter();
 const route                     = useRoute();
 const pageSettings              = reactive(PageSettings);
-const registrationAllowed       = String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || '') === '1';
+const registrationAllowed       = String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || '') === '1';
 const previousShowMainMenu      = pageSettings.showMainMenu;
 pageSettings.showMainMenu       = false;
 const inputId                   = `chat-input-${useId()}`;

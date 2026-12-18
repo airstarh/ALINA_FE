@@ -305,6 +305,8 @@
 </template>
 
 <script>
+import ConfigFrontend from "@/configs/ConfigFrontend";
+
 import UtilsStr                from "@/Utils/UtilsStr.js";
 import AjaxAlina               from "@/services/AjaxAlina";
 import ConfigApi               from "@/configs/ConfigApi";
@@ -370,7 +372,7 @@ export default {
       AlinaStorage,
       ConfigApi,
       CU:                  CurrentUser.obj(),
-      registrationAllowed: String(import.meta.env.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
       dConf:               {
         urlFeed:         `${ConfigApi.url_base}/tale/feed`,
         urlTaleUpsert:   `${ConfigApi.url_base}/tale/upsert`,

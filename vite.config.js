@@ -42,7 +42,7 @@ const normalizeHtmlOutputName = (isCustomMode, mode, outputDirectory) => ({
 
 export default defineConfig(({command, mode}) => 
 {
-  const env             = loadEnv(mode, process.cwd(), "");
+  const env             = loadEnv(mode, process.cwd());
   const assetBase       = env.VITE_APP_PUBLIC_PATH || "/apps/vue/";
   const isDevServer     = command === "serve";
   const assetOrigin     = env.VITE_APP_ALINA_DEV_BACKEND_ORIGIN || env.VITE_APP_ALINA_DOMAIN;
@@ -57,7 +57,25 @@ export default defineConfig(({command, mode}) =>
   const isCustomMode    = !["development", "production"].includes(mode);
   const htmlInput       = isCustomMode ? `index.${mode}.html` : "index.html";
 
+  // Only these settings may reach the browser. DIST stays in Node.
+  const browserKeys = [
+    "VITE_APP_ALINA_FOLDER",
+    "VITE_APP_ALINA_DOMAIN",
+    "VITE_APP_ALINA_DOMAIN_CDN",
+    "VITE_APP_ALINA_TITLE",
+    "VITE_APP_ALINA_NAME",
+    "VITE_APP_ALINA_NAME_SHORT",
+    "VITE_APP_ALINA_NAME_DESCRIPTION",
+    "VITE_APP_ALINA_API_KEY_YANDEX",
+    "VITE_APP_ALINA_MENU_TOOL",
+    "VITE_APP_ALINA_MENU_REGISTRATION",
+  ];
+
+  if (isDevServer) browserKeys.push("VITE_APP_ALINA_DEV_BACKEND_ORIGIN");
+
   return {
+    envPrefix:    [],
+    define:       Object.fromEntries(browserKeys.map(key => [`import.meta.env.${key}`, JSON.stringify(env[key] ?? "")])),
     base:         isDevServer ? assetBase : "/",
     experimental: isDevServer ? undefined : {
       renderBuiltUrl(filename) 

@@ -49,6 +49,8 @@
   </div>
 </template>
 <script>
+import ConfigFrontend from "@/configs/ConfigFrontend";
+
 import {defineAsyncComponent}  from "vue";
 import Messages                from "@/components/global/Messages.vue";
 import Spinner                 from "@/components/global/Spinner.vue";
@@ -89,7 +91,7 @@ export default {
   data()
   {
     return {
-      footerHtml: window.ALINA_CONFIGURATOR?.VITE_APP_ALINA_FOOTER ?? null,
+      footerHtml: ConfigFrontend.VITE_APP_ALINA_FOOTER ?? null,
       PageSettings,
       AlinaStorage,
       ConfigApi,

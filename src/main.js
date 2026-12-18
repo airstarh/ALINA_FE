@@ -31,12 +31,24 @@ import {createI18n}     from "vue-i18n";
 import App                     from "@/App.vue";
 import router                  from "@/router";
 import store                   from "@/store/store";
+import ConfigFrontend          from "@/configs/ConfigFrontend";
 import ConfigApi               from "@/configs/ConfigApi";
 import Translations            from "@/locales/index";
 import CurrentLocale           from "@/services/CurrentLocale";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 window.AlinaPageGlobalAnalyzer = AlinaPageGlobalAnalyzer;
+
+document.title = ConfigFrontend.VITE_APP_ALINA_TITLE;
+
+if (ConfigFrontend.VITE_APP_ALINA_NAME_DESCRIPTION)
+{
+  const description   = document.querySelector('meta[name="description"]') || document.createElement("meta");
+  description.name    = "description";
+  description.content = ConfigFrontend.VITE_APP_ALINA_NAME_DESCRIPTION;
+
+  if (!description.isConnected) document.head.append(description);
+}
 
 const i18n = createI18n({
   legacy:          false,
