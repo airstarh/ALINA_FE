@@ -1,4 +1,4 @@
-export function initSiteAnalytics({yandexMetrika, googleAnalytics} = {})
+export function initSiteAnalytics(yandexMetrika, googleAnalytics)
 {
   if (yandexMetrika && !window.ym)
   {

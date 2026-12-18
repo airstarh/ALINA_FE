@@ -39,7 +39,7 @@ import CurrentLocale           from "@/services/CurrentLocale";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 window.AlinaPageGlobalAnalyzer = AlinaPageGlobalAnalyzer;
-initSiteAnalytics(ConfigFrontend.ALINA_FE_ANALYTICS);
+initSiteAnalytics(ConfigFrontend.ALINA_FE_YANDEX_METRIKA, ConfigFrontend.ALINA_FE_GOOGLE_ANALYTICS);
 
 if (document.title === "PHP_REPLACE_ALINA_FE_TITLE")
 {
