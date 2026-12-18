@@ -6,40 +6,6 @@ import vue                     from "@vitejs/plugin-vue";
 
 const projectDirectory = fileURLToPath(new URL(".", import.meta.url));
 
-/**
- * @param {boolean} isCustomMode
- * @param {string} mode
- * @param {string} outputDirectory
- */
-const normalizeHtmlOutputName = (isCustomMode, mode, outputDirectory) => ({
-  name: "normalize-html-output-name",
-  configureServer(server)
-  {
-    if (!isCustomMode) return;
-    const base = server.config.base;
-    server.middlewares.use((req, res, next) =>
-    {
-      const [pathname] = req.url.split("?");
-
-      if (pathname === base || pathname === base + "index.html")
-      {
-        req.url = base + `index.${mode}.html` + req.url.slice(pathname.length);
-      }
-
-      next();
-    });
-  },
-
-  closeBundle() 
-  {
-    if (!isCustomMode) return;
-    const modeHtml  = path.resolve(outputDirectory, `index.${mode}.html`);
-    const indexHtml = path.resolve(outputDirectory, "index.html");
-
-    if (fs.existsSync(modeHtml)) fs.renameSync(modeHtml, indexHtml);
-  },
-});
-
 export default defineConfig(({command, mode}) => 
 {
   const env             = loadEnv(mode, process.cwd());
@@ -54,13 +20,9 @@ export default defineConfig(({command, mode}) =>
   const outputDirectory = env.VITE_APP_ALINA_DIST
     ? path.resolve(env.VITE_APP_ALINA_DIST)
     : path.resolve(projectDirectory, "dist");
-  const isCustomMode    = !["development", "production"].includes(mode);
-  const htmlInput       = isCustomMode ? `index.${mode}.html` : "index.html";
 
   return {
-    envPrefix: isDevServer
-      ? ["VITE_APP_ALINA_FOLDER", "VITE_APP_ALINA_DEV_BACKEND_ORIGIN"]
-      : ["VITE_APP_ALINA_FOLDER"],
+    envPrefix:    isDevServer ? ["VITE_APP_ALINA_DEV_BACKEND_ORIGIN"] : [],
     base:         isDevServer ? assetBase : "/",
     experimental: isDevServer ? undefined : {
       renderBuiltUrl(filename) 
@@ -70,13 +32,12 @@ export default defineConfig(({command, mode}) =>
     },
 
     publicDir: false,
-    plugins:   [vue(), normalizeHtmlOutputName(isCustomMode, mode, outputDirectory)],
+    plugins:   [vue()],
     build:     {
       outDir:          outputDirectory,
       emptyOutDir:     true,
       sourcemap:       mode === "development",
       rolldownOptions: {
-        input:  path.resolve(projectDirectory, htmlInput),
         output: {
           // Nginx protects path prefixes such as /run; dependency-derived
           // names like runtime-core.* therefore cannot safely become URLs.

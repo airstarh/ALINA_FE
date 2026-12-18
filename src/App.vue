@@ -62,7 +62,7 @@ import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 const menuModules    = import.meta.glob("@/components/_specific/*/MenuHorizontalMain.vue");
 const footerModules  = import.meta.glob("@/components/_specific/*/Footer.vue");
-const specificFolder = import.meta.env.VITE_APP_ALINA_FOLDER || "_specific/default";
+const specificFolder = ConfigFrontend.VITE_APP_ALINA_FOLDER || "_specific/default";
 
 function loadSpecificComponent(modules, componentName)
 {

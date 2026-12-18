@@ -32,12 +32,14 @@ import App                     from "@/App.vue";
 import router                  from "@/router";
 import store                   from "@/store/store";
 import ConfigFrontend          from "@/configs/ConfigFrontend";
+import {initSiteAnalytics}     from "@/services/SiteAnalytics";
 import ConfigApi               from "@/configs/ConfigApi";
 import Translations            from "@/locales/index";
 import CurrentLocale           from "@/services/CurrentLocale";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 window.AlinaPageGlobalAnalyzer = AlinaPageGlobalAnalyzer;
+initSiteAnalytics(ConfigFrontend.VITE_APP_ALINA_FOLDER);
 
 if (document.title === "PHP_REPLACE_VITE_APP_ALINA_TITLE")
 {
