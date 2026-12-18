@@ -6,7 +6,7 @@ const ConfigApi = {
     return (import.meta.env.DEV && import.meta.env.VITE_APP_ALINA_DEV_BACKEND_ORIGIN) || apiBase;
   },
 
-  "url_base":              import.meta.env.VITE_APP_ALINA_DOMAIN || new URL(window.location.href).origin,
+  "url_base":              window.location.origin,
   "ALINA_FILE_UPLOAD_KEY": "userfile[]",
   "YandexMaps":            {
     apiKey:     ConfigFrontend.VITE_APP_ALINA_API_KEY_YANDEX,

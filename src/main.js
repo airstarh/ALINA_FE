@@ -39,7 +39,10 @@ import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 window.AlinaPageGlobalAnalyzer = AlinaPageGlobalAnalyzer;
 
-document.title = ConfigFrontend.VITE_APP_ALINA_TITLE;
+if (document.title === "PHP_REPLACE_VITE_APP_ALINA_TITLE")
+{
+  document.title = ConfigFrontend.VITE_APP_ALINA_TITLE ?? window.location.hostname;
+}
 
 if (ConfigFrontend.VITE_APP_ALINA_NAME_DESCRIPTION)
 {

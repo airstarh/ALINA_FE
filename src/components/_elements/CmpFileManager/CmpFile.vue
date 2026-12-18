@@ -156,7 +156,7 @@ export default {
         return "";
       }
 
-      const baseUrl = import.meta.env.VITE_APP_ALINA_DOMAIN || window.location.origin;
+      const baseUrl = window.location.origin;
 
       try
       {

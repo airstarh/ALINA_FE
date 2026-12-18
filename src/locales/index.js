@@ -167,7 +167,7 @@ const Translations = {
     i_reconnect:                                                          "🗘",
     i_loading:                                                            "...",
     i_chat:                                                               "💬",
-    i_home:                                                               ConfigFrontend.VITE_APP_ALINA_NAME_SHORT,
+    i_home:                                                               ConfigFrontend.VITE_APP_ALINA_NAME_SHORT || document.title,
     i_channel:                                                            "🎥",
     i_info:                                                               "i",
     i_pin:                                                                "📌",
