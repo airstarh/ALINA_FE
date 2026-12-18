@@ -372,7 +372,7 @@ export default {
       AlinaStorage,
       ConfigApi,
       CU:                  CurrentUser.obj(),
-      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      registrationAllowed: String(ConfigFrontend.ALINA_FE_MENU_REGISTRATION || "") === "1",
       dConf:               {
         urlFeed:         `${ConfigApi.url_base}/tale/feed`,
         urlTaleUpsert:   `${ConfigApi.url_base}/tale/upsert`,

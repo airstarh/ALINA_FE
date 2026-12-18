@@ -9,7 +9,7 @@ const ConfigApi = {
   "url_base":              window.location.origin,
   "ALINA_FILE_UPLOAD_KEY": "userfile[]",
   "YandexMaps":            {
-    apiKey:     ConfigFrontend.VITE_APP_ALINA_API_KEY_YANDEX,
+    apiKey:     ConfigFrontend.ALINA_FE_API_KEY_YANDEX,
     lang:       'ru_RU',
     coordorder: 'latlong',
     version:    '2.1',

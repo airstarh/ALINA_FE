@@ -12,6 +12,7 @@ export default defineConfig(({command, mode}) =>
   const assetBase       = env.VITE_APP_PUBLIC_PATH || "/apps/vue/";
   const isDevServer     = command === "serve";
   const assetOrigin     = env.VITE_APP_ALINA_DEV_BACKEND_ORIGIN;
+  const spaPath         = assetBase.replace(/\/$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const backendProxy    = assetOrigin && {
     target:       assetOrigin,
     changeOrigin: true,
@@ -56,12 +57,9 @@ export default defineConfig(({command, mode}) =>
         cert: fs.readFileSync(path.resolve(projectDirectory, "cert/040.byrobot.fullchain.pem")),
       },
 
-      // Site resources live at the consumer root, outside the SPA base.
+      // Keep the SPA and Vite's root redirects local. ALINA handles other HTTP paths.
       proxy: backendProxy ? {
-        "^/(?:AlinaConfigurator/index$|uploads/|kiss/|(?:favicon[.](?:ico|svg)|manifest[.]json|noimage[.]png|robots[.]txt)(?:[?]|$))": backendProxy,
-
-        // AjaxAlina calls consumer controllers directly, without an /api prefix.
-        "^/[^?]*[?](?:[^&]*&)*isAjax=1(?:&|$)": backendProxy,
+        [`^(?!${spaPath}(?:/|[?]|$)|/(?:index[.]html)?(?:[?]|$))/`]: backendProxy,
       } : undefined,
       headers: {
         "Access-Control-Allow-Origin":  "*",

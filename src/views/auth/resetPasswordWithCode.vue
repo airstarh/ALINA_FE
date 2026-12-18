@@ -90,7 +90,7 @@ export default {
   data()
   {
     return {
-      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      registrationAllowed: String(ConfigFrontend.ALINA_FE_MENU_REGISTRATION || "") === "1",
       options:             {
         url: `${ConfigApi.url_base}/auth/ResetPasswordWithCode`
       },

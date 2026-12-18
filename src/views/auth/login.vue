@@ -79,7 +79,7 @@ export default {
   {
     return {
       referer:             null,
-      registrationAllowed: String(ConfigFrontend.VITE_APP_ALINA_MENU_REGISTRATION || "") === "1",
+      registrationAllowed: String(ConfigFrontend.ALINA_FE_MENU_REGISTRATION || "") === "1",
       CurrentUser,
       options:             {
         url: `${ConfigApi.url_base}/auth/login`

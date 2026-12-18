@@ -1,14 +1,6 @@
-// Static entry URLs and older backends do not include the PHP analytics snippet.
-export function initSiteAnalytics(folder)
+export function initSiteAnalytics({yandexMetrika, googleAnalytics} = {})
 {
-  const counters = {
-    "_specific/vov":   91541361,
-    "_specific/m45a":  91541194,
-    "_specific/sss":   91541356,
-    "_specific/stage": 91541356,
-  };
-
-  if (Object.hasOwn(counters, folder) && !window.ym)
+  if (yandexMetrika && !window.ym)
   {
     window.ym   = function (...args)
     {
@@ -16,20 +8,19 @@ export function initSiteAnalytics(folder)
     };
     window.ym.l = Date.now();
     loadScript("https://mc.yandex.ru/metrika/tag.js");
-    window.ym(counters[folder], "init", {clickmap: true, trackLinks: true, accurateTrackBounce: true});
+    window.ym(yandexMetrika, "init", {clickmap: true, trackLinks: true, accurateTrackBounce: true});
   }
 
-  if ((folder === "_specific/sss" || folder === "_specific/stage") && !window.gtag)
+  if (googleAnalytics && !window.gtag)
   {
-    const id    = "UA-169301629-1";
     window.dataLayer ||= [];
     window.gtag = function ()
     {
       window.dataLayer.push(arguments);
     };
-    loadScript(`https://www.googletagmanager.com/gtag/js?id=${id}`);
+    loadScript(`https://www.googletagmanager.com/gtag/js?id=${googleAnalytics}`);
     window.gtag("js", new Date());
-    window.gtag("config", id);
+    window.gtag("config", googleAnalytics);
   }
 }
 

@@ -39,18 +39,18 @@ import CurrentLocale           from "@/services/CurrentLocale";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 window.AlinaPageGlobalAnalyzer = AlinaPageGlobalAnalyzer;
-initSiteAnalytics(ConfigFrontend.VITE_APP_ALINA_FOLDER);
+initSiteAnalytics(ConfigFrontend.ALINA_FE_ANALYTICS);
 
-if (document.title === "PHP_REPLACE_VITE_APP_ALINA_TITLE")
+if (document.title === "PHP_REPLACE_ALINA_FE_TITLE")
 {
-  document.title = ConfigFrontend.VITE_APP_ALINA_TITLE ?? window.location.hostname;
+  document.title = ConfigFrontend.ALINA_FE_TITLE ?? window.location.hostname;
 }
 
-if (ConfigFrontend.VITE_APP_ALINA_NAME_DESCRIPTION)
+if (ConfigFrontend.ALINA_FE_NAME_DESCRIPTION)
 {
   const description   = document.querySelector('meta[name="description"]') || document.createElement("meta");
   description.name    = "description";
-  description.content = ConfigFrontend.VITE_APP_ALINA_NAME_DESCRIPTION;
+  description.content = ConfigFrontend.ALINA_FE_NAME_DESCRIPTION;
 
   if (!description.isConnected) document.head.append(description);
 }

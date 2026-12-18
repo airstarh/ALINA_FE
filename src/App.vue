@@ -62,7 +62,7 @@ import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 const menuModules    = import.meta.glob("@/components/_specific/*/MenuHorizontalMain.vue");
 const footerModules  = import.meta.glob("@/components/_specific/*/Footer.vue");
-const specificFolder = ConfigFrontend.VITE_APP_ALINA_FOLDER || "_specific/default";
+const specificFolder = ConfigFrontend.ALINA_FE_FOLDER || "_specific/default";
 
 function loadSpecificComponent(modules, componentName)
 {
@@ -91,7 +91,7 @@ export default {
   data()
   {
     return {
-      footerHtml: ConfigFrontend.VITE_APP_ALINA_FOOTER ?? null,
+      footerHtml: ConfigFrontend.ALINA_FE_FOOTER ?? null,
       PageSettings,
       AlinaStorage,
       ConfigApi,
