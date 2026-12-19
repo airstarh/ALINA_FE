@@ -15,13 +15,6 @@ const ConfigApi = {
     version:    '2.1',
   },
 
-  "vocRedirects": {
-    "default":                     "/auth/login",
-    "actionProfile":               "/auth/profile",
-    "actionLogin":                 "/auth/login",
-    "actionResetPasswordWithCode": "/auth/reset_password_with_code",
-  },
-
   "AjaxAlina": {
     options: {
       headers: {

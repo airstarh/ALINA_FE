@@ -4,7 +4,6 @@ import CurrentUser from "@/services/CurrentUser";
 import UtilsObject from "@/Utils/UtilsObject";
 import ConfigApi   from "@/configs/ConfigApi";
 import SpinnerObj  from "@/services/SpinnerObj";
-import Router      from '@/router';
 import UtilsSys    from "@/Utils/UtilsSys";
 export default class AjaxAlina extends Ajax
 {
@@ -26,6 +25,7 @@ export default class AjaxAlina extends Ajax
   hookResponseNotOk(resp)
   {
     SpinnerObj.isOn = false;
+
     MessagesObj.set(`Server error. Status ${resp.status}`, 3);
   }
 
@@ -72,24 +72,6 @@ export default class AjaxAlina extends Ajax
       }
 
       // ##################################################
-      if (this.resp.redirected)
-      {
-        if (this.respBody?.data?.form_id)
-        {
-          const formId       = this.respBody["data"]["form_id"];
-          const vocRedirects = ConfigApi.vocRedirects;
-
-          if (UtilsObject.hasOwnPropertyCaseInsensitive(vocRedirects, formId))
-          {
-            if (this.classBehaviour.followRedirects)
-            {
-              Router.push(vocRedirects[formId]);
-            }
-          }
-        }
-      }
-
-      //##########
       //region CurrentUser
       if (this.respBody["CurrentUser"])
       {
