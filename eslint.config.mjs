@@ -5,6 +5,68 @@ import pluginVue     from "eslint-plugin-vue";
 import stylistic     from "@stylistic/eslint-plugin";
 import unusedImports from "eslint-plugin-unused-imports";
 
+// Promote ESLint's removal suggestion only for declarations safe to discard.
+function canDiscard(node)
+{
+  if (!node) return true;
+
+  switch (node.type)
+  {
+    case "Literal":
+    case "FunctionExpression":
+    case "ArrowFunctionExpression":
+      return true;
+    case "ArrayExpression":
+      return node.elements.every(canDiscard);
+    case "ObjectExpression":
+      return node.properties.every(prop => prop.type === "Property" && !prop.computed && canDiscard(prop.value));
+    case "CallExpression":
+    {
+      const {callee, arguments: args} = node;
+
+      // A lazy Vite glob creates loaders without executing the modules.
+      return callee.type === "MemberExpression" && !callee.computed &&
+        callee.object.type === "MetaProperty" && callee.object.meta.name === "import" &&
+        callee.property.name === "glob" && args.length === 1 && canDiscard(args[0]);
+    }
+
+    default:
+      return false;
+  }
+}
+
+const unusedVars        = unusedImports.rules["no-unused-vars"];
+const unusedVarsWithFix = {
+  ...unusedVars,
+  create(context)
+  {
+    return unusedVars.create(Object.create(context, {
+      report: {
+        value(problem)
+        {
+          const id          = problem.node;
+          const declaration = id?.parent;
+          const suggestion  = problem.suggest?.find(item => item.messageId === "removeVar");
+
+          if (suggestion && declaration?.type === "VariableDeclarator" && declaration.id === id &&
+            ["Program", "BlockStatement", "SwitchCase"].includes(declaration.parent.parent.type) &&
+            canDiscard(declaration.init))
+          {
+            const [variable] = context.sourceCode.getDeclaredVariables(declaration);
+
+            if (variable?.defs.length === 1 && variable.references.every(ref => ref.init))
+            {
+              return context.report({...problem, fix: suggestion.fix});
+            }
+          }
+
+          context.report(problem);
+        },
+      },
+    }));
+  },
+};
+
 const alignStatementsPlugin = {
   rules: {
     "align-assignments-and-imports": {
@@ -336,6 +398,7 @@ export default [
       "@stylistic":     stylistic,
       "custom-align":   alignStatementsPlugin,
       "unused-imports": unusedImports,
+      "alina":          {rules: {"no-unused-vars": unusedVarsWithFix}},
     },
 
     rules: {
@@ -349,6 +412,7 @@ export default [
       "vue/no-mutating-props":            ["error", { shallowOnly: true }],
       "vue/no-v-html":                    "off",
       "unused-imports/no-unused-imports": "error",
+      "alina/no-unused-vars":             ["error", {args: "none", caughtErrors: "none"}],
 
       "@stylistic/indent": ["error", 2, { SwitchCase: 1 }],
       "vue/script-indent": "off",

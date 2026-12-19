@@ -42,9 +42,6 @@
         v-if="footerHtml !== null"
         v-html="footerHtml"
       ></div>
-      <SiteFooter
-        v-else
-      />
     </div>
   </div>
 </template>
@@ -61,7 +58,7 @@ import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 const menuModules    = import.meta.glob("@/components/_specific/*/MenuHorizontalMain.vue");
-const footerModules  = import.meta.glob("@/components/_specific/*/Footer.vue");
+
 const specificFolder = ConfigFrontend.ALINA_FE_FOLDER || "_specific/default";
 
 function loadSpecificComponent(modules, componentName)
@@ -85,7 +82,6 @@ export default {
     Spinner,
     Popup,
     MenuHorizontalMain: loadSpecificComponent(menuModules, "MenuHorizontalMain"),
-    SiteFooter:         loadSpecificComponent(footerModules, "Footer"),
   },
 
   data()
