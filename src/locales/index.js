@@ -444,4 +444,9 @@ const Translations = {
     },
   },
 };
+for (const locale of Object.keys(Translations))
+{
+  Translations[locale] = {...window.ALINA_DICT?.[locale], ...Translations[locale]};
+}
+
 export default Translations;
