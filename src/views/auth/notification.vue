@@ -115,7 +115,7 @@
             <button
               class="btn btn-danger"
               @click="ajaDeleteItem(item.id, index)"
-            >{{ $t("TXT_DELETE") }}</button>
+            >{{ $t("i_delete") }}</button>
           </span>
           <hr />
         </div>
