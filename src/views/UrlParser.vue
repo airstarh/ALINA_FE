@@ -51,9 +51,7 @@
             <template
               #submitSuffix
             >
-              <span><i
-                class="bi bi-arrow-down"
-              ></i></span>
+              <span><span>{{ $t('i_down') }}</span></span>
             </template>
           </StandardButtons>
         </form>
@@ -70,9 +68,7 @@
             <template
               #submitSuffix
             >
-              <span><i
-                class="bi bi-arrow-up"
-              ></i></span>
+              <span><span>{{ $t('i_up') }}</span></span>
             </template>
           </StandardButtons>
           <div

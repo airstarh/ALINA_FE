@@ -22,11 +22,9 @@
           :title="statusText"
           :aria-label="statusText"
         >
-          <i
-            class="bi"
-            :class="statusIcon"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t(statusIcon) }}</span>
         </span>
         <label
           class="chat-sr-only"
@@ -98,10 +96,9 @@
           :aria-label="$t('Copy chat link')"
           @click="copyChatLink"
         >
-          <i
-            class="bi bi-link-45deg"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_link') }}</span>
         </button>
         <a
           :href="videoChatHref"
@@ -109,10 +106,9 @@
           :title="$t('Open video chat')"
           :aria-label="$t('Open video chat')"
         >
-          <i
-            class="bi bi-camera-video"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_cam') }}</span>
         </a>
         <button
           type="button"
@@ -141,11 +137,9 @@
           :aria-pressed="!pageSettings.showMainMenu"
           @click="pageSettings.showMainMenu = !pageSettings.showMainMenu"
         >
-          <i
-            class="bi"
-            :class="pageSettings.showMainMenu ? 'bi-fullscreen' : 'bi-fullscreen-exit'"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t(pageSettings.showMainMenu ? 'i_fullscreen' : 'i_fullscreen_exit') }}</span>
         </button>
         <button
           type="button"
@@ -156,10 +150,9 @@
           :aria-controls="roomsId"
           @click="toggleSidebar('rooms')"
         >
-          <i
-            class="bi bi-chat-square-text"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_chat_square_text') }}</span>
         </button>
       </div>
     </header>
@@ -406,10 +399,9 @@
             :disabled="uploading || !!forwardingMessageId || recordingVoice || processingVoice || !user.attributes.id || !connected"
             @click="fileInput?.click()"
           >
-            <i
-              class="bi bi-paperclip"
+            <span
               aria-hidden="true"
-            ></i>
+            >{{ $t('i_paperclip') }}</span>
           </button>
           <button
             type="button"
@@ -673,14 +665,14 @@ const statusText         = computed(() =>
 });
 const statusIcon         = computed(() => 
 {
-  if (status.value.state === 'connected') return 'bi-check-circle-fill';
+  if (status.value.state === 'connected') return 'i_check_circle_fill';
 
-  if (status.value.state === 'pending') return 'bi-hourglass-split';
+  if (status.value.state === 'pending') return 'i_hourglass_split';
 
-  if (status.value.state === 'reconnecting') return 'bi-arrow-repeat';
+  if (status.value.state === 'reconnecting') return 'i_reconnect';
 
-  if (['error', 'kicked'].includes(status.value.state)) return 'bi-exclamation-triangle-fill';
-  return 'bi-circle';
+  if (['error', 'kicked'].includes(status.value.state)) return 'i_exclamation_triangle_fill';
+  return 'i_circle';
 });
 const typingNames        = computed(() => participants.value.filter(person => person.typing && person.id !== selfId.value).map(person => displayName(person.user, person.id)).join(', '));
 const mentionSelf        = computed(() => 

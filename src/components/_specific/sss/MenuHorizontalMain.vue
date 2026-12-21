@@ -23,28 +23,23 @@
           :title="$t('Chat')"
           :aria-label="$t('Chat')"
         >
-          <i
-            class="bi bi-chat-dots-fill"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_chat_dots_fill') }}</span>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
           to="/tale/upsert"
           class="m-2"
         >
-          <i
-            class="bi bi-plus-circle-fill"
-          ></i>
+          <span>{{ $t('i_plus_circle_fill') }}</span>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
           to="/notification"
           class="m-2"
         >
-          <i
-            class="bi bi-info-circle-fill"
-          ></i>
+          <span>{{ $t('i_info_circle_fill') }}</span>
           <sup
             v-if="CU.attributes.count_notifications"
             class="btn btn-small btn-warning rounded-circle p-0 m-0 pe-1 ps-1"
@@ -59,9 +54,7 @@
           <button
             class="btn-sm btn-dark"
           >
-            <i
-              class="bi bi-check-square-fill"
-            ></i>
+            <span>{{ $t('i_check_square_fill') }}</span>
             {{ $t("TXT_LOGIN") }}
           </button>
         </b-nav-item>

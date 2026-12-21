@@ -308,10 +308,9 @@
           :aria-label="$t('Add Tale')"
           @click="$emit('add-tale', message)"
         >
-          <i
-            class="bi bi-file-earmark-plus"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_file_add') }}</span>
         </button>
       </span>
       <span

@@ -30,9 +30,7 @@
           <span
             style="font-size: 2em; vertical-align: middle"
           >
-            <i
-              class="bi bi-file-earmark-richtext"
-            ></i>
+            <span>{{ $t('i_file') }}</span>
           </span>
           <span>{{ $t("Attached files") }}</span>
           <span
@@ -77,9 +75,7 @@
           :aria-label="viewMode === 'horizontal' ? 'Vertical view' : 'Horizontal view'"
           @click="toggleViewMode"
         >
-          <i
-            :class="viewMode === 'horizontal' ? 'bi bi-list-ul' : 'bi bi-layout-three-columns'"
-          ></i>
+          <span>{{ $t(viewMode === 'horizontal' ? 'i_list_ul' : 'i_layout_three_columns') }}</span>
         </button>
       </div>
 

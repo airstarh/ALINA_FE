@@ -29,10 +29,9 @@
           :title="$t('TXT_ADD_TALE')"
           :aria-label="$t('TXT_ADD_TALE')"
         >
-          <i
-            class="bi bi-plus-circle-fill"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_plus_circle_fill') }}</span>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
@@ -41,10 +40,9 @@
           :title="notificationsLabel"
           :aria-label="notificationsLabel"
         >
-          <i
-            class="bi bi-info-circle-fill"
+          <span
             aria-hidden="true"
-          ></i>
+          >{{ $t('i_info_circle_fill') }}</span>
           <sup
             v-if="CU.attributes.count_notifications"
             class="zero-menu-notification-count btn btn-small btn-warning rounded-circle"
@@ -205,10 +203,9 @@
           <template
             #button-content
           >
-            <i
-              class="bi bi-check-square-fill"
+            <span
               aria-hidden="true"
-            ></i>
+            >{{ $t('i_check_square_fill') }}</span>
             <span>{{ $t('TXT_LOGIN') }}</span>
           </template>
           <b-dropdown-item

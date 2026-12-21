@@ -26,7 +26,6 @@
   "dependencies": {
     "@ckeditor/ckeditor5-vue": "^8.2.0",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1",
     "bootstrap-vue-next": "^1.1.0",
     "ckeditor5": "^48.5.0",
     "core-js": "^3.47.0",

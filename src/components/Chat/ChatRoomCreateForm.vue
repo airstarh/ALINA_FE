@@ -15,9 +15,7 @@
       <span
         class="input-group-text"
         aria-hidden="true"
-      ><i
-        class="bi bi-chat-square-text"
-      ></i></span>
+      ><span>{{ $t('i_chat_square_text') }}</span></span>
       <input
         :id="inputId"
         v-model="newChatName"

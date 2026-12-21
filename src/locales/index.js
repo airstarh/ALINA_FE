@@ -3,6 +3,26 @@ import ConfigFrontend from "@/configs/ConfigFrontend";
 const Translations = {
   en: {
 
+    i_pdf:                       "\uF63E",
+    i_file:                      "\uF383",
+    i_backspace_fill:            "\uF156",
+    i_file_add:                  "\uF37D",
+    i_fullscreen:                "\uF3DF",
+    i_fullscreen_exit:           "\uF3DE",
+    i_chat_square_text:          "\uF264",
+    i_paperclip:                 "\uF4B3",
+    i_check_circle_fill:         "\uF26A",
+    i_hourglass_split:           "\uF41F",
+    i_exclamation_triangle_fill: "\uF33A",
+    i_circle:                    "\uF28A",
+    i_check:                     "\uF26E",
+    i_list_ul:                   "\uF478",
+    i_layout_three_columns:      "\uF465",
+    i_plus_circle_fill:          "\uF4F9",
+    i_info_circle_fill:          "\uF430",
+    i_check_square_fill:         "\uF26C",
+    i_chat_dots_fill:            "\uF249",
+
     i_close:                 "\uF659",
     i_edit:                  "\uF4CB",
     i_ok:                    "\uF633",

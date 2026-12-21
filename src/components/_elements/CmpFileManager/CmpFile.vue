@@ -39,18 +39,11 @@
           flagShowDownLoad(pFileJson.fType) ? pFileJson.name_human : null
         "
       >
-        <img
-          v-if="UtilsFS.typePdf === pFileJson.fType"
-          :src="iconFilePdf"
-          class="file-type-icon file-type-icon-pdf"
-          alt=""
-        />
-        <img
-          v-else
-          :src="iconFileGeneric"
+        <span
           class="file-type-icon"
-          alt=""
-        />
+          :class="{ 'file-type-icon-pdf': UtilsFS.typePdf === pFileJson.fType }"
+          aria-hidden="true"
+        >{{ $t(UtilsFS.typePdf === pFileJson.fType ? 'i_pdf' : 'i_file') }}</span>
       </a>
     </div>
 
@@ -104,10 +97,8 @@
 </template>
 
 <script>
-import UtilsFS         from "@/Utils/UtilsFS";
-import PopupObj        from "@/services/PopupObj";
-import iconFilePdf     from "bootstrap-icons/icons/file-earmark-pdf.svg?url&no-inline";
-import iconFileGeneric from "bootstrap-icons/icons/file-earmark-richtext.svg?url&no-inline";
+import UtilsFS  from "@/Utils/UtilsFS";
+import PopupObj from "@/services/PopupObj";
 
 export default {
   name: "AlinAFile",
@@ -139,8 +130,6 @@ export default {
   {
     return {
       UtilsFS,
-      iconFilePdf,
-      iconFileGeneric,
       copied:    false,
       copyTimer: null,
     };
@@ -291,17 +280,22 @@ export default {
 
 .thumbnail {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: flex-start;
+  text-decoration: none;
 }
 
 .thumbnail .file-type-icon {
-  object-position: left center;
-  filter: invert(1);
+  font-size: 15mm;
+  line-height: 1;
+  color: white;
+}
+
+.horizontal .file-type-icon {
+  font-size: min(40vh, 400px);
 }
 
 .thumbnail .file-type-icon-pdf {
-  filter: invert(22%) sepia(99%) saturate(5400%) hue-rotate(355deg)
-    brightness(92%) contrast(118%);
+  color: red;
 }
 </style>

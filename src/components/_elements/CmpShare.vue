@@ -5,14 +5,12 @@
       :title="$t('Copy link')"
       @click="copyToBuffer"
     >
-      <i
+      <span
         v-if="!stateCopying"
-        class="bi bi-share"
-      ></i>
-      <i
+      >{{ $t('i_share') }}</span>
+      <span
         v-if="stateCopying"
-        class="bi bi-check"
-      ></i>
+      >{{ $t('i_check') }}</span>
     </button>
 
     <button

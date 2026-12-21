@@ -22,9 +22,7 @@
             class="btn btn-secondary"
             @click="search"
           >
-            <i
-              class="bi bi-search"
-            ></i>
+            <span>{{ $t('i_search') }}</span>
           </button>
           <CmpInput
             v-model="dataGetParams.txt"
@@ -38,9 +36,7 @@
             class="btn btn-secondary"
             @click="searchClear"
           >
-            <i
-              class="bi bi-backspace-fill"
-            ></i>
+            <span>{{ $t('i_backspace_fill') }}</span>
           </button>
         </div>
       </div>
