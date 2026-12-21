@@ -1,4 +1,4 @@
-import ConfigFrontend from "@/configs/ConfigFrontend";
+import ConfigFrontend from "./ConfigFrontend";
 
 const ConfigApi = {
   socketBase(apiBase)

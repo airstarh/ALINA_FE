@@ -1,4 +1,4 @@
-import UtilsObject from "@/Utils/UtilsObject";
+import UtilsObject from "./UtilsObject";
 export default class UtilsData
 {
   static isset(ObjectPropertyOrArrayKey)

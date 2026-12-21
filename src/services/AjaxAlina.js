@@ -1,10 +1,10 @@
-import Ajax        from "@/services/Ajax";
-import MessagesObj from "@/services/MessagesObj";
-import CurrentUser from "@/services/CurrentUser";
-import UtilsObject from "@/Utils/UtilsObject";
-import ConfigApi   from "@/configs/ConfigApi";
-import SpinnerObj  from "@/services/SpinnerObj";
-import UtilsSys    from "@/Utils/UtilsSys";
+import Ajax        from "./Ajax";
+import MessagesObj from "./MessagesObj";
+import CurrentUser from "./CurrentUser";
+import UtilsObject from "../Utils/UtilsObject";
+import ConfigApi   from "../configs/ConfigApi";
+import SpinnerObj  from "./SpinnerObj";
+import UtilsSys    from "../Utils/UtilsSys";
 export default class AjaxAlina extends Ajax
 {
   //##################################################

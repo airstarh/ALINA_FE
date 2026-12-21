@@ -1,5 +1,5 @@
 import {guestId}    from "./GuestIdentity.js";
-import UtilsData    from "@/Utils/UtilsData";
+import UtilsData    from "../Utils/UtilsData";
 import { reactive } from "vue";
 
 export default class CurrentUser

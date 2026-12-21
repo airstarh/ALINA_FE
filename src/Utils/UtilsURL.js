@@ -1,4 +1,4 @@
-import UtilsData   from "@/Utils/UtilsData";
+import UtilsData   from "./UtilsData";
 import * as lodash from "lodash";
 export default class UtilsURL
 {

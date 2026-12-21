@@ -1,5 +1,5 @@
-import UtilsArray   from "@/Utils/UtilsArray";
-import UtilsData    from "@/Utils/UtilsData";
+import UtilsArray   from "../Utils/UtilsArray";
+import UtilsData    from "../Utils/UtilsData";
 import { reactive } from "vue";
 
 const MessagesObj = reactive({
