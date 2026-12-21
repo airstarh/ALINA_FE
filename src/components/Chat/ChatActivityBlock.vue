@@ -7,7 +7,7 @@
     <header
       class="chat-activity-summary"
     >
-      <span>{{ $t(messages.length === 1 ? '1 activity update' : '{count} activity updates', {count: messages.length}) }}</span>
+      <span>{{ messages.length === 1 ? $t('1 activity update') : $tp('%s activity updates', [messages.length]) }}</span>
       <time
         v-if="latestTime"
         :datetime="latestTimestamp"

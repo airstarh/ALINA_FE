@@ -7,7 +7,6 @@ const Translations = {
   },
 
   ru: {
-    "{count} activity updates": "Обновлений активности: {count}",
     COUNTER_COMMENTS:
       "нет комментариев | {n} комментарий | {n} комментария | {n} комменнтариев",
     Clock: {

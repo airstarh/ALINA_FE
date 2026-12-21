@@ -32,6 +32,7 @@ import store                   from "@/store/store";
 import ConfigFrontend          from "@/configs/ConfigFrontend";
 import {initSiteAnalytics}     from "@/services/SiteAnalytics";
 import ConfigApi               from "@/configs/ConfigApi";
+import installTranslateParams  from "@/locales/translateParams.js";
 import Translations            from "@/locales/index";
 import CurrentLocale           from "@/services/CurrentLocale";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
@@ -113,6 +114,7 @@ app.use(VueCookies, {
 });
 app.use(createBootstrap());
 app.use(i18n);
+app.use(installTranslateParams, i18n);
 app.use(router);
 app.use(store);
 

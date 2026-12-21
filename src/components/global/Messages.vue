@@ -32,7 +32,6 @@
 
 <script>
 import MessagesObj from "@/services/MessagesObj";
-import {vsprintf}  from "sprintf-js";
 
 export default {
   name:  "Messages",
@@ -72,20 +71,7 @@ export default {
 
     itemText(item)
     {
-      let res = "";
-      try
-      {
-        res = vsprintf(
-          this.$t(item.templateString),
-          item.params.map((v) => this.$t(v))
-        );
-      }
-      catch (e)
-      {
-        res = item.templateString;
-      }
-
-      return res;
+      return this.$tp(item.templateString, Array.isArray(item.params) ? item.params.map(v => this.$t(v)) : []);
     },
   },
 };
