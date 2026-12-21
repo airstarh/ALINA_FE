@@ -32,6 +32,7 @@ import store                   from "@/store/store";
 import ConfigFrontend          from "@/configs/ConfigFrontend";
 import {initSiteAnalytics}     from "@/services/SiteAnalytics";
 import ConfigApi               from "@/configs/ConfigApi";
+import reportMissingPhrase     from "@/locales/reportMissingPhrase.js";
 import pluralRules             from "@/locales/pluralRules.js";
 import installTranslateParams  from "@/locales/translateParams.js";
 import Translations            from "@/locales/index";
@@ -62,6 +63,7 @@ const i18n = createI18n({
   fallbackLocale:  "en",
   messages:        Translations,
   missingWarn:     false,
+  missing:         reportMissingPhrase,
   fallbackWarn:    false,
   pluralRules,
 });
