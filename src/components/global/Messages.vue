@@ -24,6 +24,11 @@
       :class="MessagesObj.statusClasses[item.status]"
     >
       <pre
+        v-if="item.translate === false"
+        v-text="item.text"
+      ></pre>
+      <pre
+        v-else
         v-html="itemText(item)"
       ></pre>
     </div>
@@ -71,7 +76,7 @@ export default {
 
     itemText(item)
     {
-      return this.$tp(item.templateString, Array.isArray(item.params) ? item.params.map(v => this.$t(v)) : []);
+      return this.$tp(item.templateString, Array.isArray(item.params) ? item.params : []);
     },
   },
 };

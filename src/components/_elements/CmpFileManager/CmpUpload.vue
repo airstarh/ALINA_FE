@@ -496,7 +496,7 @@ export default {
 
           if (response?.respBody?.meta?.alina_response_success != 1 || !response?.respBody?.data?.publicId)
           {
-            throw new Error("Video upload failed.");
+            throw new Error();
           }
 
           this.fileJobSocket = new FileJobSocket({
@@ -512,7 +512,9 @@ export default {
       }
       catch (error)
       {
-        MessagesObj.set(error?.message || "Video upload failed.", 3);
+        const message = error?.message;
+
+        MessagesObj.set(message ? {text: message, translate: false} : "Video upload failed.", 3);
       }
       finally
       {

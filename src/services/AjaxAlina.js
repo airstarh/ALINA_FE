@@ -26,7 +26,7 @@ export default class AjaxAlina extends Ajax
   {
     SpinnerObj.isOn = false;
 
-    MessagesObj.set(`Server error. Status ${resp.status}`, 3);
+    MessagesObj.set({templateString: "Server error. Status %s", params: [resp.status]}, 3);
   }
 
   hookNetworkError(e)
@@ -86,7 +86,7 @@ export default class AjaxAlina extends Ajax
     //##########
     if (this.respType === 'text')
     {
-      MessagesObj.set(this.respBody, 3);
+      MessagesObj.set({text: this.respBody, translate: false}, 3);
       this.options.onDone = () => {};
     }
 
