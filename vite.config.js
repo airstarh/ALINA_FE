@@ -1,3 +1,6 @@
+import {text}                  from "node:stream/consumers";
+import https                   from "node:https";
+import http                    from "node:http";
 import {fileURLToPath, URL}    from "node:url";
 import fs                      from "node:fs";
 import path                    from "node:path";
@@ -5,6 +8,40 @@ import {defineConfig, loadEnv} from "vite";
 import vue                     from "@vitejs/plugin-vue";
 
 const projectDirectory = fileURLToPath(new URL(".", import.meta.url));
+
+function alinaCss(origin)
+{
+  return {
+    name:  "alina-css",
+    apply: "serve",
+    async transformIndexHtml(html)
+    {
+      const marker = "<!--PHP_REPLACE_CSS-->";
+
+      if (!html.includes(marker)) return html;
+
+      if (!origin) throw new Error("Set VITE_APP_ALINA_DEV_BACKEND_ORIGIN to load ALINA stylesheets.");
+
+      const url      = new URL("/AlinaConfigurator/css", origin);
+      const client   = url.protocol === "https:" ? https : http;
+      const response = await new Promise((resolve, reject) =>
+      {
+        client.get(url, {
+          rejectUnauthorized: url.hostname !== "zero.home",
+          signal:             AbortSignal.timeout(10000),
+        }, resolve).on("error", reject);
+      });
+      const links    = await text(response);
+
+      if (response.statusCode !== 200 || !links.trim().startsWith('<link rel="stylesheet"'))
+      {
+        throw new Error(`Invalid CSS response from ${url} (HTTP ${response.statusCode})`);
+      }
+
+      return html.replace(marker, () => links);
+    },
+  };
+}
 
 export default defineConfig(({command, mode}) => 
 {
@@ -33,7 +70,7 @@ export default defineConfig(({command, mode}) =>
     },
 
     publicDir: false,
-    plugins:   [vue()],
+    plugins:   [vue(), alinaCss(assetOrigin)],
     build:     {
       outDir:          outputDirectory,
       emptyOutDir:     true,
