@@ -84,13 +84,13 @@
                 :to="txtUrl(item)"
                 class="btn btn-primary"
               >
-                {{ $t(txtText(item)) }}
+                {{ $t(item.txt) }}
               </router-link>
               <span
                 v-else
                 class="btn-a"
               >
-                {{ $t(txtText(item)) }}
+                {{ item.txt }}
               </span>
             </span>
 
@@ -317,20 +317,6 @@ export default {
     },
 
     //##################################################
-    txtText(item)
-    {
-      return item.txt;
-      // let res = '~';
-      // switch (item.bind_tbl) {
-      //   case 'like':
-      //     res = 'Like';
-      //     break;
-      //   default:
-      //     res = 'Comment';
-      // }
-      // return res;
-    },
-
     txtUrl(item)
     {
       return item.link;
