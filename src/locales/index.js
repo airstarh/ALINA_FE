@@ -2,13 +2,10 @@ import ConfigFrontend from "@/configs/ConfigFrontend";
 
 const Translations = {
   en: {
-    i_home:           ConfigFrontend.ALINA_FE_NAME_SHORT || document.title,
-    COUNTER_COMMENTS: "no comments | one comment | {count} comments",
+    i_home: ConfigFrontend.ALINA_FE_NAME_SHORT || document.title,
   },
 
   ru: {
-    COUNTER_COMMENTS:
-      "нет комментариев | {n} комментарий | {n} комментария | {n} комменнтариев",
     Clock: {
       months: [
         "января",

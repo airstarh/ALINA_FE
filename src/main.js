@@ -32,6 +32,7 @@ import store                   from "@/store/store";
 import ConfigFrontend          from "@/configs/ConfigFrontend";
 import {initSiteAnalytics}     from "@/services/SiteAnalytics";
 import ConfigApi               from "@/configs/ConfigApi";
+import pluralRules             from "@/locales/pluralRules.js";
 import installTranslateParams  from "@/locales/translateParams.js";
 import Translations            from "@/locales/index";
 import CurrentLocale           from "@/services/CurrentLocale";
@@ -62,21 +63,7 @@ const i18n = createI18n({
   messages:        Translations,
   missingWarn:     false,
   fallbackWarn:    false,
-  pluralRules:     {
-    ru(choice, choicesLength)
-    {
-      if (choice === 0) return 0;
-      const teen        = choice > 10 && choice < 20;
-      const endsWithOne = choice % 10 === 1;
-
-      if (choicesLength < 4) return !teen && endsWithOne ? 1 : 2;
-
-      if (!teen && endsWithOne) return 1;
-
-      if (!teen && choice % 10 >= 2 && choice % 10 <= 4) return 2;
-      return choicesLength < 4 ? 2 : 3;
-    },
-  },
+  pluralRules,
 });
 
 const app                 = createApp(App);
