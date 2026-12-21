@@ -1,15 +1,6 @@
 import AjaxAlina from "../services/AjaxAlina";
 import ConfigApi from "../configs/ConfigApi";
 
-// A dictionary request must never trigger the spinner or generate more messages.
-class PhraseRequest extends AjaxAlina
-{
-  hookBeforeAjaxStarted() {}
-  hookProcessResponse() {}
-  hookResponseNotOk() {}
-  hookNetworkError() {}
-}
-
 const reported = new Set();
 
 export default function reportMissingPhrase(locale, key, instance, type)
@@ -35,11 +26,11 @@ export default function reportMissingPhrase(locale, key, instance, type)
 
 async function sendPhrase(key, storageKey)
 {
-  const request = await PhraseRequest.newInst({
+  const request = await AjaxAlina.newInst({
     url:        `${ConfigApi.url_base}/AlinaConfigurator/phrase`,
     method:     "POST",
     redirect:   "error",
-    postParams: {from: key},
+    postParams: {form_id: "actionPhrase", from: key},
   }).go();
 
   if (request?.resp.ok) sessionStorage.setItem(storageKey, "1");
