@@ -390,7 +390,7 @@ export default {
 
     loopFiles()
     {
-      for (let [i, model] of Object.entries(this.dArrFiles))
+      for (const model of Object.values(this.dArrFiles))
       {
         if (model.hasOwnProperty("name_fs"))
         {
