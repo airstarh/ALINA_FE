@@ -1,71 +1,68 @@
 <template>
   <div
-    class="container"
+    class="alina-form alina-auth-form p-3"
   >
-    <div
-      class="row align-items-center vh-almost-100"
+    <router-link
+      to="/auth/login"
+      class="btn btn-sm btn-primary"
+    >{{ $t("TXT_LOGIN") }}
+    </router-link>
+    &nbsp;
+    <router-link
+      v-if="registrationAllowed"
+      to="/auth/register"
+      class="btn btn-sm btn-primary"
+    >{{ $t("TXT_REGISTER") }}
+    </router-link>
+    <br />
+    <br />
+    <form
+      action=""
+      method="post"
+      enctype="multipart/form-data"
     >
-      <div
-        class="col-md-6 mx-auto"
-      >
-        <router-link
-          to="/auth/login"
-          class="btn btn-sm btn-primary"
-        >{{ $t("TXT_LOGIN") }}
-        </router-link>
-        &nbsp;
-        <router-link
-          v-if="registrationAllowed"
-          to="/auth/register"
-          class="btn btn-sm btn-primary"
-        >{{ $t("TXT_REGISTER") }}
-        </router-link>
-        <form
-          action=""
-          method="post"
-          enctype="multipart/form-data"
-        >
-          <h1>{{ $t("TXT_RESET_PASS_CODE") }}</h1>
-          <CmpInput
-            v-model="post.mail"
-            type="text"
-            :placeholder="$t('TXT_MAIL')"
-            :modeEdit="true"
-            componentDisplay="block"
-          />
-          <CmpInput
-            v-model="post.reset_code"
-            type="text"
-            :placeholder="$t('TXT_CODE')"
-            :modeEdit="true"
-            componentDisplay="block"
-          />
-          <CmpInput
-            v-model="post.password"
-            type="password"
-            :placeholder="$t('TXT_PASSWORD')"
-            :modeEdit="true"
-            componentDisplay="block"
-          />
-          <CmpInput
-            v-model="post.confirm_password"
-            type="password"
-            :placeholder="$t('TXT_REPEAT')"
-            :modeEdit="true"
-            componentDisplay="block"
-          />
+      <h1>{{ $t("TXT_RESET_PASS_CODE") }}</h1>
+      <CmpInput
+        v-model="post.mail"
+        type="text"
+        :placeholder="$t('TXT_MAIL')"
+        :modeEdit="true"
+        componentDisplay="block"
+      />
+      <br />
+      <CmpInput
+        v-model="post.reset_code"
+        type="text"
+        :placeholder="$t('TXT_CODE')"
+        :modeEdit="true"
+        componentDisplay="block"
+      />
+      <br />
+      <CmpInput
+        v-model="post.password"
+        type="password"
+        :placeholder="$t('TXT_PASSWORD')"
+        :modeEdit="true"
+        componentDisplay="block"
+      />
+      <br />
+      <CmpInput
+        v-model="post.confirm_password"
+        type="password"
+        :placeholder="$t('TXT_REPEAT')"
+        :modeEdit="true"
+        componentDisplay="block"
+      />
 
-          <div
-            class="m-1"
-          >
+      <div
+        class="m-1"
+      >
 &nbsp;
-          </div>
-          <StandardButtons
-            :onGo="runAJax"
-          />
-        </form>
       </div>
-    </div>
+      <StandardButtons
+        :onGo="runAJax"
+      />
+    </form>
   </div>
 </template>
 <!--##################################################-->

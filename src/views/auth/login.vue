@@ -1,6 +1,6 @@
 <template>
   <div
-    class="alina-form p-3 m-5 container mx-auto"
+    class="alina-form alina-auth-form p-3"
   >
     <router-link
       v-if="registrationAllowed"
