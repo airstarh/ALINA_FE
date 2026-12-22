@@ -6,7 +6,7 @@
     :class="[
       'p-0 alina-tale-wrapper',
       {
-        'mt-5': !pFlagInFeed,
+        'mt-5': !pFlagInFeed && !pageIsInIframe,
         'container': !pageIsInIframe,
         'container-fluid': pageIsInIframe,
       },
@@ -20,7 +20,7 @@
       >
         <div
           v-if="!pageIsInIframe && tale.is_header_hidden != 1"
-          style="position: relative"
+          class="position-relative"
         >
           <h1
             :class="[
@@ -54,7 +54,7 @@
 
         <div
           v-if="!pageIsInIframe"
-          class="row g-0 mt-2 mb-2 align-items-center justify-content-between mb-3 mt-3"
+          class="row g-0 align-items-center justify-content-between my-3"
         >
           <div
             class="col"
@@ -96,18 +96,19 @@
           class="ps-1 pe-1"
         />
 
-        <div
-          class="mb-3"
+        <template
+          v-if="!bodyRenderedByParent"
         >
+          <div
+            class="mb-3"
+          >
 &nbsp;
-        </div>
-
-        <!-- region BODY FREE -->
-        <div
-          v-if="!dConf.modeEdit && tale.body_free"
-          v-html="tale.body_free"
-        ></div>
-        <!-- endregion BODY FREE -->
+          </div>
+          <div
+            v-if="!dConf.modeEdit && tale.body_free"
+            v-html="tale.body_free"
+          ></div>
+        </template>
 
         <!-- region iframe VIEW -->
         <aInput
@@ -734,6 +735,11 @@ export default {
       return res;
     },
 
+    bodyRenderedByParent()
+    {
+      return window.frameElement?.dataset.taleBodyRendered === String(this.tale.id);
+    },
+
     pageIsInIframe()
     {
       return AlinaPageGlobalAnalyzer.pageIsInIframe();
@@ -1121,6 +1127,13 @@ export default {
               }
             }
 
+            if (_t.$route.query.edit === "1" && !_t.pageIsInIframe && _t.CU.ownsOrAdminOrModerator(_t.tale.owner_id))
+            {
+              _t.$router.replace({query: {..._t.$route.query, edit: undefined}});
+
+              if (!_t.dConf.modeEdit) _t.onEdit();
+            }
+
             //###############
             if (UtilsData.empty(id) && !UtilsData.empty(_t.tale.id))
             {
@@ -1165,31 +1178,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-.alina-tale-date {
-  position: absolute;
-  right: 1%;
-  bottom: 0;
-  z-index: 1;
-  transform: translateY(50%);
-}
-
-.alina-tale-date-link {
-  display: inline-block;
-  padding: 2px !important;
-  font-size: min(2vmin, .8rem);
-  line-height: 1.2;
-}
-
-.alina-tale-wrapper {
-  width: 100%;
-  margin-inline: auto;
-  background-color: #272727;
-}
-
-.edit-section-button-active {
-  background-color: #0b3d91 !important;
-  outline-color: #0b3d91 !important;
-}
-</style>

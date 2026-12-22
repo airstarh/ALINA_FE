@@ -65,7 +65,7 @@ const AlinaPageGlobalAnalyzer = {
       return;
     }
 
-    let height = Math.max(
+    const height = Math.max(
       el.offsetHeight,
       el.clientHeight,
       el.scrollHeight,
@@ -87,9 +87,7 @@ const AlinaPageGlobalAnalyzer = {
         continue;
       }
 
-      height              = height + 50;
-      height              = height + 'px';
-      iframe.style.height = height;
+      iframe.style.height = `${Math.ceil(height)}px`;
     }
   }, 1000),
   //endregion iFrame

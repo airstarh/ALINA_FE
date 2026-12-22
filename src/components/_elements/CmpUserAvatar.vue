@@ -11,7 +11,7 @@
         <span
           class="text-start text-nowrap p-2 alina-user-avatar-wrapper"
           :style="{
-            'border-radius': isComment ? '0 25px 25px 0' : '25px',
+            'border-radius': isComment ? '0 25px 25px 0' : null,
           }"
         >
           <span>&nbsp;</span>
@@ -137,24 +137,3 @@ export default {
   methods: {},
 };
 </script>
-
-<style scoped lang="scss">
-.alina-user-avatar-wrapper {
-  background-color: #22222288;
-  border-radius: 0 20px 20px 0;
-}
-
-a.alina-user-avatar,
-a.alina-user-avatar:hover,
-a.alina-user-avatar:focus,
-a.alina-user-avatar:visited,
-a.alina-user-avatar:active {
-  display: inline-block;
-  max-width: 24ch;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  vertical-align: middle;
-  text-decoration: none !important;
-}
-</style>
