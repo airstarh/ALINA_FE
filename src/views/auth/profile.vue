@@ -235,23 +235,7 @@ export default {
 
     emblemUrl()
     {
-      const path = this.post.emblem;
-
-      if (!path || /^https?:\/\//i.test(path))
-      {
-        return path;
-      }
-
-      const baseUrl = window.location.origin;
-
-      try
-      {
-        return new URL(path, baseUrl).href;
-      }
-      catch
-      {
-        return path;
-      }
+      return CurrentUser.emblemUrl(this.post.emblem);
     },
 
     UtilsDate()

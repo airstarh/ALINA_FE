@@ -245,7 +245,7 @@
           >
             <img
               v-if="CU.attributes.emblem"
-              :src="CU.attributes.emblem"
+              :src="CU.emblemUrl"
               :alt="userName"
               class="zero-menu-avatar a-circle"
             />

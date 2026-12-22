@@ -8,6 +8,35 @@ export default class CurrentUser
   /**@type {CurrentUser}*/
   static inst = null;
 
+  static emblemUrl(path)
+  {
+    const backend = import.meta.env.VITE_APP_ALINA_DEV_BACKEND_ORIGIN;
+
+    if (import.meta.env.DEV && backend && path)
+    {
+      try
+      {
+        const url = new URL(path, window.location.origin);
+
+        if (url.origin === new URL(backend).origin && url.pathname.startsWith("/uploads/"))
+        {
+          return url.pathname + url.search + url.hash;
+        }
+      }
+      catch
+      {
+        return path;
+      }
+    }
+
+    return path;
+  }
+
+  get emblemUrl()
+  {
+    return CurrentUser.emblemUrl(this.attributes.emblem);
+  }
+
   constructor()
   {
     this.attributes = {

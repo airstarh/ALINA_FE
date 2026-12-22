@@ -97,25 +97,13 @@ export default {
   {
     if (this.CurrentUser.obj().isLoggedIn())
     {
-      console.log(">>>>>>>>>>>>>>>>>>>>");
-      console.log("window.history.length");
-      console.log(window.history.length);
-
-      if (window.history.length >= 4)
-      {
-        history.go(-1);
-      }
-      else
-      {
-        this.$router.replace({path: '/auth/profile'});
-      }
+      this.$router.replace({path: '/auth/profile'});
     }
   },
 
   methods: {
     runAJax()
     {
-      const _t = this;
       AjaxAlina.newInst({
         url:        this.options.url,
         postParams: this.post,
@@ -124,14 +112,7 @@ export default {
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
-            if (window.history.length >= 4)
-            {
-              history.go(-1);
-            }
-            else
-            {
-              _t.$router.replace({path: '/auth/profile'});
-            }
+            this.$router.replace({path: '/auth/profile'});
           }
         }
       })

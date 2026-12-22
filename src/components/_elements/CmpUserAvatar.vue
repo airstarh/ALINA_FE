@@ -20,7 +20,7 @@
             class=""
           >
             <img
-              :src="emblemUrl || '/noimage.png'"
+              :src="avatarSrc || '/noimage.png'"
               class="a-circle"
               :style="{ width: emblemWidth }"
             />
@@ -67,9 +67,10 @@
 </template>
 
 <script>
-import UtilsStr  from "@/Utils/UtilsStr";
-import UtilsDate from "../../Utils/UtilsDate";
-import UtilsData from "@/Utils/UtilsData";
+import CurrentUser from "../../services/CurrentUser";
+import UtilsStr    from "@/Utils/UtilsStr";
+import UtilsDate   from "../../Utils/UtilsDate";
+import UtilsData   from "@/Utils/UtilsData";
 
 export default {
   name:  "UserAvatar",
@@ -123,6 +124,11 @@ export default {
   },
 
   computed: {
+    avatarSrc()
+    {
+      return CurrentUser.emblemUrl(this.emblemUrl);
+    },
+
     UtilsData()
     {
       return UtilsData;

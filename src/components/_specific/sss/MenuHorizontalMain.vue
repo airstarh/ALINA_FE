@@ -166,7 +166,7 @@
               <!--<em>{{this.CU.name()}}</em>-->
               <img
                 v-if="CU.attributes.emblem"
-                :src="CU.attributes.emblem"
+                :src="CU.emblemUrl"
                 :alt="CU.attributes.firstname"
                 height="40px"
                 class="a-circle"
