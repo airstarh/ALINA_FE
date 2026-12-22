@@ -613,17 +613,41 @@ function toggleSidebar(requested)
 }
 
 const peopleToggle = ref(null);
+let draggedPanel = null;
+
+function dragSidebar(dx)
+{
+  const side = openSidebar.value || (dx > 0 ? 'people' : 'rooms');
+  const panel = dx ? document.getElementById(side === 'people' ? peopleId : roomsId) : null;
+
+  if (draggedPanel && draggedPanel !== panel)
+  {
+    draggedPanel.style.removeProperty('--chat-drag');
+    draggedPanel.removeAttribute('data-dragging');
+  }
+
+  draggedPanel = panel;
+
+  if (!panel) return;
+  panel.setAttribute('data-dragging', '');
+  panel.style.setProperty('--chat-drag', dx + 'px');
+}
+
 const sidebarSwipe = pointerSwipe(direction =>
 {
+  dragSidebar(0);
+
   if (direction !== 'left' && direction !== 'right') return;
 
   const panel = direction === 'right' ? 'people' : 'rooms';
 
   if (openSidebar.value !== panel) toggleSidebar(openSidebar.value || panel);
-});
+}, dragSidebar);
 
 function startSidebarSwipe(event)
 {
+  dragSidebar(0);
+
   if (!peopleToggle.value?.getClientRects().length || event.target.closest('textarea, video, code, [contenteditable=true]')) return;
 
   sidebarSwipe.pointerdown(event);

@@ -149,10 +149,40 @@
   .alina-chat .chat-layout { position: relative; }
   .alina-chat .chat-layout, .alina-chat .chat-messages,
   .alina-chat .chat-participants, .alina-chat .chat-rooms-drawer { touch-action: pan-y pinch-zoom; }
-  .alina-chat .chat-participants { display: none; }
-  .alina-chat .chat-rooms-drawer { display: none; }
-  .alina-chat .chat-people-open .chat-participants { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: min(280px, 85%); z-index: 2; box-shadow: 8px 0 24px #0006; }
-  .alina-chat .chat-rooms-open .chat-rooms-drawer { display: block; position: absolute; right: 0; top: 0; bottom: 0; width: min(380px, 95%); z-index: 3; padding: 12px; overflow-y: auto; color: #edf2f8; background: var(--chat-panel); box-shadow: -8px 0 24px #0006; }
+  .alina-chat .chat-participants, .alina-chat .chat-rooms-drawer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    visibility: hidden;
+    transition: transform 230ms ease-out, visibility 0s 230ms;
+  }
+  .alina-chat .chat-participants {
+    left: 0;
+    width: min(280px, 85%);
+    z-index: 2;
+    transform: translateX(clamp(-100%, calc(var(--chat-slide-start, -100%) + var(--chat-drag, 0px)), 0px));
+  }
+  .alina-chat .chat-rooms-drawer {
+    right: 0;
+    width: min(380px, 95%);
+    z-index: 3;
+    padding: 12px;
+    transform: translateX(clamp(0px, calc(var(--chat-slide-start, 100%) + var(--chat-drag, 0px)), 100%));
+  }
+  .alina-chat .chat-people-open .chat-participants,
+  .alina-chat .chat-rooms-open .chat-rooms-drawer {
+    --chat-slide-start: 0px;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .alina-chat .chat-layout > [data-dragging] { visibility: visible; transition: none; }
+  .alina-chat .chat-people-open .chat-participants,
+  .alina-chat .chat-participants[data-dragging] { box-shadow: 8px 0 24px #0006; }
+  .alina-chat .chat-rooms-open .chat-rooms-drawer,
+  .alina-chat .chat-rooms-drawer[data-dragging] { box-shadow: -8px 0 24px #0006; }
+  @media (prefers-reduced-motion: reduce) {
+    .alina-chat .chat-participants, .alina-chat .chat-rooms-drawer { transition: none; }
+  }
 }
 @container (max-width: 520px) {
   .alina-chat .chat-message-heading { flex-direction: column; align-items: stretch; gap: 6px; }
