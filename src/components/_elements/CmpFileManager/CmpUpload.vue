@@ -93,7 +93,7 @@
           <aInput
             v-if="!loadByOwner"
             type="file"
-            :modeEdit="modeEdit"
+            :modeEdit="dModeEdit"
             accept="*/*"
             :multiple="true"
             :idNameKey="ConfigApi.ALINA_FILE_UPLOAD_KEY"
