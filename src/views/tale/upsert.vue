@@ -13,7 +13,7 @@
     ]"
   >
     <div
-      :class="['row', 'g-0', `alina-tale-id-${tale.id}`, pageIsInIframe ? '' : 'divine-shadow']"
+      :class="['row', 'g-0', `alina-tale-id-${tale.id}`, pageIsInIframe || pFlagInFeed ? '' : 'divine-shadow']"
     >
       <div
         class="col-12"

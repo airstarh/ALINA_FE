@@ -81,6 +81,7 @@
                 'alina-feed-tale',
                 `alina-feed-tale-order-${index}`,
                 `alina-feed-tale-id-${tale.id}`,
+                `divine-shadow`,
               ]"
             >
               <!--##################################################-->
@@ -207,7 +208,7 @@
                 style="bottom: -15px; width:100%;"
               >
                 <button
-                  class="btn btn-sm btn-secondary position-relative rounded-pill divine-shadow"
+                  class="btn-secondary position-relative rounded-pill divine-shadow"
                   style="width: 20vw"
                   @click="
                     toggleExpand(tale.id);
@@ -688,12 +689,7 @@ export default {
 }
 
 .alina-feed-tale {
-  width: 100%;
-  max-width: 1000px;
-  margin-inline: auto;
-  border-radius: 20px;
-  background-color: #333333;
-  box-shadow: 0 33px 50px 25px rgba(0, 0, 0, 0.7);
+  border-radius: 20px 20px 0 0;
   margin-top: 13vh;
   margin-bottom: 25vh;
 
@@ -722,12 +718,6 @@ export default {
 
 :global(.alina-flex-vertical-content:has(> .alina-feed-wrapper)) {
   overflow-x: clip;
-}
-
-.alina-feed-wrapper {
-  width: 100%;
-  max-width: 1000px;
-  margin-inline: auto;
 }
 
 .feed-paginator {
