@@ -64,10 +64,13 @@
       <!--################################################## -->
       <!--region SMALL/BIG SCREEN-->
       <b-navbar-toggle
+        ref="menuToggle"
         target="nav-collapse"
       />
       <b-collapse
         id="nav-collapse"
+        ref="menuPanel"
+        v-model="mobileMenuOpen"
         is-nav
       >
         <b-navbar-nav>
@@ -266,6 +269,7 @@
 </template>
 
 <script>
+import useMobileMenu  from "@/services/useMobileMenu";
 import ConfigFrontend from "@/configs/ConfigFrontend";
 
 import CurrentUser   from "@/services/CurrentUser";
@@ -273,7 +277,8 @@ import ConfigApi     from "@/configs/ConfigApi";
 import CurrentLocale from "@/services/CurrentLocale";
 
 export default {
-  name: "MenuHorizontalMain",
+  name:  "MenuHorizontalMain",
+  setup: useMobileMenu,
   data() 
   {
     return {

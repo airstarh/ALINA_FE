@@ -53,6 +53,7 @@
       </b-navbar-nav>
 
       <button
+        ref="menuToggle"
         type="button"
         class="zero-menu-toggle"
         :aria-label="appName"
@@ -66,6 +67,7 @@
 
       <div
         id="zero-menu-collapse"
+        ref="menuPanel"
         class="zero-menu-collapse"
         :class="{ 'is-mobile-open': mobileMenuOpen }"
       >
@@ -289,6 +291,7 @@
 </template>
 
 <script>
+import useMobileMenu  from "@/services/useMobileMenu";
 import ConfigFrontend from "@/configs/ConfigFrontend";
 
 import CurrentUser   from "@/services/CurrentUser";
@@ -299,6 +302,8 @@ import CmpSelect     from "@/components/_elements/CmpSelect/index.vue";
 export default {
   name:       "MenuHorizontalMain",
   components: {CmpSelect: CmpSelect},
+
+  setup: useMobileMenu,
 
   data()
   {
@@ -311,7 +316,6 @@ export default {
       appNameShort:        ConfigFrontend.ALINA_FE_NAME_SHORT || ConfigFrontend.ALINA_FE_NAME || document.title,
       toolsAllowed:        String(ConfigFrontend.ALINA_FE_MENU_TOOL || "") === "1",
       registrationAllowed: String(ConfigFrontend.ALINA_FE_MENU_REGISTRATION || "") === "1",
-      mobileMenuOpen:      false,
     };
   },
 
