@@ -147,6 +147,8 @@
   .alina-chat .chat-header-actions { gap: 6px; }
   .alina-chat .chat-people-toggle, .alina-chat .chat-rooms-toggle { display: inline-block; }
   .alina-chat .chat-layout { position: relative; }
+  .alina-chat .chat-layout, .alina-chat .chat-messages,
+  .alina-chat .chat-participants, .alina-chat .chat-rooms-drawer { touch-action: pan-y pinch-zoom; }
   .alina-chat .chat-participants { display: none; }
   .alina-chat .chat-rooms-drawer { display: none; }
   .alina-chat .chat-people-open .chat-participants { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: min(280px, 85%); z-index: 2; box-shadow: 8px 0 24px #0006; }

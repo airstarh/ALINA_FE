@@ -141,7 +141,7 @@ async function start()
   if (current !== generation) return;
   identityAbort = null;
   connection    = createChatRoomsConnection({
-    url:           websocketUrl(ConfigApi.socketBase(props.apiBaseUrl)),
+    url:           websocketUrl(props.apiBaseUrl),
     getUser:       () => user.attributes,
     getPagination: () => ({mine: {...pagination.mine}, others: {...pagination.others}}),
     onRooms:       applyRooms,

@@ -53,6 +53,7 @@ export default defineConfig(({command, mode}) =>
   const backendProxy    = assetOrigin && {
     target:       assetOrigin,
     changeOrigin: true,
+    ws:           true,
     secure:       new URL(assetOrigin).hostname !== "zero.home",
   };
   const outputDirectory = env.VITE_APP_ALINA_DIST
@@ -94,7 +95,7 @@ export default defineConfig(({command, mode}) =>
         cert: fs.readFileSync(path.resolve(projectDirectory, "cert/040.byrobot.fullchain.pem")),
       },
 
-      // Keep the SPA and Vite's root redirects local. ALINA handles other HTTP paths.
+      // Keep the SPA and Vite's root redirects local. ALINA handles other HTTP and WebSocket paths.
       proxy: backendProxy ? {
         [`^(?!${spaPath}(?:/|[?]|$)|/(?:index[.]html)?(?:[?]|$))/`]: backendProxy,
       } : undefined,

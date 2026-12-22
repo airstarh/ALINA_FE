@@ -67,6 +67,7 @@
         class="chat-header-actions"
       >
         <button
+          ref="peopleToggle"
           type="button"
           class="chat-button chat-people-toggle"
           :aria-expanded="peopleOpen"
@@ -173,6 +174,10 @@
     <div
       class="chat-layout"
       :class="{'chat-people-open': peopleOpen, 'chat-rooms-open': roomsOpen}"
+      @pointerdown="startSidebarSwipe"
+      @pointermove="sidebarSwipe.pointermove"
+      @pointerup="sidebarSwipe.pointerup"
+      @pointercancel="sidebarSwipe.pointercancel"
     >
       <ChatParticipants
         :id="peopleId"
@@ -493,6 +498,7 @@ import ChatParticipants                                                         
 import ChatRoomsDirectory                                                                                       from './ChatRoomsDirectory.vue';
 import ChatReactionModal                                                                                        from './ChatReactionModal.vue';
 import {createChatConnection}                                                                                   from './chatConnection.js';
+import pointerSwipe                                                                                             from '@/services/PointerSwipe';
 import {nextChatSidebar}                                                                                        from './chatSidebar.js';
 import {createVoiceRecorder}                                                                                    from './chatVoiceRecorder.js';
 import {activeMentionQuery, appendMention, filterMentionCandidates, insertMention, synchronizeSelectedMentions} from './chatMentions.js';
@@ -604,6 +610,23 @@ let forwardSearchTimer;
 function toggleSidebar(requested) 
 {
   openSidebar.value = nextChatSidebar(openSidebar.value, requested);
+}
+
+const peopleToggle = ref(null);
+const sidebarSwipe = pointerSwipe(direction =>
+{
+  if (direction !== 'left' && direction !== 'right') return;
+
+  const panel = direction === 'right' ? 'people' : 'rooms';
+
+  if (openSidebar.value !== panel) toggleSidebar(openSidebar.value || panel);
+});
+
+function startSidebarSwipe(event)
+{
+  if (!peopleToggle.value?.getClientRects().length || event.target.closest('textarea, video, code, [contenteditable=true]')) return;
+
+  sidebarSwipe.pointerdown(event);
 }
 
 function chatUser() 
@@ -1052,7 +1075,7 @@ watch([normalizedChannel, () => props.apiBaseUrl], async ([channel], previous) =
   try 
   {
     connection = createChatConnection({
-      url:      websocketUrl(ConfigApi.socketBase(props.apiBaseUrl)), channel, chatName: props.initialChatName, getUser:  chatUser,
+      url:      websocketUrl(props.apiBaseUrl), channel, chatName: props.initialChatName, getUser:  chatUser,
       onEvent:  receive,
       onStatus: value => 
       {
