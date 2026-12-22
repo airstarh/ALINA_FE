@@ -4,14 +4,18 @@
     class="popup-overlay"
     role="dialog"
     aria-modal="true"
-    @click.self="popupClose"
+    :class="{ gallery }"
+    v-on="gallery ? gestures : {}"
+    @click.capture="guardSwipeClick"
+    @click.self="!gallery && popupClose()"
+    @dblclick="closeOnDoubleClick"
   >
     <div
       class="popup-content"
     >
       <button
         class="popup-close"
-        aria-label="Close image popup"
+        :aria-label="$t('Close')"
         tabindex="0"
         @click="popupClose"
       >
@@ -23,19 +27,24 @@
         :src="PopupObj.item.url"
         :alt="PopupObj.item.title"
         :title="PopupObj.item.title"
-        @click.self="popupClose"
+        draggable="false"
+        @click="imageClick"
       />
       <video
         v-else-if="UtilsFS.typeVideo === PopupObj.item.type"
+        :key="PopupObj.index"
+        ref="player"
         :class="['popup-subject', PopupObj.item.type]"
         :src="PopupObj.item.url"
         controls
         preload="none"
         :title="PopupObj.item.title"
-        @click.self="popupClose"
+        @click.self="!gallery && popupClose()"
       ></video>
       <audio
         v-else-if="UtilsFS.typeAudio === PopupObj.item.type"
+        :key="PopupObj.index"
+        ref="player"
         class="popup-subject audio"
         :src="PopupObj.item.url"
         controls
@@ -43,19 +52,54 @@
         :title="PopupObj.item.title"
       ></audio>
       <iframe
-        v-else-if="UtilsFS.typeWeb === PopupObj.item.type"
+        v-else-if="!gallery && UtilsFS.typeWeb === PopupObj.item.type"
         class="popup-subject web"
         :src="PopupObj.item.url"
         :title="PopupObj.item.title"
         referrerpolicy="no-referrer"
       ></iframe>
+      <span
+        v-else
+        class="file-symbol"
+      >{{ $t(PopupObj.item.type === UtilsFS.typePdf ? "i_pdf" : "i_file") }}</span>
+      <div
+        v-if="gallery"
+        class="gallery-controls"
+      >
+        <button
+          type="button"
+          :disabled="PopupObj.index === 0"
+          :aria-label="$t('Previous')"
+          @click="move(-1)"
+        >
+          {{ $t("i_previous") }}
+        </button>
+        <span>{{ PopupObj.index + 1 }} / {{ PopupObj.files.length }}</span>
+        <a
+          ref="download"
+          :href="PopupObj.item.url"
+          :download="PopupObj.item.title"
+          :title="$t('Download')"
+          target="_blank"
+          rel="noopener"
+        >{{ PopupObj.item.title || $t("Download") }}</a>
+        <button
+          type="button"
+          :disabled="PopupObj.index === PopupObj.files.length - 1"
+          :aria-label="$t('Next')"
+          @click="move(1)"
+        >
+          {{ $t("i_next") }}
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import PopupObj from "@/services/PopupObj";
-import UtilsFS  from "@/Utils/UtilsFS";
+import pointerSwipe from "@/services/PointerSwipe";
+import PopupObj     from "@/services/PopupObj";
+import UtilsFS      from "@/Utils/UtilsFS";
 
 export default {
   name: "Popup",
@@ -69,11 +113,20 @@ export default {
     return {
       UtilsFS,
       PopupObj,
-      popupStateKey: null,
+      popupStateKey:    null,
+      gestures:         pointerSwipe(this.onSwipe),
+      downloadTimer:    null,
+      suppressClick:    false,
+      previousOverflow: "",
     };
   },
 
-  computed: {},
+  computed: {
+    gallery()
+    {
+      return this.PopupObj.files.length > 0;
+    },
+  },
 
   watch: {
     "PopupObj.isOn": {
@@ -89,53 +142,88 @@ export default {
     },
   },
 
-  // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  // region LIFECYCLE
-  mounted()
-  {
-    // Early listener for p~opstate (catches back button before interaction)
-    window.addEventListener("popstate", this.popupHandleState);
-  },
-
   beforeUnmount()
   {
-    // Cleanup listeners
-    window.removeEventListener("popstate", this.popupHandleState);
-    document.removeEventListener("keydown", this.popupHandleCloseByKeyboard);
+    if (this.PopupObj.isOn) this.popupClose();
   },
 
   methods: {
     popupOpen()
     {
+      this.previousOverflow        = document.body.style.overflow;
       document.body.style.overflow = "hidden";
-
-      this.popupStateKey = `alinaPopup_${Date.now()}`;
-      history.pushState({ popupKey: this.popupStateKey }, "");
-
+      this.popupStateKey           = `alinaPopup_${Date.now()}`;
+      history.pushState({...history.state, popupKey: this.popupStateKey}, "");
       window.addEventListener("popstate", this.popupHandleState);
       document.addEventListener("keydown", this.popupHandleCloseByKeyboard);
+    },
+
+    stopMedia()
+    {
+      clearTimeout(this.downloadTimer);
+      this.$refs.player?.pause();
     },
 
     popupClose()
     {
       if (!this.PopupObj.isOn) return;
-      this.PopupObj.isOn = false;
 
-      document.body.style.removeProperty("overflow");
-
-      history.replaceState({}, document.title);
-
+      this.stopMedia();
+      this.PopupObj.isOn           = false;
+      this.PopupObj.files          = [];
+      this.PopupObj.index          = 0;
+      document.body.style.overflow = this.previousOverflow;
       window.removeEventListener("popstate", this.popupHandleState);
       document.removeEventListener("keydown", this.popupHandleCloseByKeyboard);
+
+      if (history.state?.popupKey === this.popupStateKey) history.back();
     },
 
-    popupHandleState(event)
+    popupHandleState()
     {
-      // Only close if our popup state is active
-      if (event.state && event.state.popupKey === this.popupStateKey)
-      {
-        this.popupClose();
-      }
+      this.popupClose();
+    },
+
+    move(delta)
+    {
+      const index = this.PopupObj.index + delta;
+      const item  = this.PopupObj.files[index];
+
+      if (!item) return;
+      this.stopMedia();
+      this.PopupObj.index = index;
+      this.PopupObj.item  = item;
+    },
+
+    onSwipe(direction)
+    {
+      this.suppressClick = true;
+      setTimeout(() => { this.suppressClick = false; }, 0);
+
+      if (direction === "down") this.popupClose();
+
+      if (direction === "left") this.move(1);
+
+      if (direction === "right") this.move(-1);
+    },
+
+    guardSwipeClick(event)
+    {
+      if (!this.suppressClick) return;
+      event.stopPropagation();
+      event.preventDefault();
+    },
+
+    imageClick()
+    {
+      if (!this.gallery) return this.popupClose();
+      clearTimeout(this.downloadTimer);
+      this.downloadTimer = setTimeout(() => this.$refs.download?.click(), 400);
+    },
+
+    closeOnDoubleClick(event)
+    {
+      if (this.gallery && !event.target.closest("button, a, audio, video")) this.popupClose();
     },
 
     popupHandleCloseByKeyboard(event)
@@ -143,11 +231,16 @@ export default {
       if (event.key === "Escape" || event.key === "Backspace")
       {
         this.popupClose();
+        return;
       }
+
+      if (!this.gallery || event.target.closest?.("audio, video")) return;
+
+      if (event.key === "ArrowLeft") this.move(-1);
+
+      if (event.key === "ArrowRight") this.move(1);
     },
   },
-  // region LIFECYCLE
-  // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 };
 </script>
 
@@ -216,4 +309,49 @@ export default {
     }
   }
 }
+
+.popup-overlay.gallery {
+  touch-action: pinch-zoom;
+  user-select: none;
+  height: 100dvh;
+}
+.gallery .popup-content {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 4rem;
+}
+.gallery .popup-subject {
+  max-width: 100%;
+  max-height: 100%;
+}
+.gallery .file-symbol { font-size: min(30vw, 10rem); color: white; }
+.gallery-controls {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  width: 100%;
+  padding: .5rem;
+  background: #000c;
+  color: white;
+}
+.gallery-controls a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: white;
+}
+.gallery-controls span { white-space: nowrap; }
+.gallery-controls button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  background: var(--corporate-bg);
+}
+.gallery-controls button:disabled { opacity: .35; }
 </style>

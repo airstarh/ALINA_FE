@@ -12,6 +12,7 @@
       >
         <AlinAFile
           :p-file-json="row"
+          :files="pJson"
           display-mode="vertical"
           :show-caption="false"
         />

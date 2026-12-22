@@ -86,6 +86,7 @@
 
         <AlinAFile
           :p-file-json="row"
+          :files="pJson"
         >
           <template
             v-if="isCurrentUserAllowedEdit(row)"

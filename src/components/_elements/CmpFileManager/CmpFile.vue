@@ -7,6 +7,7 @@
     >
       <video
         v-if="UtilsFS.typeVideo === pFileJson.fType"
+        ref="player"
         :src="fileUrl"
         controls
         preload="metadata"
@@ -15,6 +16,7 @@
 
       <audio
         v-else-if="UtilsFS.typeAudio === pFileJson.fType"
+        ref="player"
         :src="fileUrl"
         controls
         preload="none"
@@ -45,6 +47,15 @@
           aria-hidden="true"
         >{{ $t(UtilsFS.typePdf === pFileJson.fType ? 'i_pdf' : 'i_file') }}</span>
       </a>
+      <button
+        v-if="pFileJson.fType !== UtilsFS.typeImage"
+        type="button"
+        class="gallery-open"
+        :aria-label="pFileJson.name_human"
+        @click="popupOpen"
+      >
+        {{ $t("i_expand") }}
+      </button>
     </div>
 
     <div
@@ -113,6 +124,11 @@ export default {
     showCaption: {
       type:    Boolean,
       default: true,
+    },
+
+    files: {
+      type:    Array,
+      default: () => [],
     },
 
     pFileJson: {
@@ -190,11 +206,9 @@ export default {
 
     popupOpen()
     {
-      PopupObj.item.id    = this.pFileJson.id;
-      PopupObj.item.url   = this.fileUrl;
-      PopupObj.item.title = this.pFileJson.name_human;
-      PopupObj.item.type  = this.pFileJson.fType;
-      PopupObj.isOn       = true;
+      this.$refs.player?.pause();
+      const index = this.files.indexOf(this.pFileJson);
+      PopupObj.openGallery(index < 0 ? [this.pFileJson] : this.files, Math.max(0, index));
     },
 
     async copyFileUrl()
@@ -219,6 +233,21 @@ export default {
 </script>
 
 <style scoped lang="css">
+.icon { position: relative; }
+.gallery-open {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #000c;
+  color: white;
+  width: 2rem;
+  height: 2rem;
+}
+.alina-file.audio .gallery-open { position: static; flex-shrink: 0; }
+.alina-file.audio .icon { display: flex; align-items: center; }
+.alina-file.audio audio { min-width: 0; }
 .alina-file.horizontal {
   height: 40vh;
   max-height: 400px;
