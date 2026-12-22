@@ -7,6 +7,7 @@
         v-for="(row, index) in pJson"
         :key="index"
         class="scrolling-item"
+        @click="onFileClick($event, pJson, index)"
       >
         <div
           v-if="modeEdit"
@@ -110,6 +111,7 @@
 
 <script>
 import CurrentUser             from "@/services/CurrentUser";
+import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
 import aInput                  from "@/components/_elements/CmpInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
@@ -175,6 +177,7 @@ export default {
   },
 
   methods: {
+    onFileClick,
     defineHeaders()
     {
       if (this.showOnly.length > 0)
@@ -219,6 +222,7 @@ export default {
   overflow-x: auto;
 
   & .scrolling-item {
+  touch-action: manipulation;
     min-width: min(90vw, 10cm);
     flex: 0 0 min(90vw, 10cm);
     border: #777 solid 1px;

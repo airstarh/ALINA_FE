@@ -21,47 +21,56 @@
       >
         {{ $t("i_close") }}
       </button>
-      <img
-        v-if="UtilsFS.typeImage === PopupObj.item.type"
-        :class="['popup-subject', PopupObj.item.type]"
-        :src="PopupObj.item.url"
-        :alt="PopupObj.item.title"
-        :title="PopupObj.item.title"
-        draggable="false"
-        @click="imageClick"
-      />
-      <video
-        v-else-if="UtilsFS.typeVideo === PopupObj.item.type"
-        :key="PopupObj.index"
-        ref="player"
-        :class="['popup-subject', PopupObj.item.type]"
-        :src="PopupObj.item.url"
-        controls
-        preload="none"
-        :title="PopupObj.item.title"
-        @click.self="!gallery && popupClose()"
-      ></video>
-      <audio
-        v-else-if="UtilsFS.typeAudio === PopupObj.item.type"
-        :key="PopupObj.index"
-        ref="player"
-        class="popup-subject audio"
-        :src="PopupObj.item.url"
-        controls
-        autoplay
-        :title="PopupObj.item.title"
-      ></audio>
-      <iframe
-        v-else-if="!gallery && UtilsFS.typeWeb === PopupObj.item.type"
-        class="popup-subject web"
-        :src="PopupObj.item.url"
-        :title="PopupObj.item.title"
-        referrerpolicy="no-referrer"
-      ></iframe>
-      <span
-        v-else
-        class="file-symbol"
-      >{{ $t(PopupObj.item.type === UtilsFS.typePdf ? "i_pdf" : "i_file") }}</span>
+      <Transition
+        :name="slideName"
+        :css="gallery"
+      >
+        <div
+          :key="PopupObj.index"
+          ref="slide"
+          class="popup-slide"
+        >
+          <img
+            v-if="UtilsFS.typeImage === PopupObj.item.type"
+            :class="['popup-subject', PopupObj.item.type]"
+            :src="PopupObj.item.url"
+            :alt="PopupObj.item.title"
+            :title="PopupObj.item.title"
+            draggable="false"
+            @click="imageClick"
+          />
+          <video
+            v-else-if="UtilsFS.typeVideo === PopupObj.item.type"
+            ref="player"
+            :class="['popup-subject', PopupObj.item.type]"
+            :src="PopupObj.item.url"
+            controls
+            preload="none"
+            :title="PopupObj.item.title"
+            @click.self="!gallery && popupClose()"
+          ></video>
+          <audio
+            v-else-if="UtilsFS.typeAudio === PopupObj.item.type"
+            ref="player"
+            class="popup-subject audio"
+            :src="PopupObj.item.url"
+            controls
+            autoplay
+            :title="PopupObj.item.title"
+          ></audio>
+          <iframe
+            v-else-if="!gallery && UtilsFS.typeWeb === PopupObj.item.type"
+            class="popup-subject web"
+            :src="PopupObj.item.url"
+            :title="PopupObj.item.title"
+            referrerpolicy="no-referrer"
+          ></iframe>
+          <span
+            v-else
+            class="file-symbol"
+          >{{ $t(PopupObj.item.type === UtilsFS.typePdf ? "i_pdf" : "i_file") }}</span>
+        </div>
+      </Transition>
       <div
         v-if="gallery"
         class="gallery-controls"
@@ -114,7 +123,8 @@ export default {
       UtilsFS,
       PopupObj,
       popupStateKey:    null,
-      gestures:         pointerSwipe(this.onSwipe),
+      gestures:         pointerSwipe(this.onSwipe, this.dragSlide, this.ignoreClick),
+      slideName:        "next",
       downloadTimer:    null,
       suppressClick:    false,
       previousOverflow: "",
@@ -184,21 +194,39 @@ export default {
       this.popupClose();
     },
 
+    dragSlide(dx)
+    {
+      const slide = this.$refs.slide;
+
+      if (!slide) return;
+      const edge             = dx > 0 ? this.PopupObj.index === 0 : this.PopupObj.index === this.PopupObj.files.length - 1;
+      slide.style.transition = dx ? "none" : "";
+      slide.style.setProperty("--drag", (edge ? dx / 4 : dx) + "px");
+    },
+
     move(delta)
     {
       const index = this.PopupObj.index + delta;
       const item  = this.PopupObj.files[index];
 
-      if (!item) return;
+      if (!item) return this.dragSlide(0);
+      this.slideName = delta > 0 ? "next" : "previous";
+
+      if (this.$refs.slide) this.$refs.slide.style.transition = "";
       this.stopMedia();
       this.PopupObj.index = index;
       this.PopupObj.item  = item;
     },
 
-    onSwipe(direction)
+    ignoreClick()
     {
       this.suppressClick = true;
       setTimeout(() => { this.suppressClick = false; }, 0);
+    },
+
+    onSwipe(direction)
+    {
+      this.ignoreClick();
 
       if (direction === "down") this.popupClose();
 
@@ -319,6 +347,26 @@ export default {
   width: 100%;
   height: 100%;
   padding-bottom: 4rem;
+}
+.popup-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery .popup-slide {
+  position: absolute;
+  inset: 0 0 4rem;
+  transform: translateX(var(--drag, 0px));
+  transition: transform 230ms ease-out;
+}
+.gallery .next-enter-from,
+.gallery .previous-leave-to { transform: translateX(100%); }
+.gallery .previous-enter-from,
+.gallery .next-leave-to { transform: translateX(-100%); }
+.gallery .next-leave-active,
+.gallery .previous-leave-active { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery .popup-slide { transition: none; }
 }
 .gallery .popup-subject {
   max-width: 100%;

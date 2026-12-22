@@ -6,6 +6,7 @@
       v-for="(row, index) in pJson"
       :key="row.id ?? index"
       class="vertical-file-item"
+      @click="onFileClick($event, pJson, index)"
     >
       <div
         class="vertical-file-preview"
@@ -143,6 +144,7 @@
 <script>
 import CurrentUser             from "@/services/CurrentUser";
 import UtilsFS                 from "@/Utils/UtilsFS";
+import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
 import aInput                  from "@/components/_elements/CmpInput.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
@@ -198,6 +200,7 @@ export default {
   },
 
   methods: {
+    onFileClick,
     isCurrentUserAllowedEdit(file)
     {
       return this.CurrentUser.owns(file.owner_id)
@@ -281,6 +284,7 @@ export default {
 }
 
 .vertical-file-item {
+  touch-action: manipulation;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
