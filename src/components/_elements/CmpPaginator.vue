@@ -2,7 +2,7 @@
   <div
     v-if="pagesTotal > 1"
     style=""
-    class="d-flex justify-content-between mt-3 mb-3 alina-paginator"
+    class="d-flex justify-content-between mt-3 mb-3 alina-paginator divine-shadow"
   >
     <div
       class="btn btn-sm"

@@ -1184,8 +1184,8 @@ export default {
 
 .alina-tale-wrapper {
   width: 100%;
-  max-width: 1000px;
   margin-inline: auto;
+  background-color: #272727;
 }
 
 .edit-section-button-active {
