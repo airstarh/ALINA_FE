@@ -7,8 +7,8 @@
       'p-0 alina-tale-wrapper',
       {
         'mt-5': !pFlagInFeed && !pageIsInIframe,
-        'container': !pageIsInIframe,
-        'container-fluid': pageIsInIframe,
+        'container': !pageIsInIframe && !pFlagInFeed,
+        'container-fluid': pageIsInIframe || pFlagInFeed,
       },
     ]"
   >
@@ -536,6 +536,7 @@
                 :pCurrentUserDisliked="tale.current_user_disliked"
                 ref_table="tale"
                 :ref_id="tale.id"
+                @reaction-changed="onReactionChanged"
               />
             </div>
           </div>
@@ -778,6 +779,16 @@ export default {
   },
 
   watch: {
+    pTale(fresh)
+    {
+      if (!fresh || fresh.id !== this.tale.id) return;
+
+      this.tale.count_like            = fresh.count_like;
+      this.tale.count_dislike         = fresh.count_dislike;
+      this.tale.current_user_liked    = fresh.current_user_liked;
+      this.tale.current_user_disliked = fresh.current_user_disliked;
+    },
+
     "dConf.modeEdit"(newVal)
     {
       this.$emit("modeEditChanged", {
@@ -1015,6 +1026,17 @@ export default {
     // endregion Functional Actions
     // ##################################################
     // region Event Handlers
+
+    onReactionChanged(reaction)
+    {
+      Object.assign(this.tale, reaction);
+      markFeedDataStale(sessionStorage);
+
+      if (this.pFlagInFeed)
+      {
+        this.$emit("taleChanged", {...this.pTale, ...reaction});
+      }
+    },
 
     onEdit()
     {

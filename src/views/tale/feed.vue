@@ -391,6 +391,7 @@ export default {
   mounted()
   {
     window.addEventListener("pagehide", this.saveSessionState);
+    this.refreshFeedIfStale(this.forceFeedRefresh);
   },
 
   activated()
@@ -717,6 +718,10 @@ export default {
     overflow: hidden;
     max-height: 65vh;
   }
+}
+
+:global(.alina-flex-vertical-content:has(> .alina-feed-wrapper)) {
+  overflow-x: clip;
 }
 
 .alina-feed-wrapper {
