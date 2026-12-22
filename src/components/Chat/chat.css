@@ -185,6 +185,7 @@
   }
 }
 @container (max-width: 520px) {
+  .alina-chat .chat-participants, .alina-chat .chat-rooms-drawer { width: 100%; box-sizing: border-box; }
   .alina-chat .chat-message-heading { flex-direction: column; align-items: stretch; gap: 6px; }
   .alina-chat .chat-message-heading-actions { order: -1; justify-content: flex-end; width: 100%; }
   .alina-chat .chat-message-identity { width: 100%; }
