@@ -12,7 +12,6 @@
     <button
       type="button"
       class="btn btn-lg btn-a tale-reaction-count tale-reaction-positive"
-      :class="{'has-reactions': dAmountLikes > 0}"
       @click="ajaGetFeed"
     >
       {{ dAmountLikes }}
@@ -27,7 +26,6 @@
     <button
       type="button"
       class="btn btn-lg btn-a tale-reaction-count tale-reaction-negative"
-      :class="{'has-reactions': dAmountDislikes > 0}"
       @click="ajaGetFeed"
     >
       {{ dAmountDislikes }}
@@ -317,8 +315,8 @@ export default {
 .tale-reaction-button, .tale-reaction-count { min-width: 2.6rem; border-radius: 0; color: #f4f4f4; }
 .tale-reaction-button:first-child { border-radius: .375rem 0 0 .375rem; }
 .tale-reaction-count:last-of-type { border-radius: 0 .375rem .375rem 0; }
-.tale-reaction-positive.is-active, .tale-reaction-positive.has-reactions { color: #172117 !important; background-color: #9bd2a5 !important; }
-.tale-reaction-negative.is-active, .tale-reaction-negative.has-reactions { color: #2b1111 !important; background-color: #e6a2a2 !important; }
+.tale-reaction-positive.is-active { color: #172117 !important; background-color: #9bd2a5 !important; }
+.tale-reaction-negative.is-active { color: #2b1111 !important; background-color: #e6a2a2 !important; }
 .tale-reaction-table { width: 100%; table-layout: fixed; border-collapse: collapse; color: #f4f4f4; background: #333; }
 .tale-reaction-table th, .tale-reaction-table td { width: 50%; padding: .5rem; vertical-align: top; border: 1px solid #666; overflow-wrap: anywhere; }
 .tale-reaction-table th { color: #fff; background: #292929; text-align: center; font-size: 1.2rem; }
