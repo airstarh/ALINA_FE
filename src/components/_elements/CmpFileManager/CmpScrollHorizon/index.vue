@@ -1,24 +1,28 @@
 <template>
   <div>
+    <CmpFileFilter
+      v-model="fileNameFilter"
+    />
+
     <div
       class="scrolling-wrapper"
     >
       <div
-        v-for="(row, index) in pJson"
-        :key="index"
+        v-for="fileEntry in filteredFiles"
+        :key="fileEntry.row.id ?? fileEntry.index"
         class="scrolling-item"
-        @click="onFileClick($event, pJson, index)"
+        @click="onFileClick($event, pJson, fileEntry.index)"
       >
         <div
           v-if="modeEdit"
           class="text-start"
         >
           <div
-            v-if="isCurrentUserAllowedEdit(row)"
+            v-if="isCurrentUserAllowedEdit(fileEntry.row)"
             class="mt-2"
           >
             <aInput
-              v-model="row.name_human"
+              v-model="fileEntry.row.name_human"
               :maxLength="200"
               :modeEdit="modeEdit"
               componentDisplay="block"
@@ -28,7 +32,7 @@
               class="file-order-controls"
             >
               <aInput
-                v-model="row.order"
+                v-model="fileEntry.row.order"
                 type="number"
                 :modeEdit="modeEdit"
                 :disabled="true"
@@ -40,8 +44,8 @@
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
-                :disabled="index === 0"
-                @click="$emit('onMove', index, -1)"
+                :disabled="fileEntry.index === 0"
+                @click="$emit('onMove', fileEntry.index, -1)"
               >
                 {{ $t("i_up") }}
               </b-button>
@@ -49,8 +53,8 @@
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
-                :disabled="index === pJson.length - 1"
-                @click="$emit('onMove', index, 1)"
+                :disabled="fileEntry.index === pJson.length - 1"
+                @click="$emit('onMove', fileEntry.index, 1)"
               >
                 {{ $t("i_down") }}
               </b-button>
@@ -58,8 +62,8 @@
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
-                :disabled="index === 0"
-                @click="$emit('onMoveTo', index, 0)"
+                :disabled="fileEntry.index === 0"
+                @click="$emit('onMoveTo', fileEntry.index, 0)"
               >
                 {{ $t("i_first") }}
               </b-button>
@@ -67,8 +71,8 @@
                 v-if="smartOrdering"
                 size="sm"
                 class="btn btn-a"
-                :disabled="index === pJson.length - 1"
-                @click="$emit('onMoveTo', index, pJson.length - 1)"
+                :disabled="fileEntry.index === pJson.length - 1"
+                @click="$emit('onMoveTo', fileEntry.index, pJson.length - 1)"
               >
                 {{ $t("i_last") }}
               </b-button>
@@ -86,11 +90,11 @@
         </div>
 
         <AlinAFile
-          :p-file-json="row"
+          :p-file-json="fileEntry.row"
           :files="pJson"
         >
           <template
-            v-if="isCurrentUserAllowedEdit(row)"
+            v-if="isCurrentUserAllowedEdit(fileEntry.row)"
             #meta-actions
           >
             <button
@@ -98,7 +102,7 @@
               class="file-delete-button"
               :title="$t('Delete')"
               :aria-label="$t('Delete')"
-              @click="$emit('onDelete', row, index)"
+              @click="$emit('onDelete', fileEntry.row, fileEntry.index)"
             >
               {{ $t("i_delete") }}
             </button>
@@ -114,6 +118,8 @@ import CurrentUser             from "@/services/CurrentUser";
 import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
 import aInput                  from "@/components/_elements/CmpInput.vue";
+import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
+import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
@@ -121,6 +127,7 @@ export default {
   components: {
     AlinAFile,
     aInput,
+    CmpFileFilter,
   },
 
   props: {
@@ -154,11 +161,19 @@ export default {
   data()
   {
     return {
-      dJson:       [],
-      arrHeaders:  [],
-      arrData:     [],
-      CurrentUser: CurrentUser.obj(),
+      dJson:          [],
+      arrHeaders:     [],
+      arrData:        [],
+      CurrentUser:    CurrentUser.obj(),
+      fileNameFilter: "",
     };
+  },
+
+  computed: {
+    filteredFiles()
+    {
+      return filterFileEntries(this.pJson, this.fileNameFilter);
+    },
   },
 
   created()

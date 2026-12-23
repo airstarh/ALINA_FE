@@ -2,16 +2,9 @@
   <div
     class="vertical-file-list"
   >
-    <div
-      class="vertical-file-filter"
-    >
-      <aInput
-        v-model="fileNameFilter"
-        modeEdit
-        componentDisplay="block"
-        :placeholder="$t('Search files')"
-      />
-    </div>
+    <CmpFileFilter
+      v-model="fileNameFilter"
+    />
 
     <div
       v-for="fileEntry in filteredFiles"
@@ -158,6 +151,8 @@ import UtilsFS                 from "@/Utils/UtilsFS";
 import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
 import aInput                  from "@/components/_elements/CmpInput.vue";
+import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
+import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
@@ -165,6 +160,7 @@ export default {
   components: {
     AlinAFile,
     aInput,
+    CmpFileFilter,
   },
 
   props: {
@@ -199,13 +195,7 @@ export default {
   computed: {
     filteredFiles()
     {
-      const filter = this.fileNameFilter.trim().toLocaleLowerCase();
-
-      return this.pJson
-        .map((row, index) => ({row, index}))
-        .filter(({row}) => !filter || String(row.name_human ?? "")
-          .toLocaleLowerCase()
-          .includes(filter));
+      return filterFileEntries(this.pJson, this.fileNameFilter);
     },
   },
 
@@ -318,15 +308,6 @@ export default {
   padding: 8mm 1mm 8mm 1mm;
   border-radius: 30px;
   background-color: #111;
-}
-
-.vertical-file-filter {
-  width: 100%;
-}
-
-.vertical-file-filter :deep(.aInput) {
-  width: 100%;
-  max-width: 100%;
 }
 
 .vertical-file-preview {
