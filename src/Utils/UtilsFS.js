@@ -64,8 +64,18 @@ export default class UtilsFS
   static iconTranslationKey(fType)
   {
     return {
-      [UtilsFS.typePdf]:        "i_pdf",
-      [UtilsFS.typeSupercalca]: "i_file_excel",
+      [UtilsFS.typeGeneric]:      "i_file",
+      [UtilsFS.typeImage]:        "i_file_image",
+      [UtilsFS.typeText]:         "i_file_text",
+      [UtilsFS.typeTextVector]:   "i_file_word",
+      [UtilsFS.typeSupercalca]:   "i_file_excel",
+      [UtilsFS.typePresentation]: "i_file_pptx",
+      [UtilsFS.typeAudio]:        "i_file_music",
+      [UtilsFS.typeVideo]:        "i_file_play",
+      [UtilsFS.typeWeb]:          "i_file_code",
+      [UtilsFS.typeArchive]:      "i_file_zip",
+      [UtilsFS.typePdf]:          "i_pdf",
+      [UtilsFS.typeEmail]:        "i_file_post",
     }[fType] || "i_file";
   }
 
