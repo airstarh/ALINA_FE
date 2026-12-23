@@ -262,7 +262,10 @@ export default {
     {
       if (
         this.pFileJson.fType !== UtilsFS.typePdf &&
-        !UtilsFS.isTextPreviewType(this.pFileJson.fType)
+        !UtilsFS.isTextPreviewType(
+          this.pFileJson.fType,
+          this.pFileJson.name_fs || this.pFileJson.name_human
+        )
       )
       {
         return;

@@ -133,6 +133,12 @@ export default class UtilsFS
     msg:  "i_file_post",
   };
 
+  static textPreviewExtensions = new Set([
+    "cs", "css", "csv", "htm", "html", "java", "js", "jsx", "json",
+    "md", "mdx", "php", "py", "rb", "sass", "scss", "sh", "sql",
+    "tsx", "txt", "xml", "yml",
+  ]);
+
   static ext(strFileName)
   {
     return strFileName.split(".").pop().toLowerCase();
@@ -175,9 +181,13 @@ export default class UtilsFS
     }[fType] || "i_file";
   }
 
-  static isTextPreviewType(fType)
+  static isTextPreviewType(fType, strFileName = "")
   {
-    return fType === UtilsFS.typeText || fType === UtilsFS.typeWeb;
+    return (
+      fType === UtilsFS.typeText ||
+      fType === UtilsFS.typeWeb ||
+      UtilsFS.textPreviewExtensions.has(UtilsFS.ext(strFileName))
+    );
   }
 
   static formatFileSize(bytes)

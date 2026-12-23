@@ -149,7 +149,10 @@ export default {
 
     isTextPreviewItem()
     {
-      return UtilsFS.isTextPreviewType(this.PopupObj.item.type);
+      return UtilsFS.isTextPreviewType(
+        this.PopupObj.item.type,
+        this.PopupObj.item.name || this.PopupObj.item.title
+      );
     },
   },
 
@@ -412,7 +415,13 @@ export default {
       max-width: 80vw;
       max-height: 80vh;
       margin: 0;
-      overflow: auto;
+      overflow-x: auto;
+      overflow-y: auto;
+      background: #000 !important;
+      background-color: #000 !important;
+      color: #70ff70 !important;
+      font-family: monospace, monospace;
+      opacity: 1;
       white-space: pre;
     }
   }
