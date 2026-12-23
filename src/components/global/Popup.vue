@@ -43,9 +43,9 @@
             v-else-if="UtilsFS.typeVideo === PopupObj.item.type"
             ref="player"
             :class="['popup-subject', PopupObj.item.type]"
-            :src="PopupObj.item.url"
+            :src="videoPreviewUrl(PopupObj.item.url)"
             controls
-            preload="none"
+            preload="metadata"
             :title="PopupObj.item.title"
             @click.self="!gallery && popupClose()"
           ></video>
@@ -106,9 +106,10 @@
 </template>
 
 <script>
-import pointerSwipe from "@/services/PointerSwipe";
-import PopupObj     from "@/services/PopupObj";
-import UtilsFS      from "@/Utils/UtilsFS";
+import pointerSwipe      from "@/services/PointerSwipe";
+import PopupObj          from "@/services/PopupObj";
+import UtilsFS           from "@/Utils/UtilsFS";
+import {videoPreviewUrl} from "@/Utils/UtilsVideo";
 
 export default {
   name: "Popup",
@@ -158,6 +159,8 @@ export default {
   },
 
   methods: {
+    videoPreviewUrl,
+
     popupOpen()
     {
       this.previousOverflow        = document.body.style.overflow;
