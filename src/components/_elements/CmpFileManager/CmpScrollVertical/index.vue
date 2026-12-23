@@ -125,7 +125,7 @@ import CurrentUser             from "@/services/CurrentUser";
 import UtilsFS                 from "@/Utils/UtilsFS";
 import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
-import CmpInput                  from "@/components/_elements/CmpInput.vue";
+import CmpInput                from "@/components/_elements/CmpInput.vue";
 import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
 import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
