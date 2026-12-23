@@ -19,7 +19,7 @@
           :p-file-json="fileEntry.row"
           :files="pJson"
           display-mode="vertical"
-          :show-caption="false"
+          :show-caption="true"
         />
       </div>
 
@@ -40,31 +40,6 @@
         <div
           class="file-meta"
         >
-          <button
-            v-if="isCurrentUserAllowedEdit(fileEntry.row)"
-            type="button"
-            class="file-delete-button"
-            :title="$t('Delete')"
-            :aria-label="$t('Delete')"
-            @click="$emit('onDelete', fileEntry.row, fileEntry.index)"
-          >
-            {{ $t("i_delete") }}
-          </button>
-          <small
-            v-if="formattedFileSize(fileEntry.row.size)"
-            class="file-size"
-          >
-            {{ formattedFileSize(fileEntry.row.size) }}
-          </small>
-          <button
-            type="button"
-            class="file-copy-button"
-            :title="$t('Copy URL')"
-            :aria-label="$t('Copy URL')"
-            @click="copyFileUrl(fileEntry.row)"
-          >
-            {{ $t(copiedFileId === fileEntry.row.id ? 'i_ok' : 'i_copy') }}
-          </button>
         </div>
         <router-link
           v-if="fileEntry.row.source_path"
