@@ -15,7 +15,7 @@
       <div
         class="vertical-file-preview"
       >
-        <AlinAFile
+        <CmpFile
           :p-file-json="fileEntry.row"
           :files="pJson"
           display-mode="vertical"
@@ -46,7 +46,7 @@
 
 <script>
 import {onFileClick}           from "../fileClick";
-import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
+import CmpFile                 from "@/components/_elements/CmpFileManager/CmpFile.vue";
 import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
 import CmpFileOrderControls    from "@/components/_elements/CmpFileManager/CmpFileOrderControls.vue";
 import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
@@ -56,7 +56,7 @@ import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 export default {
   name:       "CmpScrollVertical",
   components: {
-    AlinAFile,
+    CmpFile: CmpFile,
     CmpFileFilter,
     CmpFileOrderControls,
   },
