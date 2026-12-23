@@ -613,11 +613,11 @@ function toggleSidebar(requested)
 }
 
 const peopleToggle = ref(null);
-let draggedPanel = null;
+let draggedPanel   = null;
 
 function dragSidebar(dx)
 {
-  const side = openSidebar.value || (dx > 0 ? 'people' : 'rooms');
+  const side  = openSidebar.value || (dx > 0 ? 'people' : 'rooms');
   const panel = dx ? document.getElementById(side === 'people' ? peopleId : roomsId) : null;
 
   if (draggedPanel && draggedPanel !== panel)
