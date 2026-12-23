@@ -289,8 +289,8 @@ export default {
   flex-direction: column;
 }
 
-.file-meta { display: flex; align-items: center; gap: 3mm; }
-.file-size { display: inline-block; }
+.file-meta { display: flex; align-items: center; gap: 3mm; color: inherit; background: transparent; }
+.file-size { display: inline-block; padding: 0; color: inherit; background: transparent !important; }
 .file-delete-button { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
 .file-delete-button:hover { background: #444; }
 .alina-btn-small-default { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
