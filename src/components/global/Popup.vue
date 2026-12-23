@@ -65,13 +65,11 @@
             :title="PopupObj.item.title"
             referrerpolicy="no-referrer"
           ></iframe>
-          <iframe
-            v-else-if="!gallery && UtilsFS.typeWeb === PopupObj.item.type"
-            class="popup-subject web"
-            :src="PopupObj.item.url"
-            :title="PopupObj.item.title"
-            referrerpolicy="no-referrer"
-          ></iframe>
+          <pre
+            v-else-if="isTextPreviewItem"
+            class="popup-text-preview"
+            :aria-busy="textPreviewLoading"
+          >{{ textPreviewError || textPreview }}</pre>
           <span
             v-else
             class="file-symbol"
@@ -130,12 +128,16 @@ export default {
     return {
       UtilsFS,
       PopupObj,
-      popupStateKey:    null,
-      gestures:         pointerSwipe(this.onSwipe, this.dragSlide, this.ignoreClick),
-      slideName:        "next",
-      downloadTimer:    null,
-      suppressClick:    false,
-      previousOverflow: "",
+      popupStateKey:      null,
+      gestures:           pointerSwipe(this.onSwipe, this.dragSlide, this.ignoreClick),
+      slideName:          "next",
+      downloadTimer:      null,
+      suppressClick:      false,
+      previousOverflow:   "",
+      textPreview:        "",
+      textPreviewError:   "",
+      textPreviewLoading: false,
+      textPreviewRequest: 0,
     };
   },
 
@@ -143,6 +145,11 @@ export default {
     gallery()
     {
       return this.PopupObj.files.length > 0;
+    },
+
+    isTextPreviewItem()
+    {
+      return UtilsFS.isTextPreviewType(this.PopupObj.item.type);
     },
   },
 
@@ -157,6 +164,11 @@ export default {
       },
 
       immediate: true, // triggers on component mount
+    },
+
+    "PopupObj.item.url": {
+      handler:   "loadTextPreview",
+      immediate: true,
     },
   },
 
@@ -176,6 +188,53 @@ export default {
       history.pushState({...history.state, popupKey: this.popupStateKey}, "");
       window.addEventListener("popstate", this.popupHandleState);
       document.addEventListener("keydown", this.popupHandleCloseByKeyboard);
+      this.loadTextPreview();
+    },
+
+    async loadTextPreview()
+    {
+      const request           = ++this.textPreviewRequest;
+      this.textPreview        = "";
+      this.textPreviewError   = "";
+      this.textPreviewLoading = false;
+
+      if (!this.PopupObj.isOn || !this.isTextPreviewItem || !this.PopupObj.item.url)
+      {
+        return;
+      }
+
+      this.textPreviewLoading = true;
+
+      try
+      {
+        const response = await fetch(this.PopupObj.item.url);
+
+        if (!response.ok)
+        {
+          throw new Error(`Text preview request failed: ${response.status}`);
+        }
+
+        const text = await response.text();
+
+        if (request === this.textPreviewRequest)
+        {
+          this.textPreview = text;
+        }
+      }
+      catch
+      {
+        if (request === this.textPreviewRequest)
+        {
+          this.textPreviewError = "Unable to load text preview.";
+        }
+      }
+      finally
+      {
+        if (request === this.textPreviewRequest)
+        {
+          this.textPreviewLoading = false;
+        }
+      }
     },
 
     stopMedia()
@@ -339,18 +398,22 @@ export default {
       min-height: 54px;
     }
 
-    .popup-subject.web {
-      width: 95vw;
-      height: 95vh;
-      border: 0;
-      background: #fff;
-    }
-
     .popup-subject.pdf {
       width: 85vw;
       height: 95vh;
       border: 0;
       background: #fff;
+    }
+
+    .popup-text-preview {
+      box-sizing: border-box;
+      width: 80vw;
+      height: 80vh;
+      max-width: 80vw;
+      max-height: 80vh;
+      margin: 0;
+      overflow: auto;
+      white-space: pre;
     }
   }
 }

@@ -260,7 +260,10 @@ export default {
 
     onThumbnailClick(event)
     {
-      if (this.pFileJson.fType !== UtilsFS.typePdf)
+      if (
+        this.pFileJson.fType !== UtilsFS.typePdf &&
+        !UtilsFS.isTextPreviewType(this.pFileJson.fType)
+      )
       {
         return;
       }

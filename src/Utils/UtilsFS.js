@@ -175,6 +175,11 @@ export default class UtilsFS
     }[fType] || "i_file";
   }
 
+  static isTextPreviewType(fType)
+  {
+    return fType === UtilsFS.typeText || fType === UtilsFS.typeWeb;
+  }
+
   static formatFileSize(bytes)
   {
     if (bytes === null || bytes === undefined || bytes === "")
