@@ -114,6 +114,7 @@
 import pointerSwipe      from "@/services/PointerSwipe";
 import PopupObj          from "@/services/PopupObj";
 import UtilsFS           from "@/Utils/UtilsFS";
+import ConfigApi         from "@/configs/ConfigApi";
 import {videoPreviewUrl} from "@/Utils/UtilsVideo";
 
 export default {
@@ -153,6 +154,15 @@ export default {
         this.PopupObj.item.type,
         this.PopupObj.item.name || this.PopupObj.item.title
       );
+    },
+
+    textPreviewUrl()
+    {
+      const id = Number(this.PopupObj.item.id);
+
+      return id > 0
+        ? `${ConfigApi.url_base}/FileUpload/text/${id}`
+        : this.PopupObj.item.url;
     },
   },
 
@@ -210,7 +220,7 @@ export default {
 
       try
       {
-        const response = await fetch(this.PopupObj.item.url);
+        const response = await fetch(this.textPreviewUrl);
 
         if (!response.ok)
         {
