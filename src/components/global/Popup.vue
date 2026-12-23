@@ -75,7 +75,7 @@
           <span
             v-else
             class="file-symbol"
-          >{{ $t(PopupObj.item.type === UtilsFS.typePdf ? "i_pdf" : "i_file") }}</span>
+          >{{ $t(UtilsFS.iconTranslationKey(PopupObj.item.type)) }}</span>
         </div>
       </Transition>
       <div

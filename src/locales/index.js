@@ -33,9 +33,32 @@ const Translations = {
     },
   },
 };
+
+function decodeIconTranslation(value)
+{
+  if (typeof value !== "string" || !value.includes("&")) return value;
+
+  const textarea     = document.createElement("textarea");
+  textarea.innerHTML = value;
+  return textarea.value;
+}
+
+function normalizeIconTranslations(messages)
+{
+  return Object.fromEntries(
+    Object.entries(messages).map(([key, value]) => [
+      key,
+      key.startsWith("i_") ? decodeIconTranslation(value) : value,
+    ])
+  );
+}
+
 for (const locale of Object.keys(Translations))
 {
-  Translations[locale] = {...window.ALINA_DICT?.[locale], ...Translations[locale]};
+  Translations[locale] = normalizeIconTranslations({
+    ...window.ALINA_DICT?.[locale],
+    ...Translations[locale],
+  });
 }
 
 export default Translations;

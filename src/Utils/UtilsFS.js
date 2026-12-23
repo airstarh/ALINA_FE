@@ -4,7 +4,7 @@ export default class UtilsFS
   static typeImage = "image";
   static typeText = "text";
   static typeTextVector = "text_vector";
-  static typeTable = "table";
+  static typeSupercalca = "supercalca";
   static typePresentation = "presentation";
   static typeAudio = "audio";
   static typeVideo = "video";
@@ -20,8 +20,8 @@ export default class UtilsFS
     doc:     UtilsFS.typeTextVector,
     docx:    UtilsFS.typeTextVector,
     odf:     UtilsFS.typeTextVector,
-    xls:     UtilsFS.typeTable,
-    xlsx:    UtilsFS.typeTable,
+    xls:     UtilsFS.typeSupercalca,
+    xlsx:    UtilsFS.typeSupercalca,
     ppt:     UtilsFS.typePresentation,
     pptx:    UtilsFS.typePresentation,
     msg:     UtilsFS.typeEmail,
@@ -59,6 +59,14 @@ export default class UtilsFS
     }
 
     return UtilsFS.fType.generic;
+  }
+
+  static iconTranslationKey(fType)
+  {
+    return {
+      [UtilsFS.typePdf]:        "i_pdf",
+      [UtilsFS.typeSupercalca]: "i_file_excel",
+    }[fType] || "i_file";
   }
 
   static formatFileSize(bytes)
