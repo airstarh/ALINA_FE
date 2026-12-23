@@ -47,7 +47,7 @@
           class="file-type-icon"
           :class="{ 'file-type-icon-pdf': UtilsFS.typePdf === pFileJson.fType }"
           aria-hidden="true"
-        >{{ $t(UtilsFS.iconTranslationKey(pFileJson.fType)) }}</span>
+        >{{ $t(UtilsFS.iconTranslationKey(pFileJson.fType, pFileJson.name_fs || pFileJson.name_human)) }}</span>
       </a>
     </div>
 

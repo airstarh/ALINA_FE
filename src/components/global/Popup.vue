@@ -75,7 +75,7 @@
           <span
             v-else
             class="file-symbol"
-          >{{ $t(UtilsFS.iconTranslationKey(PopupObj.item.type)) }}</span>
+          >{{ $t(UtilsFS.iconTranslationKey(PopupObj.item.type, PopupObj.item.name || PopupObj.item.title)) }}</span>
         </div>
       </Transition>
       <div

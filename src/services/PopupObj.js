@@ -11,6 +11,7 @@ const PopupObj = reactive({
     this.files = files.map(file => ({
       id:    file.id,
       title: file.name_human,
+      name:  file.name_fs || file.name_human,
       type:  file.fType,
       url:   new URL(file.url_path, window.location.origin).href,
     }));
