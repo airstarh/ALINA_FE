@@ -26,7 +26,7 @@
       <div
         class="vertical-file-details"
       >
-        <aInput
+        <CmpInput
           v-model="fileEntry.row.name_human"
           :maxLength="200"
           :modeEdit="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
@@ -59,7 +59,7 @@
           <div
             class="file-order-controls"
           >
-            <aInput
+            <CmpInput
               v-model="fileEntry.row.order"
               type="number"
               :modeEdit="true"
@@ -125,7 +125,7 @@ import CurrentUser             from "@/services/CurrentUser";
 import UtilsFS                 from "@/Utils/UtilsFS";
 import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
-import aInput                  from "@/components/_elements/CmpInput.vue";
+import CmpInput                  from "@/components/_elements/CmpInput.vue";
 import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
 import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
@@ -134,7 +134,7 @@ export default {
   name:       "CmpScrollVertical",
   components: {
     AlinAFile,
-    aInput,
+    CmpInput: CmpInput,
     CmpFileFilter,
   },
 
