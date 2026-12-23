@@ -47,15 +47,6 @@
           aria-hidden="true"
         >{{ $t(UtilsFS.typePdf === pFileJson.fType ? 'i_pdf' : 'i_file') }}</span>
       </a>
-      <button
-        v-if="pFileJson.fType !== UtilsFS.typeImage"
-        type="button"
-        class="gallery-open"
-        :aria-label="pFileJson.name_human"
-        @click="popupOpen"
-      >
-        {{ $t("i_expand") }}
-      </button>
     </div>
 
     <div
@@ -75,22 +66,31 @@
       <span
         class="file-meta"
       >
+        <slot
+          name="meta-actions"
+        />
         <small
           v-if="fileSize"
           class="file-size"
         >{{ fileSize }}</small>
         <button
           type="button"
-          class="file-copy-button"
+          class="alina-btn-small-default"
           :title="$t('Copy URL')"
           :aria-label="$t('Copy URL')"
           @click="copyFileUrl"
         >
           {{ $t(copied ? 'i_ok' : 'i_copy') }}
         </button>
-        <slot
-          name="meta-actions"
-        />
+        <button
+          v-if="pFileJson.fType !== UtilsFS.typeImage"
+          type="button"
+          class="alina-btn-small-default"
+          :aria-label="pFileJson.name_human"
+          @click="popupOpen"
+        >
+          {{ $t("i_fullscreen") }}
+        </button>
       </span>
       <router-link
         v-if="pFileJson.source_path"
@@ -234,18 +234,7 @@ export default {
 
 <style scoped lang="css">
 .icon { position: relative; }
-.gallery-open {
-  position: absolute;
-  top: 0;
-  right: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #000c;
-  color: white;
-  width: 2rem;
-  height: 2rem;
-}
-.alina-file.audio .gallery-open { position: static; flex-shrink: 0; }
+
 .alina-file.audio .icon { display: flex; align-items: center; }
 .alina-file.audio audio { min-width: 0; }
 .alina-file.horizontal {
@@ -260,8 +249,8 @@ export default {
 
 .file-meta { display: flex; align-items: center; gap: 3mm; }
 .file-size { display: inline-block; }
-.file-copy-button { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
-.file-copy-button:hover { background: #444; }
+.alina-btn-small-default { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
+.alina-btn-small-default:hover { background: #444; }
 .file-source-link { display: block; color: #8fc7ff; font-size: .85rem; }
 
 .alina-file.horizontal.audio,
@@ -321,7 +310,7 @@ export default {
 }
 
 .horizontal .file-type-icon {
-  font-size: min(40vh, 400px);
+  font-size: min(20vh, 200px);
 }
 
 .thumbnail .file-type-icon-pdf {
