@@ -1,4 +1,6 @@
-export const VIDEO_PREVIEW_TIME_SECONDS = 0.1;
+import {
+  videoPreviewUrl,
+} from "@/Utils/UtilsVideo";
 
 const videoMimeTypes = {
   mp4:   "video/mp4",
@@ -47,18 +49,12 @@ function escapeHtmlAttribute(value)
     .replaceAll(">", "&gt;");
 }
 
-function previewUrl(url)
-{
-  const urlWithoutFragment = url.split("#", 1)[0];
-  return `${urlWithoutFragment}#t=${VIDEO_PREVIEW_TIME_SECONDS}`;
-}
-
 export const videoEmbedProvider = {
   name: "allVideo",
   url:  [videoUrlPattern],
   html: (match) =>
   {
-    const sourceUrl = escapeHtmlAttribute(previewUrl(match[0]));
+    const sourceUrl = escapeHtmlAttribute(videoPreviewUrl(match[0]));
     const extension = match[1].toLowerCase();
     const mimeType  = videoMimeTypes[extension];
 

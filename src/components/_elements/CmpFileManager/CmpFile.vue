@@ -8,9 +8,10 @@
       <video
         v-if="UtilsFS.typeVideo === pFileJson.fType"
         ref="player"
-        :src="fileUrl"
+        :src="videoPreviewUrl(fileUrl)"
         controls
         preload="metadata"
+        playsinline
         :title="pFileJson.name_human"
       ></video>
 
@@ -127,9 +128,10 @@
 </template>
 
 <script>
-import UtilsFS  from "@/Utils/UtilsFS";
-import PopupObj from "@/services/PopupObj";
-import CmpInput from "@/components/_elements/CmpInput.vue";
+import UtilsFS           from "@/Utils/UtilsFS";
+import {videoPreviewUrl} from "@/Utils/UtilsVideo";
+import PopupObj          from "@/services/PopupObj";
+import CmpInput          from "@/components/_elements/CmpInput.vue";
 
 export default {
   name: "AlinAFile",
@@ -234,6 +236,8 @@ export default {
   },
 
   methods: {
+    videoPreviewUrl,
+
     flagShowDownLoad(fType)
     {
       return (
