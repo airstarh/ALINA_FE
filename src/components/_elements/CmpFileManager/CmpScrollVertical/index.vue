@@ -3,16 +3,27 @@
     class="vertical-file-list"
   >
     <div
-      v-for="(row, index) in pJson"
-      :key="row.id ?? index"
+      class="vertical-file-filter"
+    >
+      <aInput
+        v-model="fileNameFilter"
+        modeEdit
+        componentDisplay="block"
+        :placeholder="$t('Search files')"
+      />
+    </div>
+
+    <div
+      v-for="fileEntry in filteredFiles"
+      :key="fileEntry.row.id ?? fileEntry.index"
       class="vertical-file-item"
-      @click="onFileClick($event, pJson, index)"
+      @click="onFileClick($event, pJson, fileEntry.index)"
     >
       <div
         class="vertical-file-preview"
       >
         <AlinAFile
-          :p-file-json="row"
+          :p-file-json="fileEntry.row"
           :files="pJson"
           display-mode="vertical"
           :show-caption="false"
@@ -23,13 +34,13 @@
         class="vertical-file-details"
       >
         <aInput
-          v-model="row.name_human"
+          v-model="fileEntry.row.name_human"
           :maxLength="200"
-          :modeEdit="modeEdit && isCurrentUserAllowedEdit(row)"
+          :modeEdit="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
           componentDisplay="block"
-          :href="modeEdit && isCurrentUserAllowedEdit(row) ? null : fileUrl(row)"
+          :href="modeEdit && isCurrentUserAllowedEdit(fileEntry.row) ? null : fileUrl(fileEntry.row)"
           target="_blank"
-          :download="flagShowDownload(row.fType) ? row.name_human : null"
+          :download="flagShowDownload(fileEntry.row.fType) ? fileEntry.row.name_human : null"
           :placeholder="$t('File Name')"
         />
 
@@ -37,51 +48,51 @@
           class="file-meta"
         >
           <button
-            v-if="isCurrentUserAllowedEdit(row)"
+            v-if="isCurrentUserAllowedEdit(fileEntry.row)"
             type="button"
             class="file-delete-button"
             :title="$t('Delete')"
             :aria-label="$t('Delete')"
-            @click="$emit('onDelete', row, index)"
+            @click="$emit('onDelete', fileEntry.row, fileEntry.index)"
           >
             {{ $t("i_delete") }}
           </button>
           <small
-            v-if="formattedFileSize(row.size)"
+            v-if="formattedFileSize(fileEntry.row.size)"
             class="file-size"
           >
-            {{ formattedFileSize(row.size) }}
+            {{ formattedFileSize(fileEntry.row.size) }}
           </small>
           <button
             type="button"
             class="file-copy-button"
             :title="$t('Copy URL')"
             :aria-label="$t('Copy URL')"
-            @click="copyFileUrl(row)"
+            @click="copyFileUrl(fileEntry.row)"
           >
-            {{ $t(copiedFileId === row.id ? 'i_ok' : 'i_copy') }}
+            {{ $t(copiedFileId === fileEntry.row.id ? 'i_ok' : 'i_copy') }}
           </button>
         </div>
         <router-link
-          v-if="row.source_path"
-          :to="row.source_path"
+          v-if="fileEntry.row.source_path"
+          :to="fileEntry.row.source_path"
           class="file-source-link"
         >
-          {{ sourceLabel(row) }}
+          {{ sourceLabel(fileEntry.row) }}
         </router-link>
         <span
-          v-else-if="row.source_type"
+          v-else-if="fileEntry.row.source_type"
           class="file-source-link"
-        >{{ sourceLabel(row) }}</span>
+        >{{ sourceLabel(fileEntry.row) }}</span>
 
         <template
-          v-if="modeEdit && isCurrentUserAllowedEdit(row)"
+          v-if="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
         >
           <div
             class="file-order-controls"
           >
             <aInput
-              v-model="row.order"
+              v-model="fileEntry.row.order"
               type="number"
               :modeEdit="true"
               :disabled="true"
@@ -93,8 +104,8 @@
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
-              :disabled="index === 0"
-              @click="$emit('onMove', index, -1)"
+              :disabled="fileEntry.index === 0"
+              @click="$emit('onMove', fileEntry.index, -1)"
             >
               {{ $t("i_up") }}
             </b-button>
@@ -102,8 +113,8 @@
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
-              :disabled="index === pJson.length - 1"
-              @click="$emit('onMove', index, 1)"
+              :disabled="fileEntry.index === pJson.length - 1"
+              @click="$emit('onMove', fileEntry.index, 1)"
             >
               {{ $t("i_down") }}
             </b-button>
@@ -111,8 +122,8 @@
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
-              :disabled="index === 0"
-              @click="$emit('onMoveTo', index, 0)"
+              :disabled="fileEntry.index === 0"
+              @click="$emit('onMoveTo', fileEntry.index, 0)"
             >
               {{ $t("i_first") }}
             </b-button>
@@ -120,8 +131,8 @@
               v-if="smartOrdering"
               size="sm"
               class="btn btn-a"
-              :disabled="index === pJson.length - 1"
-              @click="$emit('onMoveTo', index, pJson.length - 1)"
+              :disabled="fileEntry.index === pJson.length - 1"
+              @click="$emit('onMoveTo', fileEntry.index, pJson.length - 1)"
             >
               {{ $t("i_last") }}
             </b-button>
@@ -178,10 +189,24 @@ export default {
   data()
   {
     return {
-      CurrentUser:  CurrentUser.obj(),
-      copiedFileId: null,
-      copyTimer:    null,
+      CurrentUser:    CurrentUser.obj(),
+      copiedFileId:   null,
+      copyTimer:      null,
+      fileNameFilter: "",
     };
+  },
+
+  computed: {
+    filteredFiles()
+    {
+      const filter = this.fileNameFilter.trim().toLocaleLowerCase();
+
+      return this.pJson
+        .map((row, index) => ({row, index}))
+        .filter(({row}) => !filter || String(row.name_human ?? "")
+          .toLocaleLowerCase()
+          .includes(filter));
+    },
   },
 
   mounted()
@@ -293,6 +318,15 @@ export default {
   padding: 8mm 1mm 8mm 1mm;
   border-radius: 30px;
   background-color: #111;
+}
+
+.vertical-file-filter {
+  width: 100%;
+}
+
+.vertical-file-filter :deep(.aInput) {
+  width: 100%;
+  max-width: 100%;
 }
 
 .vertical-file-preview {
