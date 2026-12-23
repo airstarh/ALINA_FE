@@ -41,6 +41,7 @@
         :download="
           flagShowDownLoad(pFileJson.fType) ? pFileJson.name_human : null
         "
+        @click="onThumbnailClick"
       >
         <span
           class="file-type-icon"
@@ -255,6 +256,17 @@ export default {
       this.$refs.player?.pause();
       const index = this.files.indexOf(this.pFileJson);
       PopupObj.openGallery(index < 0 ? [this.pFileJson] : this.files, Math.max(0, index));
+    },
+
+    onThumbnailClick(event)
+    {
+      if (this.pFileJson.fType !== UtilsFS.typePdf)
+      {
+        return;
+      }
+
+      event.preventDefault();
+      this.popupOpen();
     },
 
     async copyFileUrl()
