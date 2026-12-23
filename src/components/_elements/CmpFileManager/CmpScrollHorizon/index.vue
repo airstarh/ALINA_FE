@@ -21,62 +21,14 @@
             v-if="isCurrentUserAllowedEdit(fileEntry.row)"
             class="mt-2"
           >
-            <aInput
-              v-model="fileEntry.row.name_human"
-              :maxLength="200"
-              :modeEdit="modeEdit"
-              componentDisplay="block"
-              :placeholder="$t('File Name')"
+            <CmpFileOrderControls
+              :file-order="fileEntry.row.order"
+              :file-index="fileEntry.index"
+              :file-count="pJson.length"
+              :smart-ordering="smartOrdering"
+              @on-move="$emit('onMove', $event.index, $event.offset)"
+              @on-move-to="$emit('onMoveTo', $event.index, $event.targetIndex)"
             />
-            <div
-              class="file-order-controls"
-            >
-              <aInput
-                v-model="fileEntry.row.order"
-                type="number"
-                :modeEdit="modeEdit"
-                :disabled="true"
-                inputWidth="8ch"
-                :placeholder="$t('File Order')"
-                componentDisplay="block"
-              />
-              <b-button
-                v-if="smartOrdering"
-                size="sm"
-                class="btn btn-a"
-                :disabled="fileEntry.index === 0"
-                @click="$emit('onMove', fileEntry.index, -1)"
-              >
-                {{ $t("i_up") }}
-              </b-button>
-              <b-button
-                v-if="smartOrdering"
-                size="sm"
-                class="btn btn-a"
-                :disabled="fileEntry.index === pJson.length - 1"
-                @click="$emit('onMove', fileEntry.index, 1)"
-              >
-                {{ $t("i_down") }}
-              </b-button>
-              <b-button
-                v-if="smartOrdering"
-                size="sm"
-                class="btn btn-a"
-                :disabled="fileEntry.index === 0"
-                @click="$emit('onMoveTo', fileEntry.index, 0)"
-              >
-                {{ $t("i_first") }}
-              </b-button>
-              <b-button
-                v-if="smartOrdering"
-                size="sm"
-                class="btn btn-a"
-                :disabled="fileEntry.index === pJson.length - 1"
-                @click="$emit('onMoveTo', fileEntry.index, pJson.length - 1)"
-              >
-                {{ $t("i_last") }}
-              </b-button>
-            </div>
             <!-- Individual save is intentionally disabled: files are saved by the top bulk-save button.
             <div class="d-flex mt-3 mb-3" style="gap:5mm;">
               <b-button
@@ -92,57 +44,41 @@
         <AlinAFile
           :p-file-json="fileEntry.row"
           :files="pJson"
-        >
-          <template
-            v-if="isCurrentUserAllowedEdit(fileEntry.row)"
-            #meta-actions
-          >
-            <button
-              type="button"
-              class="file-delete-button"
-              :title="$t('Delete')"
-              :aria-label="$t('Delete')"
-              @click="$emit('onDelete', fileEntry.row, fileEntry.index)"
-            >
-              {{ $t("i_delete") }}
-            </button>
-          </template>
-        </AlinAFile>
+          :mode-edit="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
+          :show-delete="isCurrentUserAllowedEdit(fileEntry.row)"
+          :file-index="fileEntry.index"
+          @on-delete="$emit('onDelete', $event.file, $event.index)"
+        />
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import CurrentUser             from "@/services/CurrentUser";
 import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
-import aInput                  from "@/components/_elements/CmpInput.vue";
 import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
+import CmpFileOrderControls    from "@/components/_elements/CmpFileManager/CmpFileOrderControls.vue";
 import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
+import {canEditFile}           from "@/components/_elements/CmpFileManager/filePermissions";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
   name:       "CmpScrollHorizon",
   components: {
     AlinAFile,
-    aInput,
     CmpFileFilter,
+    CmpFileOrderControls,
   },
 
   props: {
     pJson: {
-      default: [],
-    },
-
-    showOnly: {
-      default()
-      {
-        return [];
-      },
+      type:    Array,
+      default: () => [],
     },
 
     modeEdit: {
+      type:    Boolean,
       default: false,
     },
 
@@ -151,9 +87,6 @@ export default {
       default: true,
     },
 
-    modeHideHeaders: {
-      default: true,
-    },
   },
 
   emits: ["onDelete", "onChange", "onMove", "onMoveTo"],
@@ -161,10 +94,6 @@ export default {
   data()
   {
     return {
-      dJson:          [],
-      arrHeaders:     [],
-      arrData:        [],
-      CurrentUser:    CurrentUser.obj(),
       fileNameFilter: "",
     };
   },
@@ -176,16 +105,6 @@ export default {
     },
   },
 
-  created()
-  {
-    this.defineHeaders();
-  },
-
-  beforeUpdate()
-  {
-    this.defineHeaders();
-  },
-
   updated()
   {
     AlinaPageGlobalAnalyzer.AlinaAudioPlayer.addAudioEventHandlers();
@@ -193,35 +112,7 @@ export default {
 
   methods: {
     onFileClick,
-    defineHeaders()
-    {
-      if (this.showOnly.length > 0)
-      {
-        this.arrHeaders = this.showOnly;
-      }
-      else
-      {
-        this.arrHeaders = Object.keys(
-          Array.isArray(this.pJson) && this.pJson.length > 0
-            ? this.pJson[this.pJson.length - 1]
-            : []
-        );
-      }
-    },
-
-    isCurrentUserAllowedEdit(obj)
-    {
-      const isOwner = CurrentUser.obj().owns(obj.owner_id);
-      return (
-        isOwner || this.CurrentUser.isAdmin() || this.CurrentUser.isModerator()
-      );
-    },
-
-    isHeaderAsHtml(header)
-    {
-      const arrHtmlHeaders = ["url", "img", "icon", "link"];
-      return arrHtmlHeaders.includes(header);
-    },
+    isCurrentUserAllowedEdit: canEditFile,
   },
 };
 </script>
@@ -245,22 +136,4 @@ export default {
   }
 }
 
-.file-order-controls {
-  display: flex;
-  align-items: center;
-  gap: 3mm;
-}
-
-.file-delete-button {
-  min-width: 2rem;
-  padding: 0 .35rem;
-  border: 1px solid #777;
-  border-radius: .25rem;
-  color: inherit;
-  background: transparent;
-}
-
-.file-delete-button:hover {
-  background: #444;
-}
 </style>

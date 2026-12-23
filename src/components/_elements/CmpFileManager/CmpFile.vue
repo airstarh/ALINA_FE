@@ -53,7 +53,16 @@
       v-if="showCaption"
       class="text wrap-extreme"
     >
+      <CmpInput
+        v-if="modeEdit"
+        v-model="pFileJson.name_human"
+        :maxLength="200"
+        modeEdit
+        componentDisplay="block"
+        :placeholder="$t('File Name')"
+      />
       <a
+        v-else
         :href="fileUrl"
         :title="pFileJson.name_human"
         target="_blank"
@@ -69,6 +78,16 @@
         <slot
           name="meta-actions"
         />
+        <button
+          v-if="showDelete"
+          type="button"
+          class="file-delete-button"
+          :title="$t('Delete')"
+          :aria-label="$t('Delete')"
+          @click="$emit('onDelete', {file: pFileJson, index: fileIndex})"
+        >
+          {{ $t("i_delete") }}
+        </button>
         <small
           v-if="fileSize"
           class="file-size"
@@ -110,9 +129,14 @@
 <script>
 import UtilsFS  from "@/Utils/UtilsFS";
 import PopupObj from "@/services/PopupObj";
+import CmpInput from "@/components/_elements/CmpInput.vue";
 
 export default {
   name: "AlinAFile",
+
+  components: {
+    CmpInput,
+  },
 
   props: {
     displayMode: {
@@ -124,6 +148,21 @@ export default {
     showCaption: {
       type:    Boolean,
       default: true,
+    },
+
+    modeEdit: {
+      type:    Boolean,
+      default: false,
+    },
+
+    showDelete: {
+      type:    Boolean,
+      default: false,
+    },
+
+    fileIndex: {
+      type:    Number,
+      default: -1,
     },
 
     files: {
@@ -140,7 +179,10 @@ export default {
         fType:      "generic",
       }),
     },
+
   },
+
+  emits: ["onDelete"],
 
   data()
   {
@@ -249,6 +291,8 @@ export default {
 
 .file-meta { display: flex; align-items: center; gap: 3mm; }
 .file-size { display: inline-block; }
+.file-delete-button { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
+.file-delete-button:hover { background: #444; }
 .alina-btn-small-default { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
 .alina-btn-small-default:hover { background: #444; }
 .file-source-link { display: block; color: #8fc7ff; font-size: .85rem; }
@@ -260,8 +304,8 @@ export default {
 
 .alina-file.vertical {
   box-sizing: border-box;
-  width: 17mm;
-  min-width: 17mm;
+  width: 100%;
+  min-width: 0;
   padding: 2px 2px;
   gap: 0;
   background-color: transparent;
@@ -294,6 +338,27 @@ export default {
   width: 100%;
   height: auto;
   border-radius: 30px;
+}
+
+.alina-file.vertical:not(.image):not(.video):not(.audio) {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+}
+
+.alina-file.vertical:not(.image):not(.video):not(.audio) .icon {
+  flex: 0 0 17mm;
+  width: 17mm;
+}
+
+.alina-file.vertical:not(.image):not(.video):not(.audio) .text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.alina-file :deep(.aInput input[type="text"]) {
+  color: inherit;
+  background-color: transparent;
 }
 
 .thumbnail {

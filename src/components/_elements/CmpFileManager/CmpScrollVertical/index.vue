@@ -20,122 +20,45 @@
           :files="pJson"
           display-mode="vertical"
           :show-caption="true"
+          :mode-edit="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
+          :show-delete="isCurrentUserAllowedEdit(fileEntry.row)"
+          :file-index="fileEntry.index"
+          @on-delete="$emit('onDelete', $event.file, $event.index)"
         />
       </div>
 
       <div
+        v-if="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
         class="vertical-file-details"
       >
-        <CmpInput
-          v-model="fileEntry.row.name_human"
-          :maxLength="200"
-          :modeEdit="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
-          componentDisplay="block"
-          :href="modeEdit && isCurrentUserAllowedEdit(fileEntry.row) ? null : fileUrl(fileEntry.row)"
-          target="_blank"
-          :download="flagShowDownload(fileEntry.row.fType) ? fileEntry.row.name_human : null"
-          :placeholder="$t('File Name')"
+        <CmpFileOrderControls
+          :file-order="fileEntry.row.order"
+          :file-index="fileEntry.index"
+          :file-count="pJson.length"
+          :smart-ordering="smartOrdering"
+          @on-move="$emit('onMove', $event.index, $event.offset)"
+          @on-move-to="$emit('onMoveTo', $event.index, $event.targetIndex)"
         />
-
-        <div
-          class="file-meta"
-        >
-        </div>
-        <router-link
-          v-if="fileEntry.row.source_path"
-          :to="fileEntry.row.source_path"
-          class="file-source-link"
-        >
-          {{ sourceLabel(fileEntry.row) }}
-        </router-link>
-        <span
-          v-else-if="fileEntry.row.source_type"
-          class="file-source-link"
-        >{{ sourceLabel(fileEntry.row) }}</span>
-
-        <template
-          v-if="modeEdit && isCurrentUserAllowedEdit(fileEntry.row)"
-        >
-          <div
-            class="file-order-controls"
-          >
-            <CmpInput
-              v-model="fileEntry.row.order"
-              type="number"
-              :modeEdit="true"
-              :disabled="true"
-              inputWidth="8ch"
-              :placeholder="$t('File Order')"
-              componentDisplay="block"
-            />
-            <b-button
-              v-if="smartOrdering"
-              size="sm"
-              class="btn btn-a"
-              :disabled="fileEntry.index === 0"
-              @click="$emit('onMove', fileEntry.index, -1)"
-            >
-              {{ $t("i_up") }}
-            </b-button>
-            <b-button
-              v-if="smartOrdering"
-              size="sm"
-              class="btn btn-a"
-              :disabled="fileEntry.index === pJson.length - 1"
-              @click="$emit('onMove', fileEntry.index, 1)"
-            >
-              {{ $t("i_down") }}
-            </b-button>
-            <b-button
-              v-if="smartOrdering"
-              size="sm"
-              class="btn btn-a"
-              :disabled="fileEntry.index === 0"
-              @click="$emit('onMoveTo', fileEntry.index, 0)"
-            >
-              {{ $t("i_first") }}
-            </b-button>
-            <b-button
-              v-if="smartOrdering"
-              size="sm"
-              class="btn btn-a"
-              :disabled="fileEntry.index === pJson.length - 1"
-              @click="$emit('onMoveTo', fileEntry.index, pJson.length - 1)"
-            >
-              {{ $t("i_last") }}
-            </b-button>
-          </div>
-
-          <!-- Individual save is intentionally disabled: files are saved by the top bulk-save button.
-          <div class="d-flex mt-2" style="gap: 5mm;">
-            <b-button
-              size="sm"
-              class="btn btn-a"
-              @click="$emit('onChange', row, index)">{{ $t("TXT_SUBMIT") }}</b-button>
-          </div>
-          -->
-        </template>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import CurrentUser             from "@/services/CurrentUser";
-import UtilsFS                 from "@/Utils/UtilsFS";
 import {onFileClick}           from "../fileClick";
 import AlinAFile               from "@/components/_elements/CmpFileManager/CmpFile.vue";
-import CmpInput                from "@/components/_elements/CmpInput.vue";
 import CmpFileFilter           from "@/components/_elements/CmpFileManager/CmpFileFilter.vue";
+import CmpFileOrderControls    from "@/components/_elements/CmpFileManager/CmpFileOrderControls.vue";
 import {filterFileEntries}     from "@/components/_elements/CmpFileManager/fileFilter";
+import {canEditFile}           from "@/components/_elements/CmpFileManager/filePermissions";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 
 export default {
   name:       "CmpScrollVertical",
   components: {
     AlinAFile,
-    CmpInput: CmpInput,
     CmpFileFilter,
+    CmpFileOrderControls,
   },
 
   props: {
@@ -160,9 +83,6 @@ export default {
   data()
   {
     return {
-      CurrentUser:    CurrentUser.obj(),
-      copiedFileId:   null,
-      copyTimer:      null,
       fileNameFilter: "",
     };
   },
@@ -184,82 +104,10 @@ export default {
     AlinaPageGlobalAnalyzer.AlinaAudioPlayer.addAudioEventHandlers();
   },
 
-  beforeUnmount()
-  {
-    clearTimeout(this.copyTimer);
-  },
-
   methods: {
     onFileClick,
-    isCurrentUserAllowedEdit(file)
-    {
-      return this.CurrentUser.owns(file.owner_id)
-        || this.CurrentUser.isAdmin()
-        || this.CurrentUser.isModerator();
-    },
+    isCurrentUserAllowedEdit: canEditFile,
 
-    fileUrl(file)
-    {
-      const path = file.url_path;
-
-      if (!path)
-      {
-        return "";
-      }
-
-      const baseUrl = window.location.origin;
-
-      try
-      {
-        return new URL(path, baseUrl).href;
-      }
-      catch
-      {
-        return path;
-      }
-    },
-
-    flagShowDownload(fType)
-    {
-      return ![
-        UtilsFS.typeImage,
-        UtilsFS.typePdf,
-        UtilsFS.typeAudio,
-        UtilsFS.typeVideo,
-        UtilsFS.typeText,
-        UtilsFS.typeWeb,
-      ].includes(fType);
-    },
-
-    formattedFileSize(size)
-    {
-      return UtilsFS.formatFileSize(size);
-    },
-
-    sourceLabel(file)
-    {
-      const labels = {tale: 'Tale', comment: 'Comment', user: 'Profile'};
-      const label  = this.$t(labels[file.source_type] || file.source_type);
-      return `${label} #${file.entity_id}`;
-    },
-
-    async copyFileUrl(file)
-    {
-      try
-      {
-        await navigator.clipboard.writeText(this.fileUrl(file));
-        this.copiedFileId = file.id;
-        clearTimeout(this.copyTimer);
-        this.copyTimer = setTimeout(() =>
-        {
-          this.copiedFileId = null;
-        }, 3000);
-      }
-      catch
-      {
-        this.copiedFileId = null;
-      }
-    },
   },
 };
 </script>
@@ -286,7 +134,8 @@ export default {
 }
 
 .vertical-file-preview {
-  flex: 0 0 auto;
+  flex: 1 1 100%;
+  min-width: 0;
 }
 
 .vertical-file-details {
@@ -299,39 +148,4 @@ export default {
   overflow-wrap: anywhere;
 }
 
-.vertical-file-details :deep(.aInput) {
-  flex: 0 0 auto;
-  width: 100%;
-  max-width: 100%;
-}
-
-.vertical-file-details :deep(.aInput.aInput-edit:not(.aInput-fixed-width)) {
-  flex: 0 0 auto;
-}
-
-.file-meta { display: flex; align-items: center; gap: .4rem; }
-.file-delete-button { width: 2rem; height: 2rem; min-width: 2rem; padding: 0; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
-.file-delete-button:hover { background: #444; }
-.file-copy-button { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
-.file-copy-button:hover { background: #444; }
-.file-source-link { color: #8fc7ff !important; font-size: .85rem; }
-
-.file-order-controls {
-  display: flex;
-  align-items: center;
-  gap: 3mm;
-}
-
-.file-order-controls :deep(.aInput) {
-  width: auto;
-}
-
-.vertical-file-details :deep(a),
-.vertical-file-details :deep(a:link),
-.vertical-file-details :deep(a:visited),
-.vertical-file-details :deep(a:hover),
-.vertical-file-details :deep(a:active) {
-  color: inherit;
-  text-decoration: none;
-}
 </style>

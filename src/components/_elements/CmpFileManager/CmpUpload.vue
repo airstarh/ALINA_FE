@@ -104,7 +104,6 @@
         <CmpScrollHorizon
           v-if="viewMode === 'horizontal'"
           :pJson="dArrFiles"
-          :showOnly="['url']"
           :modeEdit="dModeEdit"
           :smartOrdering="smartOrderingEnabled"
           @on-delete="onDelete"
