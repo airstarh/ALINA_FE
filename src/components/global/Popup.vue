@@ -59,6 +59,13 @@
             :title="PopupObj.item.title"
           ></audio>
           <iframe
+            v-else-if="UtilsFS.typePdf === PopupObj.item.type"
+            class="popup-subject pdf"
+            :src="PopupObj.item.url"
+            :title="PopupObj.item.title"
+            referrerpolicy="no-referrer"
+          ></iframe>
+          <iframe
             v-else-if="!gallery && UtilsFS.typeWeb === PopupObj.item.type"
             class="popup-subject web"
             :src="PopupObj.item.url"
@@ -333,6 +340,13 @@ export default {
     }
 
     .popup-subject.web {
+      width: 95vw;
+      height: 95vh;
+      border: 0;
+      background: #fff;
+    }
+
+    .popup-subject.pdf {
       width: 95vw;
       height: 95vh;
       border: 0;
