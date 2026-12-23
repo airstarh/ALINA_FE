@@ -347,7 +347,7 @@ export default {
     }
 
     .popup-subject.pdf {
-      width: 95vw;
+      width: 85vw;
       height: 95vh;
       border: 0;
       background: #fff;
