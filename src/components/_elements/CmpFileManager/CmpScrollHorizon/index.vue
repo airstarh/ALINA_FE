@@ -19,7 +19,7 @@
         >
           <div
             v-if="isCurrentUserAllowedEdit(fileEntry.row)"
-            class="mt-2"
+            class="file-order-row"
           >
             <CmpFileOrderControls
               :file-order="fileEntry.row.order"
@@ -128,12 +128,29 @@ export default {
   overflow-x: auto;
 
   & .scrolling-item {
-  touch-action: manipulation;
+    touch-action: manipulation;
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+    box-sizing: border-box;
+    overflow: hidden;
     min-width: min(90vw, 10cm);
     flex: 0 0 min(90vw, 10cm);
+    padding: 3mm;
+    background: #000;
     border: #777 solid 1px;
     border-radius: 10px;
+
+    & > :deep(.alina-file) {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
   }
+}
+
+.file-order-row {
+  flex: 0 0 auto;
 }
 
 </style>

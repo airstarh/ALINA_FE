@@ -297,6 +297,11 @@ export default {
 </script>
 
 <style scoped lang="css">
+.alina-file {
+  box-sizing: border-box;
+  padding: 3mm;
+}
+
 .icon { position: relative; }
 
 .alina-file.audio .icon { display: flex; align-items: center; }
@@ -309,6 +314,7 @@ export default {
 .text {
   display: flex;
   flex-direction: column;
+  gap: 3mm;
 }
 
 .file-meta { display: flex; align-items: center; gap: 3mm; }
@@ -320,11 +326,28 @@ export default {
   width: min(90vw, 10cm);
 }
 
+.alina-file.horizontal {
+  box-sizing: border-box;
+  padding: 3mm !important;
+}
+
+.alina-file.horizontal .icon {
+  box-sizing: border-box;
+  align-items: center;
+  padding: 3mm;
+}
+
+.alina-file.horizontal .icon img,
+.alina-file.horizontal .icon video,
+.alina-file.horizontal .icon .thumbnail {
+  object-position: center;
+}
+
 .alina-file.vertical {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 2px 2px;
+  padding: 3mm;
   gap: 0;
   background-color: transparent;
 }

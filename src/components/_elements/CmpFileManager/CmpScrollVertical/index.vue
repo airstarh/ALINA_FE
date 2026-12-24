@@ -128,7 +128,7 @@ export default {
   align-items: center;
   gap: 3mm;
   width: 100%;
-  padding: 8mm 1mm 8mm 1mm;
+  padding: 3mm;
   border-radius: 30px;
   background-color: #111;
 }
