@@ -88,7 +88,7 @@
           />
           <CmpInput
             v-model="inputValues.file"
-            label="File"
+            label="Custom file upload button"
             modeEdit
             type="file"
             accept="image/*"

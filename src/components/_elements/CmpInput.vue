@@ -52,10 +52,14 @@
             :accept="accept"
             :multiple="multiple"
             :disabled="disabled"
-            :class="{ 'displayNone': computedFlagDisplayNone }"
+            :class="[
+              { 'displayNone': computedFlagDisplayNone },
+              { 'btn btn-a': typeButton.includes(type) },
+            ]"
             :aria-label="placeholder"
             @input="onInput"
             @change="onChange"
+            @click="onClick"
           />
 
           <div
@@ -293,7 +297,7 @@ export default {
     },
   },
 
-  emits: ["change", "update:modelValue"],
+  emits: ["change", "click", "update:modelValue"],
   data()
   {
     return {
@@ -405,6 +409,11 @@ export default {
   },
 
   methods: {
+    onClick(event)
+    {
+      this.$emit("click", event);
+    },
+
     onInput(event)
     {
       if (this.typeText.includes(this.type))
