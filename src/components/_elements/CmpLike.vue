@@ -2,34 +2,40 @@
   <span
     class="tale-reactions text-nowrap"
   >
-    <button
+    <CmpInput
+      :modelValue="'+'"
+      modeEdit
       type="button"
-      class="a-shared-btn tale-reaction-button tale-reaction-positive"
+      fitContent
+      class="tale-reaction-button tale-reaction-positive"
       :class="{'is-active': dCurrentUserReaction === 1}"
-      :aria-pressed="dCurrentUserReaction === 1"
       @click="onReaction(1)"
-    >+</button>
-    <button
+    />
+    <CmpInput
+      :modelValue="dAmountLikes"
+      modeEdit
       type="button"
-      class="btn btn-lg a-shared-btn tale-reaction-count tale-reaction-positive"
+      fitContent
+      class="tale-reaction-count tale-reaction-positive"
       @click="ajaGetFeed"
-    >
-      {{ dAmountLikes }}
-    </button>
-    <button
+    />
+    <CmpInput
+      :modelValue="'−'"
+      modeEdit
       type="button"
-      class="a-shared-btn tale-reaction-button tale-reaction-negative"
+      fitContent
+      class="tale-reaction-button tale-reaction-negative"
       :class="{'is-active': dCurrentUserReaction === -1}"
-      :aria-pressed="dCurrentUserReaction === -1"
       @click="onReaction(-1)"
-    >−</button>
-    <button
+    />
+    <CmpInput
+      :modelValue="dAmountDislikes"
+      modeEdit
       type="button"
-      class="btn btn-lg a-shared-btn tale-reaction-count tale-reaction-negative"
+      fitContent
+      class="tale-reaction-count tale-reaction-negative"
       @click="ajaGetFeed"
-    >
-      {{ dAmountDislikes }}
-    </button>
+    />
 
     <b-modal
       :id="modalId"
@@ -114,12 +120,14 @@ import CurrentUser from "@/services/CurrentUser";
 import ConfigApi   from "@/configs/ConfigApi";
 import AjaxAlina   from "@/services/AjaxAlina";
 import Paginator   from "@/components/_elements/CmpPaginator.vue";
+import CmpInput    from "@/components/_elements/CmpInput.vue";
 import UtilsStr    from "@/Utils/UtilsStr.js";
 
 export default {
   name:       "Like",
   components: {
     Paginator,
+    CmpInput,
   },
 
   props: {
@@ -319,11 +327,14 @@ export default {
   border-radius: 0;
   color: #f4f4f4;
 }
-.tale-reactions > :first-child { border-radius: .375rem 0 0 .375rem; }
 .tale-reactions > :nth-child(3) { margin-left: 3mm; }
-.tale-reactions > :last-of-type { border-radius: 0 .375rem .375rem 0; }
-.tale-reaction-positive.is-active { color: #172117 !important; background-color: #9bd2a5 !important; }
-.tale-reaction-negative.is-active { color: #2b1111 !important; background-color: #e6a2a2 !important; }
+.tale-reactions > .tale-reaction-positive { border-radius: 0; }
+.tale-reactions > .tale-reaction-negative { border-radius: 0; }
+.tale-reactions > .tale-reaction-positive:first-of-type { border-radius: .375rem 0 0 .375rem; }
+.tale-reactions > .tale-reaction-count.tale-reaction-negative { border-radius: 0 .375rem .375rem 0; }
+.tale-reactions > :deep(.a-shared-btn) { width: 100%; min-width: 0; }
+.tale-reaction-positive.is-active :deep(.a-shared-btn) { color: #172117 !important; background-color: #9bd2a5 !important; }
+.tale-reaction-negative.is-active :deep(.a-shared-btn) { color: #2b1111 !important; background-color: #e6a2a2 !important; }
 .tale-reaction-table { width: 100%; table-layout: fixed; border-collapse: collapse; color: #f4f4f4; background: #333; }
 .tale-reaction-table th, .tale-reaction-table td { width: 50%; padding: .5rem; vertical-align: top; border: 1px solid #666; overflow-wrap: anywhere; }
 .tale-reaction-table th { color: #fff; background: #292929; text-align: center; font-size: 1.2rem; }
