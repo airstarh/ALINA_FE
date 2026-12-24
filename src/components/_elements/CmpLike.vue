@@ -4,7 +4,7 @@
   >
     <button
       type="button"
-      class="btn btn-lg tale-reaction-button tale-reaction-positive"
+      class="a-shared-btn tale-reaction-button tale-reaction-positive"
       :class="{'is-active': dCurrentUserReaction === 1}"
       :aria-pressed="dCurrentUserReaction === 1"
       @click="onReaction(1)"
@@ -18,7 +18,7 @@
     </button>
     <button
       type="button"
-      class="btn btn-lg tale-reaction-button tale-reaction-negative"
+      class="a-shared-btn tale-reaction-button tale-reaction-negative"
       :class="{'is-active': dCurrentUserReaction === -1}"
       :aria-pressed="dCurrentUserReaction === -1"
       @click="onReaction(-1)"
@@ -311,10 +311,17 @@ export default {
 </script>
 
 <style scoped>
-.tale-reactions { display: inline-flex; align-items: stretch; }
-.tale-reaction-button, .tale-reaction-count { min-width: 2.6rem; border-radius: 0; color: #f4f4f4; }
-.tale-reaction-button:first-child { border-radius: .375rem 0 0 .375rem; }
-.tale-reaction-count:last-of-type { border-radius: 0 .375rem .375rem 0; }
+.tale-reactions { display: inline-flex; align-items: center; gap: 0; }
+.tale-reaction-button, .tale-reaction-count {
+  width: 2.6rem;
+  min-width: 2.6rem;
+  margin: 0;
+  border-radius: 0;
+  color: #f4f4f4;
+}
+.tale-reactions > :first-child { border-radius: .375rem 0 0 .375rem; }
+.tale-reactions > :nth-child(3) { margin-left: 3mm; }
+.tale-reactions > :last-of-type { border-radius: 0 .375rem .375rem 0; }
 .tale-reaction-positive.is-active { color: #172117 !important; background-color: #9bd2a5 !important; }
 .tale-reaction-negative.is-active { color: #2b1111 !important; background-color: #e6a2a2 !important; }
 .tale-reaction-table { width: 100%; table-layout: fixed; border-collapse: collapse; color: #f4f4f4; background: #333; }
