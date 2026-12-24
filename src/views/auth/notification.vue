@@ -1,144 +1,116 @@
 <template>
   <div
-    class="container p-0"
+    class="notification-page"
   >
     <div
       v-if="feed.length == 0"
+      class="notification-empty"
     >
       List is empty
     </div>
     <div
       v-if="feed.length > 0"
-      class="row g-0 p-0"
+      class="notification-content"
     >
       <div
-        class="col mx-auto"
+        class="notification-pagination"
+      >
+        <Paginator
+          class="notification-paginator"
+          :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
+          :pageSize="parseInt(feedPagination.pageSize)"
+          :rowsTotal="parseInt(feedPagination.rowsTotal)"
+          :pagesTotal="parseInt(feedPagination.pagesTotal)"
+          :onClickPage="pageChange"
+        />
+      </div>
+
+      <div
+        class="notification-toolbar"
+      >
+        <CmpInput
+          :modelValue="$t('TXT_DELETE_ALL')"
+          modeEdit
+          type="button"
+          fitContent
+          class="a-shared-btn-danger"
+          @click="ajaDeleteAll"
+        />
+      </div>
+
+      <article
+        v-for="(item, index) in feed"
+        :key="item.id"
+        class="notification-item"
+        :class="{
+          'ishown': item.is_shown
+        }"
       >
         <div
-          class="mb-5 text-center"
+          class="notification-avatar"
         >
-          <Paginator
-            :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
-            :pageSize="parseInt(feedPagination.pageSize)"
-            :rowsTotal="parseInt(feedPagination.rowsTotal)"
-            :pagesTotal="parseInt(feedPagination.pagesTotal)"
-            :onClickPage="pageChange"
+          <CmpUserAvatar
+            :userId="item.from_id"
+            :userFirstName="item.from_firstname"
+            :userLastName="item.from_lastname"
+            :emblemUrl="item.from_emblem"
+            emblemWidth="50px"
           />
         </div>
-        <!-- ##################################################-->
-        <!-- region Feed -->
+
         <div
-          class="row g-0 mb-5"
+          class="notification-main"
         >
-          <div
-            class="col"
+          <router-link
+            v-if="item.link"
+            :to="txtUrl(item)"
+            class="a-shared-btn a-shared-btn-primary notification-target"
           >
-            <CmpInput
-              :modelValue="$t('TXT_DELETE_ALL')"
-              modeEdit
-              type="button"
-              fitContent
-              class="a-shared-btn-danger"
-              @click="ajaDeleteAll"
-            />
-          </div>
+            {{ $t(item.txt) }}
+          </router-link>
+          <span
+            v-else
+            class="a-shared-btn notification-target"
+          >
+            {{ item.txt }}
+          </span>
         </div>
 
         <div
-          v-for="(item, index) in feed"
-          :key="item.id"
-          class="row g-0 mb-3"
-          :class="{
-            'ishown': item.is_shown
-          }"
+          class="notification-meta"
         >
-          <!-- FROM EMBLEM LINK -->
-          <span
-            class="col-auto"
+          <time
+            class="notification-date"
           >
-            <a
-              :href="`/#/auth/profile/${item.from_id}`"
-            >
-              <img
-                v-if="item.from_emblem"
-                :src="item.from_emblem"
-                width="50px"
-                class="a-circle"
-              />
-              <img
-                v-if="!item.from_emblem"
-                src="@/assets/anarki.png"
-                width="50px"
-                class="a-circle"
-              />
-            </a>
-          </span>
-
-          <!-- TARGET -->
-          <span
-            class="col ps-1"
-          >
-            <span
-              class="backend-text"
-            >
-              <router-link
-                v-if="item.link"
-                :to="txtUrl(item)"
-                class="btn btn-primary"
-              >
-                {{ $t(item.txt) }}
-              </router-link>
-              <span
-                v-else
-                class="a-shared-btn"
-              >
-                {{ item.txt }}
-              </span>
-            </span>
-
-            <br />
-
-            <!-- FROM NAME LINK -->
-            <a
-              :href="`/#/auth/profile/${item.from_id}`"
-            >
-              <span><b>{{ item.from_firstname }} {{ item.from_lastname }}</b></span>
-            </a>
-            <br />
-            <span>
-              <i>{{ UtilsDate.fromUnixToDateTime(item.created_at) }}</i>
-            </span>
-          </span>
-
-          <!-- MANAGE BUTTONS -->
-          <span
-            class="col-auto"
+            {{ UtilsDate.fromUnixToDateTime(item.created_at) }}
+          </time>
+          <div
+            class="notification-actions"
           >
             <CmpInput
               :modelValue="$t('i_delete')"
               modeEdit
               type="button"
               fitContent
-              class="a-shared-btn-danger"
+              class="a-shared-btn-danger a-shared-btn-icon"
+              :aria-label="$t('i_delete')"
               @click="ajaDeleteItem(item.id, index)"
             />
-          </span>
-          <hr />
+          </div>
         </div>
-        <!-- endregion Feed -->
-        <!--##################################################-->
+      </article>
 
-        <div
-          class="mt-5 text-center"
-        >
-          <Paginator
-            :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
-            :pageSize="parseInt(feedPagination.pageSize)"
-            :rowsTotal="parseInt(feedPagination.rowsTotal)"
-            :pagesTotal="parseInt(feedPagination.pagesTotal)"
-            :onClickPage="pageChange"
-          />
-        </div>
+      <div
+        class="notification-pagination notification-pagination-bottom"
+      >
+        <Paginator
+          class="notification-paginator"
+          :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
+          :pageSize="parseInt(feedPagination.pageSize)"
+          :rowsTotal="parseInt(feedPagination.rowsTotal)"
+          :pagesTotal="parseInt(feedPagination.pagesTotal)"
+          :onClickPage="pageChange"
+        />
       </div>
     </div>
   </div>
@@ -147,19 +119,21 @@
 <!--##################################################-->
 <!--##################################################-->
 <script>
-import ConfigApi   from "@/configs/ConfigApi";
-import AjaxAlina   from "@/services/AjaxAlina";
-import CurrentUser from "@/services/CurrentUser";
-import Paginator   from "@/components/_elements/CmpPaginator.vue";
-import CmpInput    from "@/components/_elements/CmpInput.vue";
-import UtilsArray  from "@/Utils/UtilsArray";
-import UtilsDate   from "../../Utils/UtilsDate";
+import ConfigApi     from "@/configs/ConfigApi";
+import AjaxAlina     from "@/services/AjaxAlina";
+import CurrentUser   from "@/services/CurrentUser";
+import Paginator     from "@/components/_elements/CmpPaginator.vue";
+import CmpInput      from "@/components/_elements/CmpInput.vue";
+import CmpUserAvatar from "@/components/_elements/CmpUserAvatar.vue";
+import UtilsArray    from "@/Utils/UtilsArray";
+import UtilsDate     from "../../Utils/UtilsDate";
 //#####
 export default {
   name:       "Notification",
   components: {
     Paginator,
     CmpInput,
+    CmpUserAvatar,
   },
 
   props: {
@@ -343,8 +317,110 @@ export default {
 </script>
 <!--##################################################-->
 <style>
+.notification-page {
+  width: min(96vw, 1200px);
+  margin: 3mm auto;
+}
+
+.notification-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.notification-empty {
+  padding: 10mm 3mm;
+  text-align: center;
+}
+
+.notification-pagination {
+  display: flex;
+  width: 100%;
+  justify-content: stretch;
+}
+
+.notification-pagination :deep(.notification-paginator),
+.notification-pagination :deep(.alina-paginator) {
+  width: 100%;
+  max-width: none;
+}
+
+.notification-pagination-bottom {
+  margin-top: 3mm;
+}
+
+.notification-toolbar {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.notification-item {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 3mm;
+  min-width: 0;
+  padding: 3mm;
+  border: 1px solid #666;
+  border-radius: 20px;
+  background: #222 !important;
+}
+
+.notification-avatar {
+  min-width: 0;
+}
+
+.notification-avatar :deep(.UserAvatar) {
+  width: max-content;
+}
+
+.notification-avatar :deep(.UserAvatar > .row) {
+  display: block;
+}
+
+.notification-avatar :deep(.UserAvatar .col) {
+  width: auto;
+}
+
+.notification-avatar :deep(.alina-user-avatar-wrapper) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 !important;
+}
+
+.notification-main {
+  min-width: 0;
+}
+
+.notification-meta {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3mm;
+  min-width: 0;
+}
+
+.notification-target {
+  display: inline-flex;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.notification-date {
+  white-space: nowrap;
+  color: #c8c8c8;
+  font-style: italic;
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+}
+
 .ishown {
   color: gray;
-  opacity: 0.5;
 }
 </style>
