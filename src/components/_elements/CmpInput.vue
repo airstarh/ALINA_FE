@@ -5,6 +5,7 @@
       'a-shared-form-unit-edit': modeEdit,
       'a-shared-form-unit-fixed-width': inputWidth,
       'a-shared-form-unit-fit-content': fitContent,
+      'a-shared-form-unit-block': componentDisplay === 'block' && !typeButton.includes(type),
     }"
     :style="{ display: componentDisplay }"
   >
@@ -53,6 +54,7 @@
             :accept="accept"
             :multiple="multiple"
             :disabled="disabled"
+            :readonly="readonly"
             :class="[
               'a-shared-form-interactive',
               { 'displayNone': computedFlagDisplayNone },
@@ -137,7 +139,7 @@
 </template>
 <script>
 export default {
-  name:  "AInput",
+  name:  "CmpInput",
   props: {
     // Common
     value: {
@@ -207,6 +209,11 @@ export default {
     disabled: {
       type:    Boolean,
       default: null,
+    },
+
+    readonly: {
+      type:    Boolean,
+      default: false,
     },
 
     accept: {
@@ -415,6 +422,11 @@ export default {
         style["flex"]  = "none";
         style["width"] = this.inputWidth;
       }
+      else if (this.componentDisplay === "block" && !this.typeButton.includes(this.type))
+      {
+        style["flex"]  = "none";
+        style["width"] = "100%";
+      }
 
       return style;
     },
@@ -503,15 +515,29 @@ export default {
     width: max-content;
   }
 
+  &.a-shared-form-unit-edit.a-shared-form-unit-block {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
   & label.a-flex {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-start;
     gap: 2px;
+    width: 100%;
 
-    & .a-item {
-      flex: 1 1 0;
+    & .a-shared-form-interactive-wrapper {
+      display: flex;
+      flex: 1 1 auto;
+      width: 0;
+      min-width: 0;
+    }
+
+    & .a-shared-form-caption {
+      flex: 0 0 auto;
       min-width: 0;
       word-break: normal;
       word-wrap: break-word;
@@ -519,14 +545,7 @@ export default {
       white-space: pre-wrap;
     }
 
-    & .a-item:first-child {
-      flex: 0 1 auto;
-    }
-
-    & .a-item:last-child {
-      flex: 1 1 0;
-      min-width: 0;
-    }
+    & .a-shared-form-caption:first-child { flex: 0 0 auto; }
   }
 
   & label.a-flex-label-above {
@@ -534,7 +553,8 @@ export default {
     align-items: stretch;
   }
 
-  & label.a-flex-label-above .a-item {
+  & label.a-flex-label-above .a-shared-form-interactive-wrapper,
+  & label.a-flex-label-above .a-shared-form-caption {
     flex: 0 1 auto;
     width: 100%;
   }

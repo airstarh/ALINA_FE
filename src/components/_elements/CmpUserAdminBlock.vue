@@ -34,6 +34,29 @@
           class="user-admin-form"
           @submit.prevent="save"
         >
+          <div
+            class="user-admin-machine"
+          >
+            <CmpInput
+              :modelValue="String(form.id)"
+              type="text"
+              :modeEdit="true"
+              :disabled="true"
+              :label="$t('ID')"
+              :labelAbove="true"
+              componentDisplay="block"
+            />
+            <CmpInput
+              :modelValue="String(form.created_at || '')"
+              type="text"
+              :modeEdit="true"
+              :readonly="true"
+              :label="$t('Created')"
+              :labelAbove="true"
+              componentDisplay="block"
+            />
+          </div>
+
           <CmpSelect
             v-model="form.role_ids"
             :options="translatedRoles"
@@ -53,10 +76,19 @@
             class="user-admin-grid"
           >
             <CmpInput
-              :modelValue="String(form.id)"
+              v-model="form.firstname"
               type="text"
-              :modeEdit="false"
-              :label="$t('ID')"
+              :modeEdit="true"
+              :label="$t('First name')"
+              :labelAbove="true"
+              componentDisplay="block"
+            />
+            <CmpInput
+              v-model="form.lastname"
+              type="text"
+              :modeEdit="true"
+              :label="$t('Last name')"
+              :labelAbove="true"
               componentDisplay="block"
             />
             <CmpInput
@@ -64,6 +96,7 @@
               type="email"
               :modeEdit="true"
               :label="$t('Email')"
+              :labelAbove="true"
               componentDisplay="block"
             />
             <CmpInput
@@ -72,20 +105,7 @@
               :modeEdit="true"
               :label="$t('TXT_PASSWORD')"
               :placeholder="$t('Leave empty to keep the current password')"
-              componentDisplay="block"
-            />
-            <CmpInput
-              v-model="form.firstname"
-              type="text"
-              :modeEdit="true"
-              :label="$t('First name')"
-              componentDisplay="block"
-            />
-            <CmpInput
-              v-model="form.lastname"
-              type="text"
-              :modeEdit="true"
-              :label="$t('Last name')"
+              :labelAbove="true"
               componentDisplay="block"
             />
             <CmpInput
@@ -93,14 +113,8 @@
               type="text"
               :modeEdit="true"
               :label="$t('Language')"
+              :labelAbove="true"
               componentDisplay="block"
-            />
-            <AlinaDatePicker
-              v-model="form.created_at"
-              :label="$t('Created')"
-              :idq="`admin-created-${userId}`"
-              format="dateTime"
-              :modeEdit="false"
             />
           </div>
 
@@ -147,21 +161,22 @@
           <div
             class="user-admin-actions"
           >
-            <button
+            <CmpInput
+              :modelValue="$t(deleting ? 'i_loading' : 'i_delete')"
+              modeEdit
               type="button"
-              class="btn btn-danger"
+              fitContent
               :disabled="saving || deleting"
               @click="deleteUser"
-            >
-              {{ $t(deleting ? 'i_loading' : 'i_delete') }}
-            </button>
-            <button
-              type="submit"
-              class="btn a-shared-btn"
+            />
+            <CmpInput
+              :modelValue="$t(saving ? 'i_loading' : 'Save')"
+              modeEdit
+              type="button"
+              fitContent
               :disabled="saving || deleting"
-            >
-              {{ $t(saving ? 'i_loading' : 'Save') }}
-            </button>
+              @click="save"
+            />
             <span
               v-if="saved"
               class="user-admin-saved"
@@ -357,6 +372,7 @@ export default {
 .user-admin-toggle { width: 100%; padding: .65rem 1rem; }
 .user-admin-panel { margin-top: .5rem; padding: 1rem; border: 1px solid #666; border-radius: .75rem; background: #242424; }
 .user-admin-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.user-admin-machine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .user-admin-roles { width: 100%; }
 .user-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .user-admin-grid :deep(.a-shared-form-unit), .user-admin-grid :deep(label) { width: 100%; }

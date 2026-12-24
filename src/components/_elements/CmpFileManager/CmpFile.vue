@@ -332,7 +332,7 @@ export default {
 .alina-file.vertical.audio,
 .alina-file.vertical.video,
 .alina-file.vertical.image {
-  width: min(98vw, 150mm);
+  width: 100%;
 }
 
 .alina-file.vertical .icon {
@@ -372,6 +372,10 @@ export default {
 .alina-file.vertical:not(.image):not(.video):not(.audio) .text {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+.alina-file.vertical .text {
+  width: 100%;
 }
 
 .alina-file :deep(.a-shared-form-unit input[type="text"]) {

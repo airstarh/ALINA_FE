@@ -125,7 +125,7 @@ import AlinaPageGlobalAnalyzer                                   from "@/service
 import { normalizeOptions, filterOptionTree, flattenOptionTree } from "./aSelectOptions.js";
 
 export default {
-  name:  "ASelect",
+  name:  "CmpSelect",
   props: {
     modelValue: { default: null }, options: { type: Array, default: () => [] }, modeEdit: { type: Boolean, default: false },
 

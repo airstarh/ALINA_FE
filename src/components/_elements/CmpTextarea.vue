@@ -197,6 +197,8 @@ textarea,
 textarea {
   display: block;
   box-sizing: border-box;
+  height: auto;
+  min-height: 3lh;
   border: 0.5px solid #666;
   border-radius: 8px;
   padding: 2px 2mm;

@@ -24,6 +24,11 @@
   line-height: normal;
 }
 
+textarea.a-shared-form-interactive {
+  height: auto;
+  min-height: 3lh;
+}
+
 .a-shared-form-actions {
   display: flex;
   flex-flow: row wrap;
