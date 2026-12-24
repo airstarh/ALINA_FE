@@ -4,40 +4,44 @@
     class="row g-0 BtnEditSaveCancelDelete"
   >
     <!--Edit-->
-    <button
+    <CmpInput
       v-if="!modeEdit"
-      class="col btn btn-a"
+      class="col"
+      :modelValue="$t('i_edit')"
+      modeEdit
+      type="button"
       @click="onEdit"
-    >
-      {{ $t("i_edit") }}
-    </button>
+    />
 
     <!--Save-->
-    <button
+    <CmpInput
       v-if="modeEdit"
-      class="col btn btn-a"
+      class="col"
+      :modelValue="$t('i_ok')"
+      modeEdit
+      type="button"
       @click="onSave"
-    >
-      {{ $t("i_ok") }}
-    </button>
+    />
 
     <!--Cancel-->
-    <button
+    <CmpInput
       v-if="modeEdit"
-      class="col btn btn-a"
+      class="col"
+      :modelValue="$t('i_undo')"
+      modeEdit
+      type="button"
       @click="onCancel"
-    >
-      {{ $t("i_undo") }}
-    </button>
+    />
 
     <!--Delete-->
-    <button
+    <CmpInput
       v-if="modeEdit"
-      class="col btn btn-a"
+      class="col"
+      :modelValue="$t('i_delete')"
+      modeEdit
+      type="button"
       @click="onDelete"
-    >
-      {{ $t("i_delete") }}
-    </button>
+    />
   </div>
 </template>
 
@@ -45,9 +49,14 @@
 import CurrentUser             from "@/services/CurrentUser";
 import ConfigApi               from "@/configs/ConfigApi";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
+import CmpInput                from "@/components/_elements/CmpInput.vue";
 
 export default {
-  name:  "BtnEditSaveCancelDelete",
+  name:       "BtnEditSaveCancelDelete",
+  components: {
+    CmpInput,
+  },
+
   props: {
     subject: {
       type:    Object,
@@ -108,11 +117,8 @@ export default {
   &.row {
     gap: 2px;
   }
-  & button {
-    min-height: 2ch;
+  & > .aInput {
     min-width: 4ch;
-    padding: 3px;
-    
   }
 }
 </style>

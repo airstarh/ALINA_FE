@@ -47,13 +47,8 @@
           <StandardButtons
             :onGo="fromUrlToDetails"
             submitTxt="Parse"
-          >
-            <template
-              #submitSuffix
-            >
-              <span><span>{{ $t('i_down') }}</span></span>
-            </template>
-          </StandardButtons>
+            :submitSuffix="$t('i_down')"
+          />
         </form>
         <!-- ################################################## -->
         <!-- ################################################## -->
@@ -64,13 +59,8 @@
           <StandardButtons
             :onGo="fromDetailsToUrl"
             submitTxt="Un-Parse"
-          >
-            <template
-              #submitSuffix
-            >
-              <span><span>{{ $t('i_up') }}</span></span>
-            </template>
-          </StandardButtons>
+            :submitSuffix="$t('i_up')"
+          />
           <div
             class="form-group mt-3"
           >
