@@ -22,7 +22,7 @@
             v-if="['date', 'dateTime'].includes(format)"
             class="col-auto text-nowrap date-picker-group"
           >
-            <aInput
+            <CmpInput
               v-model="year"
               :label='$t("DT_Y")'
               :placeholder="$t('YEAR')"
@@ -36,7 +36,7 @@
               labelWidth="3ch"
               labelAlign="right"
             />
-            <aInput
+            <CmpInput
               v-model="month"
               :label='$t("DT_M")'
               :placeholder="$t('MONTH')"
@@ -50,7 +50,7 @@
               labelWidth="3ch"
               labelAlign="right"
             />
-            <aInput
+            <CmpInput
               v-model="day"
               :label='$t("DT_D")'
               :placeholder="$t('DAY')"
@@ -69,7 +69,7 @@
             v-if="['time', 'dateTime'].includes(format)"
             class="col-auto text-nowrap date-picker-group"
           >
-            <aInput
+            <CmpInput
               v-model="hour"
               type="number"
               :placeholder="$t('HOUR')"
@@ -83,7 +83,7 @@
               labelWidth="3ch"
               labelAlign="right"
             />
-            <aInput
+            <CmpInput
               v-model="min"
               type="number"
               :placeholder="$t('MINUTE')"
@@ -97,7 +97,7 @@
               labelWidth="3ch"
               labelAlign="right"
             />
-            <aInput
+            <CmpInput
               v-model="sec"
               type="number"
               :placeholder="$t('SECOND')"
@@ -116,10 +116,13 @@
             class="col-auto text-nowrap date-picker-group"
           >
             <strong>{{ UtilsDate.fromUnixToDateTime(valueData) }}</strong>
-            <span
-              class="btn btn-xs btn-a"
+            <CmpInput
+              :modelValue="$t('Set now')"
+              modeEdit
+              type="button"
+              :idNameKey="`set-now-${idq}`"
               @click="setNow"
-            >{{ $t("Set now") }}</span>
+            />
           </div>
         </div>
       </div>
@@ -135,13 +138,13 @@
 <script>
 
 import UtilsDate from "@/Utils/UtilsDate";
-import aInput    from "@/components/_elements/CmpInput.vue";
+import CmpInput  from "@/components/_elements/CmpInput.vue";
 
 export default {
   name: "AlinaDatePicker",
 
   components: {
-    aInput
+    CmpInput
   },
 
   props: {

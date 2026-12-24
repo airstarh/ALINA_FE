@@ -46,6 +46,9 @@
 
 .btn-a {
   @extend .a-form;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   /* Background & Text */
   background-color: #222 !important;
