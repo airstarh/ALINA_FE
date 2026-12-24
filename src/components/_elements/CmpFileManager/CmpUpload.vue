@@ -20,63 +20,55 @@
       v-else
     >
       <div
-        class="d-flex"
-        style="gap:2mm;"
+        class="a-form-actions"
       >
-        <b-button
-          v-b-toggle="[`f-${entity_id}`]"
-          class="btn-a"
-        >
-          <span
-            style="font-size: 2em; vertical-align: middle"
-          >
-            <span>{{ $t('i_file') }}</span>
-          </span>
-          <span>{{ $t("Attached files") }}</span>
-          <span
-            v-if="dOwnLength > 0"
-            style="font-size: 2em; vertical-align: middle"
-          >&nbsp;{{ dOwnLength }}</span>
-        </b-button>
-
-        <button
-          v-if="dOwnLength && CurrentUser.ownsOrAdminOrModerator(owner_id) && dArrFiles.length > 0"
-          class="btn btn-a"
-          @click="toggleEditMode"
-        >
-          {{ dModeEdit ? $t("i_undo") : $t("i_edit") }}
-        </button>
-
-        <b-button
-          v-if="dModeEdit && dArrFiles.length > 0"
-          size="md"
-          class="btn btn-a"
-          @click="saveFiles"
-        >
-          {{ $t("i_ok") }}
-        </b-button>
-
-        <button
-          v-if="dArrFiles.length > 0 && CurrentUser.ownsOrAdminOrModerator(owner_id)"
+        <CmpInput
+          :modelValue="attachedFilesLabel"
+          modeEdit
           type="button"
-          class="btn btn-a"
+          fitContent
+          @click="toggleFiles"
+        />
+
+        <CmpInput
+          v-if="dOwnLength && CurrentUser.ownsOrAdminOrModerator(owner_id) && dArrFiles.length > 0"
+          :modelValue="dModeEdit ? $t('i_undo') : $t('i_edit')"
+          modeEdit
+          type="button"
+          fitContent
+          @click="toggleEditMode"
+        />
+
+        <CmpInput
+          v-if="dModeEdit && dArrFiles.length > 0"
+          :modelValue="$t('i_ok')"
+          modeEdit
+          type="button"
+          fitContent
+          @click="saveFiles"
+        />
+
+        <CmpInput
+          v-if="dArrFiles.length > 0 && CurrentUser.ownsOrAdminOrModerator(owner_id)"
+          :modelValue="$t('i_delete')"
+          modeEdit
+          type="button"
+          fitContent
           :title="$t('Delete')"
           :aria-label="$t('Delete')"
           @click="onDeleteAll"
-        >
-          {{ $t("i_delete") }}
-        </button>
+        />
 
-        <button
+        <CmpInput
           v-if="dOwnLength && dArrFiles.length > 0"
+          :modelValue="viewMode === 'horizontal' ? $t('i_list_ul') : $t('i_layout_three_columns')"
+          modeEdit
           type="button"
-          class="btn btn-a"
+          fitContent
           :title="viewMode === 'horizontal' ? 'Vertical view' : 'Horizontal view'"
           :aria-label="viewMode === 'horizontal' ? 'Vertical view' : 'Horizontal view'"
           @click="toggleViewMode"
-        >
-          <span>{{ $t(viewMode === 'horizontal' ? 'i_list_ul' : 'i_layout_three_columns') }}</span>
-        </button>
+        />
       </div>
 
       <b-collapse
@@ -90,7 +82,7 @@
         <div
           class="d-flex justify-content-center"
         >
-          <aInput
+          <CmpInput
             v-if="!loadByOwner"
             type="file"
             :modeEdit="dModeEdit"
@@ -136,7 +128,7 @@ import CurrentUser             from "@/services/CurrentUser";
 import UtilsData               from "@/Utils/UtilsData";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 import UtilsFS                 from "@/Utils/UtilsFS";
-import aInput                  from "@/components/_elements/CmpInput.vue";
+import CmpInput                from "@/components/_elements/CmpInput.vue";
 import MessagesObj             from "@/services/MessagesObj";
 import {
   FileJobSocket,
@@ -148,7 +140,7 @@ export default {
   name: "AlinaFileUploader",
 
   components: {
-    aInput,
+    CmpInput,
     CmpScrollHorizon,
     CmpScrollVertical,
   },
@@ -266,6 +258,12 @@ export default {
     {
       return !this.loadByOwner && Boolean(this.smartOrdering);
     },
+
+    attachedFilesLabel()
+    {
+      const count = this.dOwnLength > 0 ? ` ${this.dOwnLength}` : "";
+      return `${this.$t("i_file")} ${this.$t("Attached files")}${count}`;
+    },
   },
 
   watch: {
@@ -303,6 +301,11 @@ export default {
   },
 
   methods: {
+    toggleFiles()
+    {
+      this.onExpandedChanged(!this.dExpanded);
+    },
+
     onExpandedChanged(expanded)
     {
       this.dExpanded = expanded;

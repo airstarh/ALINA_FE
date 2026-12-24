@@ -74,45 +74,45 @@
       >
         {{ pFileJson.name_human }}
       </a>
-      <span
+      <div
         class="file-meta"
       >
         <slot
           name="meta-actions"
         />
-        <button
+        <CmpInput
           v-if="showDelete"
+          :modelValue="$t('i_delete')"
+          modeEdit
           type="button"
-          class="file-delete-button"
+          fitContent
           :title="$t('Delete')"
           :aria-label="$t('Delete')"
           @click="$emit('onDelete', {file: pFileJson, index: fileIndex})"
-        >
-          {{ $t("i_delete") }}
-        </button>
+        />
         <small
           v-if="fileSize"
           class="file-size"
         >{{ fileSize }}</small>
-        <button
+        <CmpInput
           type="button"
-          class="alina-btn-small-default"
+          :modelValue="$t(copied ? 'i_ok' : 'i_copy')"
+          modeEdit
           :title="$t('Copy URL')"
+          fitContent
           :aria-label="$t('Copy URL')"
           @click="copyFileUrl"
-        >
-          {{ $t(copied ? 'i_ok' : 'i_copy') }}
-        </button>
-        <button
+        />
+        <CmpInput
           v-if="pFileJson.fType !== UtilsFS.typeImage"
+          :modelValue="$t('i_fullscreen')"
+          modeEdit
           type="button"
-          class="alina-btn-small-default"
+          fitContent
           :aria-label="pFileJson.name_human"
           @click="popupOpen"
-        >
-          {{ $t("i_fullscreen") }}
-        </button>
-      </span>
+        />
+      </div>
       <router-link
         v-if="pFileJson.source_path"
         :to="pFileJson.source_path"
@@ -312,11 +312,7 @@ export default {
 }
 
 .file-meta { display: flex; align-items: center; gap: 3mm; }
-.file-size { display: inline-block; }
-.file-delete-button { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
-.file-delete-button:hover { background: #444; }
-.alina-btn-small-default { min-width: 2rem; padding: 0 .35rem; border: 1px solid #777; border-radius: .25rem; color: inherit; background: transparent; }
-.alina-btn-small-default:hover { background: #444; }
+.file-size { display: inline-block; flex: 0 0 auto; white-space: nowrap; }
 .file-source-link { display: block; color: #8fc7ff; font-size: .85rem; }
 
 .alina-file.horizontal.audio,

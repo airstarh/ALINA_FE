@@ -1,45 +1,45 @@
 <template>
   <div
     v-if="CU.ownsOrAdminOrModerator(owner_id) && !pageIsInIframe()"
-    class="row g-0 BtnEditSaveCancelDelete"
+    class="a-form-actions a-form-actions-end a-form-actions-fill BtnEditSaveCancelDelete"
   >
     <!--Edit-->
     <CmpInput
       v-if="!modeEdit"
-      class="col"
       :modelValue="$t('i_edit')"
       modeEdit
       type="button"
+      fitContent
       @click="onEdit"
     />
 
     <!--Save-->
     <CmpInput
       v-if="modeEdit"
-      class="col"
       :modelValue="$t('i_ok')"
       modeEdit
       type="button"
+      fitContent
       @click="onSave"
     />
 
     <!--Cancel-->
     <CmpInput
       v-if="modeEdit"
-      class="col"
       :modelValue="$t('i_undo')"
       modeEdit
       type="button"
+      fitContent
       @click="onCancel"
     />
 
     <!--Delete-->
     <CmpInput
       v-if="modeEdit"
-      class="col"
       :modelValue="$t('i_delete')"
       modeEdit
       type="button"
+      fitContent
       @click="onDelete"
     />
   </div>
@@ -111,14 +111,3 @@ export default {
   },
 };
 </script>
-
-<style scoped lang="scss">
-.BtnEditSaveCancelDelete {
-  &.row {
-    gap: 2px;
-  }
-  & > .aInput {
-    min-width: 4ch;
-  }
-}
-</style>

@@ -4,6 +4,7 @@
     :class="{
       'aInput-edit': modeEdit,
       'aInput-fixed-width': inputWidth,
+      'aInput-fit-content': fitContent,
     }"
     :style="{ display: componentDisplay }"
   >
@@ -43,7 +44,7 @@
             :checked="internalChecked"
             :name="idNameKey"
             :placeholder="placeholder"
-            :style="{ textAlign: inputAlign, width: '100%' }"
+            :style="{ textAlign: inputAlign, width: fitContent ? 'auto' : '100%' }"
             :maxlength="maxLength"
             :size="size"
             :max="max"
@@ -272,6 +273,11 @@ export default {
       default: null,
     },
 
+    fitContent: {
+      type:    Boolean,
+      default: false,
+    },
+
     flagLabelFirst: {
       type:    Boolean,
       default: true,
@@ -399,7 +405,12 @@ export default {
     {
       const style = {};
 
-      if (this.inputWidth)
+      if (this.fitContent)
+      {
+        style["flex"]  = "0 0 auto";
+        style["width"] = "max-content";
+      }
+      else if (this.inputWidth)
       {
         style["flex"]  = "none";
         style["width"] = this.inputWidth;
@@ -485,6 +496,11 @@ export default {
 
   &.aInput-edit:not(.aInput-fixed-width) {
     flex: 1 1 10rem;
+  }
+
+  &.aInput-edit.aInput-fit-content {
+    flex: 0 0 auto;
+    width: max-content;
   }
 
   & label.a-flex {

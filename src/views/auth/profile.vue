@@ -10,31 +10,41 @@
           class="col"
         ></div>
         <div
-          class="col-auto row g-0 justify-content-end"
-          style="gap:5mm;"
+          class="col a-form-actions-stack"
         >
           <sup
             class="f-left text-sm"
           >[ID {{ post.id }}: {{ roleSummary(post) }}]</sup>
-          <button
-            v-if="options.modeEdit && CU.ownsOrAdminOrModerator(post.id)"
-            class="btn btn-a"
-            style="min-width: 8ch;"
-            @click="ajaDeleteUser(post)"
+          <div
+            v-if="CU.ownsOrAdminOrModerator(post.id)"
+            class="a-form-actions-stable"
           >
-            {{ $t("i_delete") }}
-          </button>
-          <button
-            v-if="CU.ownsOrAdminOrModerator(post.id) && !options.modeEdit"
-            class="btn btn-a"
-            @click="options.modeEdit = !options.modeEdit"
-          >
-            {{ options.modeEdit ? $t("i_cancel") : $t("i_edit") }}
-          </button>
-          <StandardButtons
-            v-if="CU.ownsOrAdminOrModerator(post.id) && options.modeEdit"
-            :onGo="runAJax"
-          />
+            <CmpInput
+              :class="{ 'a-form-action-placeholder': !options.modeEdit }"
+              :modelValue="$t('i_delete')"
+              modeEdit
+              type="button"
+              fitContent
+              :disabled="!options.modeEdit"
+              @click="ajaDeleteUser(post)"
+            />
+            <CmpInput
+              :class="{ 'a-form-action-placeholder': !options.modeEdit }"
+              :modelValue="$t('i_undo')"
+              modeEdit
+              type="button"
+              fitContent
+              :disabled="!options.modeEdit"
+              @click="$router.go()"
+            />
+            <CmpInput
+              :modelValue="$t(options.modeEdit ? 'i_ok' : 'i_edit')"
+              modeEdit
+              type="button"
+              fitContent
+              @click="options.modeEdit ? runAJax() : options.modeEdit = true"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -49,10 +59,10 @@
         <div
           class="col item-bio item-photo"
         >
-          <aInput
+          <CmpInput
             v-if="options.modeEdit"
             type="file"
-            display="block"
+            componentDisplay="block"
             :modeEdit="options.modeEdit"
             :label="$t('Upload')"
             accept="image/*"
@@ -84,13 +94,13 @@
               <h1
                 class="profile-name notranslate font-weight-bold mb-4 d-flex flex-wrap justify-content-center"
               >
-                <aInput
+                <CmpInput
                   v-model="post.firstname"
                   :modeEdit="options.modeEdit"
                   :placeholder="$t('First name')"
                   inputAlign="center"
                 />
-                <aInput
+                <CmpInput
                   v-model="post.lastname"
                   :modeEdit="options.modeEdit"
                   :placeholder="$t('Last name')"
@@ -114,7 +124,7 @@
               <div
                 class="mb-4"
               >
-                <aInput
+                <CmpInput
                   v-model="post.mail"
                   type="email"
                   :formatter="UtilsStr.transformEmail"
@@ -165,7 +175,7 @@
 <script>
 // @ is an alias to /src
 import StandardButtons from "@/components/_elements/CmpBtnYesNo.vue";
-import aInput          from "@/components/_elements/CmpInput.vue";
+import CmpInput        from "@/components/_elements/CmpInput.vue";
 import ConfigApi       from "@/configs/ConfigApi";
 import AjaxAlina       from "@/services/AjaxAlina";
 import CurrentUser     from "@/services/CurrentUser";
@@ -186,7 +196,7 @@ export default {
   name:       "AuthProfile",
   components: {
     StandardButtons,
-    aInput,
+    CmpInput,
     AlinaDatePicker,
     tale_feed,
     BorgEditor,

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="file-order-controls"
+    class="file-order-controls a-form-actions"
   >
     <CmpInput
       :model-value="fileOrder"
@@ -11,42 +11,42 @@
       :placeholder="$t('File Order')"
       componentDisplay="block"
     />
-    <b-button
+    <CmpInput
       v-if="smartOrdering"
-      size="sm"
-      class="btn btn-a"
+      :modelValue="$t('i_up')"
+      modeEdit
+      type="button"
+      fitContent
       :disabled="fileIndex === 0"
       @click="$emit('onMove', {index: fileIndex, offset: -1})"
-    >
-      {{ $t("i_up") }}
-    </b-button>
-    <b-button
+    />
+    <CmpInput
       v-if="smartOrdering"
-      size="sm"
-      class="btn btn-a"
+      :modelValue="$t('i_down')"
+      modeEdit
+      type="button"
+      fitContent
       :disabled="fileIndex === fileCount - 1"
       @click="$emit('onMove', {index: fileIndex, offset: 1})"
-    >
-      {{ $t("i_down") }}
-    </b-button>
-    <b-button
+    />
+    <CmpInput
       v-if="smartOrdering"
-      size="sm"
-      class="btn btn-a"
+      :modelValue="$t('i_first')"
+      modeEdit
+      type="button"
+      fitContent
       :disabled="fileIndex === 0"
       @click="$emit('onMoveTo', {index: fileIndex, targetIndex: 0})"
-    >
-      {{ $t("i_first") }}
-    </b-button>
-    <b-button
+    />
+    <CmpInput
       v-if="smartOrdering"
-      size="sm"
-      class="btn btn-a"
+      :modelValue="$t('i_last')"
+      modeEdit
+      type="button"
+      fitContent
       :disabled="fileIndex === fileCount - 1"
       @click="$emit('onMoveTo', {index: fileIndex, targetIndex: fileCount - 1})"
-    >
-      {{ $t("i_last") }}
-    </b-button>
+    />
   </div>
 </template>
 
@@ -88,9 +88,7 @@ export default {
 
 <style scoped lang="scss">
 .file-order-controls {
-  display: flex;
   align-items: center;
-  gap: 3mm;
 }
 
 .file-order-controls :deep(.aInput) {

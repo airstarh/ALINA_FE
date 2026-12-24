@@ -41,6 +41,7 @@
             modelValue="Button"
             modeEdit
             type="button"
+            fitContent
             idNameKey="demo-first-row-button"
           />
         </div>
@@ -186,6 +187,7 @@
               label="Button"
               modeEdit
               type="button"
+              fitContent
               idNameKey="demo-button"
             />
             <CmpInput
@@ -193,6 +195,7 @@
               label="Submit"
               modeEdit
               type="submit"
+              fitContent
               idNameKey="demo-submit"
             />
             <CmpInput
@@ -200,6 +203,7 @@
               label="Reset"
               modeEdit
               type="reset"
+              fitContent
               idNameKey="demo-reset"
             />
           </div>

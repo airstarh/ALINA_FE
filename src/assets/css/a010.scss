@@ -2,7 +2,7 @@
 .a-form {
   box-sizing: border-box;
   width: auto;
-  height: 10mm;
+  height: max(10mm, 1lh);
   min-height: 10mm;
   border: .5px solid #666;
   border-radius: 8px;
@@ -11,6 +11,42 @@
   background: #303030;
   font: inherit;
   line-height: normal;
+}
+
+.a-form-actions {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2mm;
+}
+
+.a-form-actions-end {
+  justify-content: flex-end;
+}
+
+.a-form-actions-fill {
+  width: 100%;
+}
+
+.a-form-actions-stable {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  align-items: center;
+  justify-content: end;
+  gap: 2mm;
+}
+
+.a-form-actions-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2mm;
+}
+
+.a-form-action-placeholder {
+  visibility: hidden;
+  pointer-events: none;
 }
 // endregion Common Form Principals
 
@@ -65,7 +101,7 @@
 
   /* Optional: remove default button styling */
   border: none !important;
-  padding: 0 2mm !important;
+  padding: 0 4mm !important;
   cursor: pointer !important;
 
   /* Hover state (keep same colors) */

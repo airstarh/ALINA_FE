@@ -2,7 +2,7 @@
   <div
     class="file-filter"
   >
-    <aInput
+    <CmpInput
       :model-value="modelValue"
       modeEdit
       componentDisplay="block"
@@ -13,13 +13,13 @@
 </template>
 
 <script>
-import aInput from "@/components/_elements/CmpInput.vue";
+import CmpInput from "@/components/_elements/CmpInput.vue";
 
 export default {
   name: "CmpFileFilter",
 
   components: {
-    aInput,
+    CmpInput,
   },
 
   props: {

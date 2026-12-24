@@ -1,11 +1,12 @@
 <template>
   <div
-    class="StandardButtons"
+    class="StandardButtons a-form-actions"
   >
     <CmpInput
       :modelValue="$t(resetTxt)"
       modeEdit
       type="button"
+      fitContent
       @click="$router.go()"
     />
 
@@ -13,6 +14,7 @@
       :modelValue="submitLabel"
       modeEdit
       type="button"
+      fitContent
       @click="onGo"
     />
   </div>
@@ -54,8 +56,9 @@ export default {
 
 <style scoped lang="scss">
 .StandardButtons {
-  display: flex;
-  gap: 7mm;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
 
   & > .aInput {
     min-width: 8ch;

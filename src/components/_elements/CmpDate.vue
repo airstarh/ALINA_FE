@@ -120,6 +120,7 @@
               :modelValue="$t('Set now')"
               modeEdit
               type="button"
+              fitContent
               :idNameKey="`set-now-${idq}`"
               @click="setNow"
             />
