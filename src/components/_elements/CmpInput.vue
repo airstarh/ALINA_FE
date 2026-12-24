@@ -6,6 +6,7 @@
       'a-shared-form-unit-fixed-width': inputWidth,
       'a-shared-form-unit-fit-content': fitContent,
       'a-shared-form-unit-block': componentDisplay === 'block' && !typeButton.includes(type),
+      'a-shared-form-unit-choice': type === 'checkbox' || type === 'radio',
     }"
     :style="{ display: componentDisplay }"
   >
@@ -521,6 +522,22 @@ export default {
     max-width: 100%;
   }
 
+  &.a-shared-form-unit-choice {
+    width: max-content;
+    max-width: 100%;
+
+    & label.a-flex {
+      width: max-content;
+      max-width: 100%;
+      gap: 2mm;
+    }
+
+    & label.a-flex .a-shared-form-interactive-wrapper {
+      flex: 0 0 auto;
+      width: auto;
+    }
+  }
+
   & label.a-flex {
     display: flex;
     flex-wrap: nowrap;
@@ -581,8 +598,8 @@ export default {
   }
 
   & .checkMark {
-    height: 10mm;
-    min-height: 10mm;
+    height: 7mm;
+    min-height: 7mm;
   }
 
   // endregion TEXT/NUMBER

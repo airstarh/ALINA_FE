@@ -1,4 +1,8 @@
 // region Common Form Principals
+:root {
+  --a-shared-control-height: 7mm;
+}
+
 .a-shared-form-unit {
   box-sizing: border-box;
   min-width: 0;
@@ -13,8 +17,8 @@
 .a-shared-form-interactive {
   box-sizing: border-box;
   width: auto;
-  height: max(10mm, 1lh);
-  min-height: 10mm;
+  height: var(--a-shared-control-height);
+  min-height: var(--a-shared-control-height);
   border: .5px solid #666;
   border-radius: 8px;
   padding: 0 2mm;
@@ -101,11 +105,19 @@ textarea.a-shared-form-interactive {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  height: var(--a-shared-control-height) !important;
+  min-height: var(--a-shared-control-height) !important;
+  max-height: var(--a-shared-control-height) !important;
+  appearance: none;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: normal !important;
 
   /* Background & Text */
   background-color: #222 !important;
   color: #ffffff !important;
-  outline: .5px solid #777 !important;
+  outline: none !important;
   text-align: center !important;
 
   /* Rounded corners */
@@ -116,7 +128,7 @@ textarea.a-shared-form-interactive {
   font-style: normal !important;
 
   /* Optional: remove default button styling */
-  border: none !important;
+  border: .5px solid #777 !important;
   padding: 0 4mm !important;
   cursor: pointer !important;
 
