@@ -7,6 +7,7 @@
       'a-shared-form-unit-fit-content': fitContent,
       'a-shared-form-unit-block': componentDisplay === 'block' && !typeButton.includes(type),
       'a-shared-form-unit-choice': type === 'checkbox' || type === 'radio',
+      'a-shared-form-unit-file': type === 'file',
     }"
     :style="{ display: componentDisplay }"
   >
@@ -530,6 +531,17 @@ export default {
   max-width: 99%;
   min-width: 0;
   margin: 0;
+
+  &.a-shared-form-unit-file {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 100%;
+
+    & .a-flex,
+    & .a-shared-form-caption {
+      width: 100%;
+    }
+  }
 
   &.a-shared-form-unit-edit:not(.a-shared-form-unit-fixed-width) {
     flex: 1 1 10rem;

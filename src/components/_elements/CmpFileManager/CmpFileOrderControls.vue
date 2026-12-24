@@ -9,7 +9,6 @@
       :disabled="true"
       inputWidth="8ch"
       :placeholder="$t('File Order')"
-      componentDisplay="block"
     />
     <CmpInput
       v-if="smartOrdering"

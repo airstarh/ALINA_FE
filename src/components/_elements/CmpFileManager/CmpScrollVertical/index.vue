@@ -116,7 +116,7 @@ export default {
 .vertical-file-list {
   display: flex;
   flex-direction: column;
-  gap: 13mm;
+  gap: 5mm;
   width: 99%;
   margin: 0 auto;
 }
@@ -126,7 +126,7 @@ export default {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3mm;
+  gap: 5mm;
   width: 100%;
   padding: 3mm;
   border-radius: 30px;
@@ -145,6 +145,7 @@ export default {
   gap: 2mm;
   flex: 1 1 50mm;
   min-width: min(90vw, 50mm);
+  padding-inline: 3mm;
   overflow-wrap: anywhere;
 }
 

@@ -16,7 +16,7 @@
         class="col"
       >
         <div
-          class="input-group mb-3"
+          class="feed-search-row mb-3"
         >
           <button
             class="btn btn-secondary"
@@ -27,7 +27,7 @@
           <CmpInput
             v-model="dataGetParams.txt"
             type="text"
-            class="form-control border-0"
+            class="feed-search-input"
             aria-label="Search"
             placeholder=""
             :modeEdit="true"
@@ -725,5 +725,30 @@ export default {
   padding: 1px 3px;
   background-color: #333333;
   border-radius: 20px;
+}
+
+.feed-search-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.feed-search-row > button {
+  flex: 0 0 auto;
+}
+
+.feed-search-row > .feed-search-input {
+  flex: 1 1 0 !important;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+.feed-search-input :deep(.a-flex-no-caption),
+.feed-search-input :deep(.a-shared-form-interactive-wrapper) {
+  width: 100% !important;
+  max-width: 100%;
+  flex: 1 1 auto;
 }
 </style>

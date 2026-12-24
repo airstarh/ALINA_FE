@@ -50,14 +50,13 @@
     </div>
 
     <div
-      class="container-fluid container-bio"
+      class="container p-0 container-bio"
     >
       <div
-        class="row g-0 row-bio"
-        style="gap:7mm;"
+        class="row-bio"
       >
         <div
-          class="col item-bio item-photo"
+          class="item-bio item-photo"
         >
           <CmpInput
             v-if="options.modeEdit"
@@ -83,7 +82,8 @@
           />
         </div>
         <div
-          class="col item-bio item-about-info"
+          class="item-bio item-about-info"
+          :class="{ 'profile-view': !options.modeEdit }"
         >
           <div
             class="item-about"
@@ -92,7 +92,8 @@
               class="text-center"
             >
               <h1
-                class="profile-name notranslate font-weight-bold mb-4 d-flex flex-wrap justify-content-center"
+                class="profile-name notranslate font-weight-bold"
+                :class="{ 'profile-name-edit': options.modeEdit }"
               >
                 <CmpInput
                   v-model="post.firstname"
@@ -476,36 +477,68 @@ export default {
 
 <style>
 .profile-name {
-  column-gap: .25em;
-  row-gap: .1em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5mm;
+}
+
+.profile-name-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.profile-name-edit > .a-shared-form-unit {
+  width: 100%;
+  max-width: 100%;
+}
+
+.profile-name-edit .a-flex-no-caption,
+.profile-name-edit .a-shared-form-interactive-wrapper {
+  width: 100% !important;
 }
 
 .container-bio {
-  & .row-bio {
-    justify-content: space-around;
+  container-type: inline-size;
 
-    & .item-bio {
-      /* border: 1px solid yellow; */
-    }
+  & .row-bio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 7mm;
 
     & .item-photo {
       text-align: center;
 
       & img {
         height: min(50vw, 50vh);
-        width: min(95vw, 500px);
+        width: min(100%, 500px);
         object-fit: cover;
       }
     }
 
     & .item-about-info {
-      /* border: 1px solid blue; */
-      flex: 1 1 50vw;
-
-      & .item-about {}
-
-      & .item-info {}
+      min-width: 0;
     }
+  }
+}
+
+@container (min-width: 58rem) {
+  .item-about .text-center {
+    text-align: left !important;
+  }
+
+  .profile-name-edit input {
+    text-align: left !important;
+  }
+}
+
+@container (max-width: 57.999rem) {
+  .item-about-info.profile-view {
+    text-align: center;
+  }
+
+  .profile-name:not(.profile-name-edit) {
+    justify-content: center;
   }
 }
 </style>

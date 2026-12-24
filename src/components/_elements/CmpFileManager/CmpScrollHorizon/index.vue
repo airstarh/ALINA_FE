@@ -119,6 +119,7 @@ export default {
 
 <style scoped lang="scss">
 .scrolling-wrapper {
+  margin-top: 5mm;
   display: flex;
   align-items: stretch;
   justify-content: flex-start;

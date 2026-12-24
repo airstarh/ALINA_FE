@@ -384,7 +384,7 @@ export default {
 .alina-file.vertical:not(.image):not(.video):not(.audio) {
   display: flex;
   align-items: flex-start;
-  gap: 3mm;
+  gap: 5mm;
 }
 
 .alina-file.vertical:not(.image):not(.video):not(.audio) .icon {
@@ -399,6 +399,13 @@ export default {
 
 .alina-file.vertical .text {
   width: 100%;
+  gap: 5mm;
+}
+
+.alina-file.vertical.image .text,
+.alina-file.vertical.video .text,
+.alina-file.vertical.audio .text {
+  margin-top: 5mm;
 }
 
 .alina-file :deep(.a-shared-form-unit input[type="text"]) {
