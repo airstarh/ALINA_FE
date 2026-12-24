@@ -92,7 +92,7 @@
               modeEdit
               type="button"
               fitContent
-              class="a-shared-btn-danger a-shared-btn-icon"
+              class="notification-delete a-shared-btn-icon"
               :aria-label="$t('i_delete')"
               @click="ajaDeleteItem(item.id, index)"
             />
@@ -334,15 +334,13 @@ export default {
 }
 
 .notification-pagination {
-  display: flex;
+  display: block;
   width: 100%;
-  justify-content: stretch;
 }
 
-.notification-pagination :deep(.notification-paginator),
 .notification-pagination :deep(.alina-paginator) {
   width: 100%;
-  max-width: none;
+  max-width: 100%;
 }
 
 .notification-pagination-bottom {
@@ -403,7 +401,13 @@ export default {
 
 .notification-target {
   display: inline-flex;
+  width: fit-content;
   max-width: 100%;
+  height: auto !important;
+  min-height: 7mm !important;
+  max-height: none !important;
+  box-sizing: border-box;
+  align-items: center;
   white-space: normal;
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -418,6 +422,14 @@ export default {
 .notification-actions {
   display: flex;
   align-items: center;
+}
+
+.notification-delete {
+  background: transparent !important;
+}
+
+.notification-delete :deep(.a-shared-btn) {
+  background-color: #6b2020 !important;
 }
 
 .ishown {

@@ -191,8 +191,6 @@ export default {
 .alina-paginator {
   align-items: center;
   align-content: center;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .btn {
@@ -201,10 +199,10 @@ export default {
   align-items: center;
   justify-content: center;
   line-height: 1;
-  height: 7mm !important;
-  width: 7mm !important;
+  height: autro !important;
+  width: autro !important;
   min-width: 7mm;
-  padding: 0;
+  padding: 1mm 1mm;
   font-size: 4mm;
   text-align: center;
   vertical-align: middle;
