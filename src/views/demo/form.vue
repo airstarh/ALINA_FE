@@ -19,6 +19,36 @@
       <section
         class="form-demo-card form-demo-card-wide"
       >
+        <h2>Basic form row</h2>
+        <div
+          class="form-demo-first-row"
+        >
+          <CmpInput
+            v-model="inputValues.text"
+            modeEdit
+            type="text"
+            placeholder="Text"
+            inputWidth="14rem"
+          />
+          <CmpSelect
+            v-model="selectValues.single"
+            modeEdit
+            :options="selectOptions"
+            placeholder="Select"
+            inputWidth="14rem"
+          />
+          <CmpInput
+            modelValue="Button"
+            modeEdit
+            type="button"
+            idNameKey="demo-first-row-button"
+          />
+        </div>
+      </section>
+
+      <section
+        class="form-demo-card form-demo-card-wide"
+      >
         <h2>CmpInput · text and native input types</h2>
         <div
           class="form-demo-fields"
@@ -478,6 +508,7 @@ export default {
 
 .form-demo-stack,
 .form-demo-fields,
+.form-demo-first-row,
 .form-demo-buttons,
 .form-demo-readonly-row,
 .form-demo-date-grid {
@@ -485,6 +516,10 @@ export default {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: .75rem;
+}
+
+.form-demo-first-row {
+  align-items: center;
 }
 
 .form-demo-stack {

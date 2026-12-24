@@ -538,9 +538,22 @@ export default {
   & input[type="color"] {
     display: block;
     box-sizing: border-box;
+    height: 10mm;
+    min-height: 10mm;
     border: 0.5px solid #666;
     border-radius: 8px;
-    padding: 2px 2mm;
+    padding: 0 2mm;
+  }
+
+  & input[type="radio"] {
+    height: 10mm;
+    min-height: 10mm;
+  }
+
+  & .checkMark,
+  & .btn-a {
+    height: 10mm;
+    min-height: 10mm;
   }
 
   // endregion TEXT/NUMBER

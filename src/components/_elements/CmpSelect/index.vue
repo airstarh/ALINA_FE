@@ -237,7 +237,7 @@ export default {
 .a-flex-label-above .aSelect-field { flex:0 0 auto; width:100%; box-sizing:border-box; }
 .aSelect-label { flex:0 0 auto; }
 .aSelect-readonly { padding:2px 2mm; }
-.aSelect-field { position:relative; display:flex; flex:1 1 10rem; align-items:center; flex-wrap:wrap; min-width:8rem; min-height:30px; border:.5px solid #666; border-radius:8px; padding:2px 7mm 2px 2mm; background:#303030; cursor:pointer; }
+.aSelect-field { position:relative; display:flex; flex:1 1 10rem; align-items:center; flex-wrap:wrap; min-width:8rem; width:100%; height:10mm; min-height:10mm; box-sizing:border-box; border:.5px solid #666; border-radius:8px; padding:0 7mm 0 2mm; background:#303030; cursor:pointer; }
 .aSelect-field.disabled { opacity:.6; cursor:not-allowed; }
 .aSelect-field input { flex:1 1 5rem; min-width:3rem; border:0; outline:0; padding:2px; color:inherit; background:transparent; cursor:pointer; }
 .aSelect-field.disabled input { cursor:not-allowed; }
