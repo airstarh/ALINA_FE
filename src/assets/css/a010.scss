@@ -1,3 +1,19 @@
+// region Common Form Principals
+.a-form {
+  box-sizing: border-box;
+  width: auto;
+  height: 10mm;
+  min-height: 10mm;
+  border: .5px solid #666;
+  border-radius: 8px;
+  padding: 0 2mm;
+  color: inherit;
+  background: #303030;
+  font: inherit;
+  line-height: normal;
+}
+// endregion Common Form Principals
+
 // region BUTTONS
 .btn {
 
@@ -29,6 +45,8 @@
 }
 
 .btn-a {
+  @extend .a-form;
+
   /* Background & Text */
   background-color: #222 !important;
   color: #ffffff !important;
@@ -44,11 +62,7 @@
 
   /* Optional: remove default button styling */
   border: none !important;
-  box-sizing: border-box;
-  width: auto;
-  height: 10mm;
-  min-height: 10mm;
-  padding: 0 16px !important;
+  padding: 0 2mm !important;
   cursor: pointer !important;
 
   /* Hover state (keep same colors) */

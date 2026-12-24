@@ -21,7 +21,7 @@
           v-if="label !== '' && flagLabelFirst"
           :class="[
             'a-item label-left',
-            { 'btn btn-a': type === 'file' }
+            { 'a-form btn-a': type === 'file' }
           ]"
           :style="computedStyleLabel"
         >
@@ -53,8 +53,9 @@
             :multiple="multiple"
             :disabled="disabled"
             :class="[
+              'a-form',
               { 'displayNone': computedFlagDisplayNone },
-              { 'btn btn-a': typeButton.includes(type) },
+              { 'btn-a': typeButton.includes(type) },
             ]"
             :aria-label="placeholder"
             @input="onInput"
@@ -537,21 +538,13 @@ export default {
   & input[type="week"],
   & input[type="color"] {
     display: block;
-    box-sizing: border-box;
-    height: 10mm;
-    min-height: 10mm;
-    border: 0.5px solid #666;
-    border-radius: 8px;
-    padding: 0 2mm;
   }
 
   & input[type="radio"] {
-    height: 10mm;
-    min-height: 10mm;
+    display: block;
   }
 
-  & .checkMark,
-  & .btn-a {
+  & .checkMark {
     height: 10mm;
     min-height: 10mm;
   }
