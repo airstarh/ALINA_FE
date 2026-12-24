@@ -33,12 +33,14 @@
           <div
             class="col"
           >
-            <button
-              class="btn btn-danger"
+            <CmpInput
+              :modelValue="$t('TXT_DELETE_ALL')"
+              modeEdit
+              type="button"
+              fitContent
+              class="a-shared-btn-danger"
               @click="ajaDeleteAll"
-            >
-              {{ $t("TXT_DELETE_ALL") }}
-            </button>
+            />
           </div>
         </div>
 
@@ -112,10 +114,14 @@
           <span
             class="col-auto"
           >
-            <button
-              class="btn btn-danger"
+            <CmpInput
+              :modelValue="$t('i_delete')"
+              modeEdit
+              type="button"
+              fitContent
+              class="a-shared-btn-danger"
               @click="ajaDeleteItem(item.id, index)"
-            >{{ $t("i_delete") }}</button>
+            />
           </span>
           <hr />
         </div>
@@ -145,13 +151,15 @@ import ConfigApi   from "@/configs/ConfigApi";
 import AjaxAlina   from "@/services/AjaxAlina";
 import CurrentUser from "@/services/CurrentUser";
 import Paginator   from "@/components/_elements/CmpPaginator.vue";
+import CmpInput    from "@/components/_elements/CmpInput.vue";
 import UtilsArray  from "@/Utils/UtilsArray";
 import UtilsDate   from "../../Utils/UtilsDate";
 //#####
 export default {
   name:       "Notification",
   components: {
-    Paginator
+    Paginator,
+    CmpInput,
   },
 
   props: {
