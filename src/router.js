@@ -103,6 +103,11 @@ export default createRouter({
       name:      "Informer",
       component: Informer
     },
+    {
+      path:      "/demo/form",
+      name:      "demo_form",
+      component: () => import("@/views/demo/form.vue"),
+    },
     //##################################################
     //##################################################
     //##################################################
