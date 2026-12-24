@@ -36,6 +36,7 @@
               :placeholder="$t('Header').toString()"
               :modeEdit="dConf.modeEdit"
               componentDisplay="block"
+              controlHeight="1.2em"
               :href="UtilsSys.hrefToBackend(tale, 'tale/upsert')"
             />
           </h1>

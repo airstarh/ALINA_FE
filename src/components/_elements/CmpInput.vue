@@ -13,12 +13,16 @@
     <template
       v-if="modeEdit"
     >
-      <label
-        class="a-flex a-shared-form-unit"
-        :for="idNameKey"
-        :class="{ 'a-flex-label-above': labelAbove }"
+      <component
+        :is="label === '' ? 'div' : 'label'"
+        class="a-flex"
+        :for="label === '' ? undefined : idNameKey"
+        :class="{
+          'a-shared-form-unit': label !== '',
+          'a-flex-label-above': labelAbove,
+          'a-flex-no-caption': label === '',
+        }"
       >
-
         <!-- Label Left -->
         <div
           v-if="label !== '' && flagLabelFirst"
@@ -38,7 +42,6 @@
           class="a-shared-form-interactive-wrapper"
           :style="computedStyleInput"
         >
-
           <input
             :id="idNameKey"
             :type="type"
@@ -46,7 +49,7 @@
             :checked="internalChecked"
             :name="idNameKey"
             :placeholder="placeholder"
-            :style="{ textAlign: inputAlign, width: fitContent ? 'auto' : '100%' }"
+            :style="computedInteractiveStyle"
             :maxlength="maxLength"
             :size="size"
             :max="max"
@@ -87,7 +90,7 @@
         >
           <span>{{ label }}</span>
         </div>
-      </label>
+      </component>
     </template>
 
     <template
@@ -281,6 +284,11 @@ export default {
       default: null,
     },
 
+    controlHeight: {
+      type:    String,
+      default: null,
+    },
+
     fitContent: {
       type:    Boolean,
       default: false,
@@ -431,6 +439,22 @@ export default {
 
       return style;
     },
+
+    computedInteractiveStyle()
+    {
+      const style = {
+        textAlign: this.inputAlign,
+        width:     this.fitContent ? "auto" : "100%",
+      };
+
+      if (this.controlHeight)
+      {
+        style.height    = this.controlHeight;
+        style.minHeight = this.controlHeight;
+      }
+
+      return style;
+    },
   },
 
   methods: {
@@ -526,19 +550,19 @@ export default {
     width: max-content;
     max-width: 100%;
 
-    & label.a-flex {
+    & .a-flex {
       width: max-content;
       max-width: 100%;
       gap: 2mm;
     }
 
-    & label.a-flex .a-shared-form-interactive-wrapper {
+    & .a-flex .a-shared-form-interactive-wrapper {
       flex: 0 0 auto;
       width: auto;
     }
   }
 
-  & label.a-flex {
+  & .a-flex {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -565,13 +589,28 @@ export default {
     & .a-shared-form-caption:first-child { flex: 0 0 auto; }
   }
 
-  & label.a-flex-label-above {
+  & .a-flex-label-above {
     flex-direction: column;
     align-items: stretch;
   }
 
-  & label.a-flex-label-above .a-shared-form-interactive-wrapper,
-  & label.a-flex-label-above .a-shared-form-caption {
+  & .a-flex-no-caption {
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+
+    & .a-shared-form-interactive-wrapper {
+      flex: 0 0 auto;
+      width: max-content;
+    }
+  }
+
+  &.a-shared-form-unit-block .a-flex-no-caption {
+    width: 100%;
+  }
+
+  & .a-flex-label-above .a-shared-form-interactive-wrapper,
+  & .a-flex-label-above .a-shared-form-caption {
     flex: 0 1 auto;
     width: 100%;
   }

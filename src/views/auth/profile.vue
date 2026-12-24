@@ -99,12 +99,14 @@
                   :modeEdit="options.modeEdit"
                   :placeholder="$t('First name')"
                   inputAlign="center"
+                  controlHeight="1.2em"
                 />
                 <CmpInput
                   v-model="post.lastname"
                   :modeEdit="options.modeEdit"
                   :placeholder="$t('Last name')"
                   inputAlign="center"
+                  controlHeight="1.2em"
                 />
               </h1>
 

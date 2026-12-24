@@ -59,9 +59,5 @@ export default {
   flex: 0 0 auto;
   width: max-content;
   max-width: 100%;
-
-  & > .a-shared-form-unit {
-    min-width: 8ch;
-  }
 }
 </style>
