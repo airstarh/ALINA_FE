@@ -516,7 +516,17 @@ export default {
   // region TEXT/NUMBER
   & input[type="text"],
   & input[type="password"],
-  & input[type="number"] {
+  & input[type="email"],
+  & input[type="tel"],
+  & input[type="url"],
+  & input[type="search"],
+  & input[type="number"],
+  & input[type="date"],
+  & input[type="time"],
+  & input[type="datetime-local"],
+  & input[type="month"],
+  & input[type="week"],
+  & input[type="color"] {
     display: block;
     box-sizing: border-box;
     border: 0.5px solid #666;
