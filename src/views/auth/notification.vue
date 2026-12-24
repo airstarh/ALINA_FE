@@ -88,7 +88,7 @@
               </router-link>
               <span
                 v-else
-                class="btn-a"
+                class="a-shared-btn"
               >
                 {{ item.txt }}
               </span>

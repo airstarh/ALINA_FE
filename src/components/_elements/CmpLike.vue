@@ -11,7 +11,7 @@
     >+</button>
     <button
       type="button"
-      class="btn btn-lg btn-a tale-reaction-count tale-reaction-positive"
+      class="btn btn-lg a-shared-btn tale-reaction-count tale-reaction-positive"
       @click="ajaGetFeed"
     >
       {{ dAmountLikes }}
@@ -25,7 +25,7 @@
     >−</button>
     <button
       type="button"
-      class="btn btn-lg btn-a tale-reaction-count tale-reaction-negative"
+      class="btn btn-lg a-shared-btn tale-reaction-count tale-reaction-negative"
       @click="ajaGetFeed"
     >
       {{ dAmountDislikes }}

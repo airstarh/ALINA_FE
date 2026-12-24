@@ -374,7 +374,7 @@ export default {
   min-width: 0;
 }
 
-.alina-file :deep(.aInput input[type="text"]) {
+.alina-file :deep(.a-shared-form-unit input[type="text"]) {
   color: inherit;
   background-color: transparent;
 }

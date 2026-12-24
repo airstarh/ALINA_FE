@@ -11,8 +11,8 @@
         :class="[
           'comment-collapse-toggle',
           {
-            'btn-md btn-a': level == 1,
-            'btn-sm btn-a': level > 1,
+            'btn-md a-shared-btn': level == 1,
+            'btn-sm a-shared-btn': level > 1,
           },
         ]"
       >
@@ -120,28 +120,28 @@
                   v-if="CU.ownsOrAdminOrModerator(tale.owner_id)"
                 >
                   <button
-                    class="btn btn-sm btn-a"
+                    class="btn btn-sm a-shared-btn"
                     @click="ajaDeleteComment(tale)"
                   >
                     {{ $t("i_delete") }}
                   </button>
                   <button
                     v-if="!state.feedsInEdit.includes(tale.id)"
-                    class="btn btn-sm btn-a"
+                    class="btn btn-sm a-shared-btn"
                     @click="toggleCommentEditMode(tale)"
                   >
                     {{ $t("i_edit") }}
                   </button>
                   <button
                     v-if="state.feedsInEdit.includes(tale.id)"
-                    class="btn btn-sm btn-a"
+                    class="btn btn-sm a-shared-btn"
                     @click="commentCancelEdit(tale)"
                   >
                     {{ $t("i_undo") }}
                   </button>
                   <button
                     v-if="state.feedsInEdit.includes(tale.id)"
-                    class="btn btn-sm btn-a"
+                    class="btn btn-sm a-shared-btn"
                     @click="ajaCommentSave(tale)"
                   >
                     {{ $t("i_ok") }}
@@ -150,7 +150,7 @@
                 <button
                   v-if="canPinComments"
                   type="button"
-                  class="btn btn-sm btn-a"
+                  class="btn btn-sm a-shared-btn"
                   :title="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
                   :aria-label="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
                   @click="ajaSetCommentPinned(tale, Number(tale.is_sticked) === 1 ? 0 : 1)"
@@ -239,7 +239,7 @@
               class="col"
             >
               <button
-                class="btn btn-sm btn-a"
+                class="btn btn-sm a-shared-btn"
                 @click="
                   () =>
                   {
@@ -255,7 +255,7 @@
             >
               <button
                 type="button"
-                class="btn btn-lg w-100 btn-a"
+                class="btn btn-lg w-100 a-shared-btn"
                 @click="ajaCommentAdd"
               >
                 {{ $t("i_ok") }}

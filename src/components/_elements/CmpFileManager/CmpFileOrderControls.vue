@@ -1,6 +1,6 @@
 <template>
   <div
-    class="file-order-controls a-form-actions"
+    class="file-order-controls a-shared-form-actions"
   >
     <CmpInput
       :model-value="fileOrder"
@@ -91,7 +91,7 @@ export default {
   align-items: center;
 }
 
-.file-order-controls :deep(.aInput) {
+.file-order-controls :deep(.a-shared-form-unit) {
   width: auto;
 }
 </style>

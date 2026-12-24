@@ -119,7 +119,7 @@
             <div
               class="col-sm"
             >
-              <aInput
+              <CmpInput
                 type="file"
                 :modeEdit="true"
                 label="Select an image"

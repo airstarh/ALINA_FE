@@ -1,5 +1,16 @@
 // region Common Form Principals
-.a-form {
+.a-shared-form-unit {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.a-shared-form-caption {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.a-shared-form-interactive {
   box-sizing: border-box;
   width: auto;
   height: max(10mm, 1lh);
@@ -13,7 +24,7 @@
   line-height: normal;
 }
 
-.a-form-actions {
+.a-shared-form-actions {
   display: flex;
   flex-flow: row wrap;
   align-items: center;
@@ -21,15 +32,15 @@
   gap: 2mm;
 }
 
-.a-form-actions-end {
+.a-shared-form-actions-end {
   justify-content: flex-end;
 }
 
-.a-form-actions-fill {
+.a-shared-form-actions-fill {
   width: 100%;
 }
 
-.a-form-actions-stable {
+.a-shared-form-actions-stable {
   display: grid;
   grid-template-columns: repeat(3, max-content);
   align-items: center;
@@ -37,14 +48,14 @@
   gap: 2mm;
 }
 
-.a-form-actions-stack {
+.a-shared-form-actions-stack {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 2mm;
 }
 
-.a-form-action-placeholder {
+.a-shared-form-action-placeholder {
   visibility: hidden;
   pointer-events: none;
 }
@@ -80,8 +91,8 @@
   outline-color: var(--corporate-bg);
 }
 
-.btn-a {
-  @extend .a-form;
+.a-shared-btn {
+  @extend .a-shared-form-interactive;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -123,6 +134,21 @@
     opacity: 0.5 !important;
     cursor: not-allowed !important;
   }
+}
+
+.a-shared-btn-primary {
+  background-color: var(--corporate-bg) !important;
+}
+
+.a-shared-btn-danger {
+  background-color: #6b2020 !important;
+}
+
+.a-shared-btn-icon {
+  width: 10mm;
+  min-width: 10mm;
+  padding-right: 2mm !important;
+  padding-left: 2mm !important;
 }
 // endregion BUTTONS
 // region MODAL

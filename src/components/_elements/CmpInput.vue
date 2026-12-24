@@ -1,10 +1,10 @@
 <template>
   <div
-    class="aInput notranslate"
+    class="a-shared-form-unit notranslate"
     :class="{
-      'aInput-edit': modeEdit,
-      'aInput-fixed-width': inputWidth,
-      'aInput-fit-content': fitContent,
+      'a-shared-form-unit-edit': modeEdit,
+      'a-shared-form-unit-fixed-width': inputWidth,
+      'a-shared-form-unit-fit-content': fitContent,
     }"
     :style="{ display: componentDisplay }"
   >
@@ -12,7 +12,7 @@
       v-if="modeEdit"
     >
       <label
-        class="a-flex"
+        class="a-flex a-shared-form-unit"
         :for="idNameKey"
         :class="{ 'a-flex-label-above': labelAbove }"
       >
@@ -21,8 +21,8 @@
         <div
           v-if="label !== '' && flagLabelFirst"
           :class="[
-            'a-item label-left',
-            { 'a-form btn-a': type === 'file' }
+            'a-shared-form-caption label-left',
+            { 'a-shared-form-interactive a-shared-btn': type === 'file' }
           ]"
           :style="computedStyleLabel"
         >
@@ -33,7 +33,7 @@
 
         <!-- Input -->
         <div
-          class="a-item a-input"
+          class="a-shared-form-interactive-wrapper"
           :style="computedStyleInput"
         >
 
@@ -54,9 +54,9 @@
             :multiple="multiple"
             :disabled="disabled"
             :class="[
-              'a-form',
+              'a-shared-form-interactive',
               { 'displayNone': computedFlagDisplayNone },
-              { 'btn-a': typeButton.includes(type) },
+              { 'a-shared-btn': typeButton.includes(type) },
             ]"
             :aria-label="placeholder"
             @input="onInput"
@@ -79,7 +79,7 @@
         <!-- Label Right -->
         <div
           v-if="label !== '' && !flagLabelFirst"
-          class="a-item label-right"
+          class="a-shared-form-caption label-right"
           :style="computedStyleLabel"
         >
           <span>{{ label }}</span>
@@ -488,17 +488,17 @@ export default {
 };
 </script>
 <style scoped lang="scss">
-.aInput {
+.a-shared-form-unit {
   flex: 0 1 auto;
   max-width: 99%;
   min-width: 0;
   margin: 0;
 
-  &.aInput-edit:not(.aInput-fixed-width) {
+  &.a-shared-form-unit-edit:not(.a-shared-form-unit-fixed-width) {
     flex: 1 1 10rem;
   }
 
-  &.aInput-edit.aInput-fit-content {
+  &.a-shared-form-unit-edit.a-shared-form-unit-fit-content {
     flex: 0 0 auto;
     width: max-content;
   }

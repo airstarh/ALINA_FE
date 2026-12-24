@@ -1,6 +1,6 @@
 <template>
   <div
-    class="StandardButtons a-form-actions"
+    class="StandardButtons a-shared-form-actions"
   >
     <CmpInput
       :modelValue="$t(resetTxt)"
@@ -60,7 +60,7 @@ export default {
   width: max-content;
   max-width: 100%;
 
-  & > .aInput {
+  & > .a-shared-form-unit {
     min-width: 8ch;
   }
 }

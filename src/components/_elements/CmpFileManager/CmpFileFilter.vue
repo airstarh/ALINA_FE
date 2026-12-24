@@ -38,7 +38,7 @@ export default {
   width: 100%;
 }
 
-.file-filter :deep(.aInput) {
+.file-filter :deep(.a-shared-form-unit) {
   width: 100%;
   max-width: 100%;
 }

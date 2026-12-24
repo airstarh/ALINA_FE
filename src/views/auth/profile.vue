@@ -10,17 +10,17 @@
           class="col"
         ></div>
         <div
-          class="col a-form-actions-stack"
+          class="col a-shared-form-actions-stack"
         >
           <sup
             class="f-left text-sm"
           >[ID {{ post.id }}: {{ roleSummary(post) }}]</sup>
           <div
             v-if="CU.ownsOrAdminOrModerator(post.id)"
-            class="a-form-actions-stable"
+            class="a-shared-form-actions-stable"
           >
             <CmpInput
-              :class="{ 'a-form-action-placeholder': !options.modeEdit }"
+              :class="{ 'a-shared-form-action-placeholder': !options.modeEdit }"
               :modelValue="$t('i_delete')"
               modeEdit
               type="button"
@@ -29,7 +29,7 @@
               @click="ajaDeleteUser(post)"
             />
             <CmpInput
-              :class="{ 'a-form-action-placeholder': !options.modeEdit }"
+              :class="{ 'a-shared-form-action-placeholder': !options.modeEdit }"
               :modelValue="$t('i_undo')"
               modeEdit
               type="button"

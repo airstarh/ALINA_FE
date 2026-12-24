@@ -1,7 +1,7 @@
 <template>
   <div
     ref="root"
-    class="aSelect"
+    class="aSelect a-shared-form-unit"
     :style="{ display: componentDisplay }"
   >
     <div
@@ -11,7 +11,7 @@
     >
       <label
         v-if="label"
-        class="aSelect-label"
+        class="a-shared-form-caption aSelect-label"
         :for="idNameKey"
         :style="{ textAlign: labelAbove ? 'left' : labelAlign, width: labelAbove ? '100%' : labelWidth }"
       >{{ label }}</label>
@@ -21,7 +21,7 @@
       >{{ selectedLabels || placeholder }}</span>
       <span
         v-else
-        class="aSelect-field a-form"
+        class="aSelect-field a-shared-form-interactive"
         :class="{ disabled }"
         :style="{ width: inputWidth }"
         @click="open"

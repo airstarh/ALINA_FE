@@ -1,24 +1,25 @@
 <template>
   <div
-    class="aTextarea"
+    class="aTextarea a-shared-form-unit"
     :class="{ 'aTextarea-edit': modeEdit, 'aTextarea-fixed-width': inputWidth }"
     :style="{ display: componentDisplay }"
   >
     <label
       v-if="modeEdit"
-      class="aTextarea-flex"
+      class="aTextarea-flex a-shared-form-unit"
       :class="{ 'aTextarea-label-above': labelAbove }"
       :for="idNameKey"
       :style="{ flexDirection: labelAbove ? 'column' : (flagLabelFirst ? 'row' : 'row-reverse') }"
     >
       <span
         v-if="label"
-        class="aTextarea-label"
+        class="aTextarea-label a-shared-form-caption"
         :style="computedStyleLabel"
       >{{ label }}</span>
       <textarea
         v-if="modeEdit"
         :id="idNameKey"
+        class="a-shared-form-interactive"
         :value="modelValue"
         :placeholder="placeholder"
         :rows="rows"

@@ -31,7 +31,7 @@
             ]"
             :lang="tale.lang"
           >
-            <aInput
+            <CmpInput
               v-model="tale.header"
               :placeholder="$t('Header').toString()"
               :modeEdit="dConf.modeEdit"
@@ -111,7 +111,7 @@
         </template>
 
         <!-- region iframe VIEW -->
-        <aInput
+        <CmpInput
           v-if="!dConf.modeEdit && tale.iframe"
           v-model="tale.iframe"
           :src="tale.iframe"
@@ -154,7 +154,7 @@
               style="gap: 1mm"
             >
               <b-button
-                class="btn-a"
+                class="a-shared-btn"
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'main',
                 }"
@@ -165,7 +165,7 @@
 
               <b-button
                 v-if="CU.isAdmin() || CU.isModerator() || CU.isPrivileged()"
-                class="btn-a"
+                class="a-shared-btn"
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'alias',
                 }"
@@ -176,7 +176,7 @@
 
               <b-button
                 v-if="CU.isAdmin() || CU.isModerator() || CU.isPrivileged()"
-                class="btn-a"
+                class="a-shared-btn"
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'iframe',
                 }"
@@ -187,7 +187,7 @@
 
               <b-button
                 v-if="CU.isAdmin()"
-                class="btn-a"
+                class="a-shared-btn"
                 :class="{
                   'edit-section-button-active': expandedEditBlock === 'body-free',
                 }"
@@ -214,7 +214,7 @@
                     class="mb-3"
                   >
                     <!-- is_header_hidden -->
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_header_hidden"
                       :label="$t('Hide header').toString()"
                       type="checkbox"
@@ -226,7 +226,7 @@
                     class="mb-3"
                   >
                     <!-- is_date_hidden -->
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_date_hidden"
                       :label="$t('Hide date').toString()"
                       type="checkbox"
@@ -238,7 +238,7 @@
                     class="mb-3"
                   >
                     <!-- is_avatar_hidden -->
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_avatar_hidden"
                       :label="$t('Hide avatar').toString()"
                       type="checkbox"
@@ -250,7 +250,7 @@
                     class="mb-3"
                   >
                     <!-- is_social_sharing_hidden -->
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_social_sharing_hidden"
                       :label="$t('Hide social sharing').toString()"
                       type="checkbox"
@@ -262,7 +262,7 @@
                     class="mb-3"
                   >
                     <!-- is_comment_denied -->
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_comment_denied"
                       :label="$t('Comments denied').toString()"
                       type="checkbox"
@@ -274,7 +274,7 @@
                     class="mb-3"
                   >
                     <!-- is_comment_for_owner -->
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_comment_for_owner"
                       :label="$t('Comments only for owner').toString()"
                       type="checkbox"
@@ -291,7 +291,7 @@
                     v-if="CU.isAdmin() || CU.isModerator()"
                     class="mb-3"
                   >
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_sticked"
                       :label="$t('Sticked').toString()"
                       type="checkbox"
@@ -304,7 +304,7 @@
                   <div
                     class="mb-3"
                   >
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_adult_denied"
                       :label="$t('Not for kids').toString()"
                       type="checkbox"
@@ -317,7 +317,7 @@
                   <div
                     class="mb-3"
                   >
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_adv"
                       :label="$t('Advertisement').toString()"
                       type="checkbox"
@@ -330,7 +330,7 @@
                   <div
                     class="mb-3"
                   >
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_draft"
                       :label="$t('Hide on feed').toString()"
                       type="checkbox"
@@ -343,7 +343,7 @@
                   <div
                     class="mb-3"
                   >
-                    <aInput
+                    <CmpInput
                       v-model="tale.is_for_registered"
                       :label="$t('Only for registered users').toString()"
                       type="checkbox"
@@ -357,7 +357,7 @@
                     v-if="CU.isAdmin() || CU.isModerator()"
                     class="mb-3"
                   >
-                    <aInput
+                    <CmpInput
                       v-model="tale.seo_index"
                       :label="$t('SEO Index')"
                       :placeholder="$t('SEO Index')"
@@ -380,7 +380,7 @@
                 {{ taleUrl }}
               </div>
 
-              <aInput
+              <CmpInput
                 v-model="tale.router_alias"
                 :label="$t('Page Alias').toString()"
                 :placeholder="$t('Page Alias').toString()"
@@ -397,7 +397,7 @@
               :model-value="expandedEditBlock === 'iframe'"
               class="mt-3"
             >
-              <aInput
+              <CmpInput
                 v-model="tale.iframe"
                 :src="tale.iframe"
                 :label="$t('iframe')"
@@ -609,7 +609,7 @@ export default {
   name: "TaleUpsert",
 
   components: {
-    aInput:          CmpInput,
+    CmpInput,
     CmpTextarea,
     CmpUserAvatar:   CmpUserAvatar,
     CmpBtnCrud:      CmpBtnCrud,

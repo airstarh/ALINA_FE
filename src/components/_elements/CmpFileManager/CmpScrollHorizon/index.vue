@@ -33,7 +33,7 @@
             <div class="d-flex mt-3 mb-3" style="gap:5mm;">
               <b-button
                 size="sm"
-                class="btn btn-a"
+                class="btn a-shared-btn"
                 @click="$emit('onChange', row, index)">{{ $t("TXT_SUBMIT") }}
               </b-button>
             </div>

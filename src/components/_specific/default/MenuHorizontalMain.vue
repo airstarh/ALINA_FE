@@ -182,7 +182,7 @@
         <li
           class="nav-item zero-menu-language"
         >
-          <aSelect
+          <CmpSelect
             v-model="languageSelected"
             :options="languageList"
             :modeEdit="true"
@@ -297,11 +297,11 @@ import ConfigFrontend from "@/configs/ConfigFrontend";
 import CurrentUser   from "@/services/CurrentUser";
 import ConfigApi     from "@/configs/ConfigApi";
 import CurrentLocale from "@/services/CurrentLocale";
-import aSelect       from "@/components/_elements/CmpSelect/index.vue";
+import CmpSelect     from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "MenuHorizontalMain",
-  components: {aSelect},
+  components: {CmpSelect},
 
   setup: useMobileMenu,
 

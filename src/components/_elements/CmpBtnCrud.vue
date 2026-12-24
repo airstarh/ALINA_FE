@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="CU.ownsOrAdminOrModerator(owner_id) && !pageIsInIframe()"
-    class="a-form-actions a-form-actions-end a-form-actions-fill BtnEditSaveCancelDelete"
+    class="a-shared-form-actions a-shared-form-actions-end a-shared-form-actions-fill BtnEditSaveCancelDelete"
   >
     <!--Edit-->
     <CmpInput

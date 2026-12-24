@@ -661,28 +661,28 @@
         <div
           class="alina-ui-test-unit"
         >
-          <h1>aInput</h1>
-          <br /><aInput
+          <h1>CmpInput</h1>
+          <br /><CmpInput
             v-model="aInputModel"
-          /> <br /><aInput
+          /> <br /><CmpInput
             v-model="aInputModel"
             modeEdit="true"
           />
-          <br /><aInput
+          <br /><CmpInput
             v-model="aInputModel"
             modeEdit="true"
           />
           inline
-          <aInput
+          <CmpInput
             v-model="aInputModel"
             modeEdit="true"
           />
-          <br /><aInput
+          <br /><CmpInput
             v-model="aInputModel"
             modeEdit="true"
             label="Label"
           />
-          <br /><aInput
+          <br /><CmpInput
             v-model="aInputModel"
             modeEdit="true"
             label="Label"
@@ -690,7 +690,7 @@
           />
           <br />
           <div>
-            <aInput
+            <CmpInput
               v-model="aInputModel"
               modeEdit="true"
               label="componentDisplay = block"
@@ -707,9 +707,9 @@
         <div
           class="alina-ui-test-unit"
         >
-          <h1>aSelect</h1>
+          <h1>CmpSelect</h1>
           <p>Local search, single value:</p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectSingle"
             modeEdit
             label="Choice"
@@ -720,7 +720,7 @@
           >
             Nested groups and multiple values:
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectMultiple"
             modeEdit
             multiple
@@ -732,7 +732,7 @@
           >
             Returns the complete selected object:
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectObject"
             modeEdit
             returnObject
@@ -745,7 +745,7 @@
           >
             Remote search (tales; type part of a title):
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectRemote"
             modeEdit
             label="Remote"
@@ -760,7 +760,7 @@
           >
             Label after the select:
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectLabelAfter"
             modeEdit
             label="Label after"
@@ -772,7 +772,7 @@
           >
             Block layout:
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectBlock"
             modeEdit
             label="Block label"
@@ -785,14 +785,14 @@
           >
             Inline selects:
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectInlineOne"
             modeEdit
             label="One"
             :options="aSelectOptions"
           />
           inline text
-          <aSelect
+          <CmpSelect
             v-model="aSelectInlineTwo"
             modeEdit
             label="Two"
@@ -803,7 +803,7 @@
           >
             Empty value forbidden; first enabled option is automatic:
           </p>
-          <aSelect
+          <CmpSelect
             v-model="aSelectRequired"
             modeEdit
             label="Required"
@@ -856,8 +856,8 @@ import CurrentUser                          from "@/services/CurrentUser";
 import UtilsStr                             from "@/Utils/UtilsStr";
 import AlinaTableJson                       from "@/components/_elements/CmpTableJson/index.vue";
 import AlinaFileUploader                    from "@/components/_elements/CmpFileManager/CmpUpload.vue";
-import aInput                               from "@/components/_elements/CmpInput.vue";
-import aSelect                              from "@/components/_elements/CmpSelect/index.vue";
+import CmpInput                             from "@/components/_elements/CmpInput.vue";
+import CmpSelect                            from "@/components/_elements/CmpSelect/index.vue";
 import CmpTextarea                          from "@/components/_elements/CmpTextarea.vue";
 
 export default {
@@ -868,8 +868,8 @@ export default {
     AlinaTableJson,
     AlinaFileUploader,
     BorgEditor,
-    aInput,
-    aSelect,
+    CmpInput,
+    CmpSelect,
     CmpTextarea,
   },
 

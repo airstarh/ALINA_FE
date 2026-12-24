@@ -11,7 +11,7 @@
       >
         👥
       </h1>
-      <aInput
+      <CmpInput
         v-model="search"
         type="text"
         :modeEdit="true"
@@ -111,12 +111,12 @@
 import AjaxAlina from '@/services/AjaxAlina';
 import ConfigApi from '@/configs/ConfigApi';
 import Paginator from '@/components/_elements/CmpPaginator.vue';
-import aInput    from '@/components/_elements/CmpInput.vue';
+import CmpInput  from '@/components/_elements/CmpInput.vue';
 import UtilsStr  from '@/Utils/UtilsStr';
 
 export default {
   name:       'AuthUsers',
-  components: {Paginator, aInput},
+  components: {Paginator, CmpInput},
 
   data()
   {
@@ -226,7 +226,7 @@ export default {
 .users-feed-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
 .users-feed-header h1 { margin: 0; }
 .users-feed-search { flex: 1 1 auto; width: 100%; max-width: none; min-width: 0; }
-.users-feed-search :deep(label), .users-feed-search :deep(.a-input) { width: 100%; }
+.users-feed-search :deep(label), .users-feed-search :deep(.a-shared-form-interactive-wrapper) { width: 100%; }
 .users-feed-search :deep(input) { height: auto; min-height: 2.25rem; }
 .users-feed-list { display: flex; flex-direction: column; gap: 200px; }
 .users-feed-card { display: flex; gap: 7mm; padding: 1rem; border-radius: 1rem; background: #242424; }

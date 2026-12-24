@@ -4,7 +4,7 @@
   >
     <b-button
       v-b-toggle="collapseId"
-      class="btn-a user-admin-toggle"
+      class="a-shared-btn user-admin-toggle"
     >
       🛡 {{ $t('Administrative user data') }}
     </b-button>
@@ -34,7 +34,7 @@
           class="user-admin-form"
           @submit.prevent="save"
         >
-          <aSelect
+          <CmpSelect
             v-model="form.role_ids"
             :options="translatedRoles"
             :modeEdit="true"
@@ -52,21 +52,21 @@
           <div
             class="user-admin-grid"
           >
-            <aInput
+            <CmpInput
               :modelValue="String(form.id)"
               type="text"
               :modeEdit="false"
               :label="$t('ID')"
               componentDisplay="block"
             />
-            <aInput
+            <CmpInput
               v-model="form.mail"
               type="email"
               :modeEdit="true"
               :label="$t('Email')"
               componentDisplay="block"
             />
-            <aInput
+            <CmpInput
               v-model="form.password"
               type="password"
               :modeEdit="true"
@@ -74,21 +74,21 @@
               :placeholder="$t('Leave empty to keep the current password')"
               componentDisplay="block"
             />
-            <aInput
+            <CmpInput
               v-model="form.firstname"
               type="text"
               :modeEdit="true"
               :label="$t('First name')"
               componentDisplay="block"
             />
-            <aInput
+            <CmpInput
               v-model="form.lastname"
               type="text"
               :modeEdit="true"
               :label="$t('Last name')"
               componentDisplay="block"
             />
-            <aInput
+            <CmpInput
               v-model="form.language"
               type="text"
               :modeEdit="true"
@@ -126,7 +126,7 @@
           <div
             class="user-admin-flags"
           >
-            <aInput
+            <CmpInput
               v-model="form.is_verified"
               type="checkbox"
               :modeEdit="true"
@@ -134,7 +134,7 @@
               :trueValue="1"
               :falseValue="0"
             />
-            <aInput
+            <CmpInput
               v-model="form.is_deleted"
               type="checkbox"
               :modeEdit="true"
@@ -157,7 +157,7 @@
             </button>
             <button
               type="submit"
-              class="btn btn-a"
+              class="btn a-shared-btn"
               :disabled="saving || deleting"
             >
               {{ $t(saving ? 'i_loading' : 'Save') }}
@@ -187,14 +187,14 @@
 <script>
 import AjaxAlina         from '@/services/AjaxAlina';
 import ConfigApi         from '@/configs/ConfigApi';
-import aInput            from '@/components/_elements/CmpInput.vue';
-import aSelect           from '@/components/_elements/CmpSelect/index.vue';
+import CmpInput          from '@/components/_elements/CmpInput.vue';
+import CmpSelect         from '@/components/_elements/CmpSelect/index.vue';
 import AlinaDatePicker   from '@/components/_elements/CmpDate.vue';
 import AlinaFileUploader from '@/components/_elements/CmpFileManager/CmpUpload.vue';
 
 export default {
   name:       'UserAdminBlock',
-  components: {aInput, aSelect, AlinaDatePicker, AlinaFileUploader},
+  components: {CmpInput, CmpSelect, AlinaDatePicker, AlinaFileUploader},
 
   props: {
     userId: {type: [Number, String], required: true},
@@ -359,7 +359,7 @@ export default {
 .user-admin-form { display: flex; flex-direction: column; gap: 1.25rem; }
 .user-admin-roles { width: 100%; }
 .user-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.user-admin-grid :deep(.aInput), .user-admin-grid :deep(label) { width: 100%; }
+.user-admin-grid :deep(.a-shared-form-unit), .user-admin-grid :deep(label) { width: 100%; }
 .user-admin-dates, .user-admin-flags, .user-admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .user-admin-dates > * { flex: 1 1 18rem; }
 .user-admin-status { margin: 0; padding: 1rem; text-align: center; }

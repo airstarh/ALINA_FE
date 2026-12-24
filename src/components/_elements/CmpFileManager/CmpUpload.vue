@@ -20,7 +20,7 @@
       v-else
     >
       <div
-        class="a-form-actions"
+        class="a-shared-form-actions"
       >
         <CmpInput
           :modelValue="attachedFilesLabel"
