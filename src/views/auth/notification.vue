@@ -404,7 +404,7 @@ export default {
   width: fit-content;
   max-width: 100%;
   height: auto !important;
-  min-height: 7mm !important;
+  min-height: 9mm !important;
   max-height: none !important;
   box-sizing: border-box;
   align-items: center;

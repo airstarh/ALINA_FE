@@ -637,8 +637,8 @@ export default {
   }
 
   & .checkMark {
-    height: 7mm;
-    min-height: 7mm;
+    height: 9mm;
+    min-height: 9mm;
   }
 
   // endregion TEXT/NUMBER
