@@ -25,78 +25,52 @@
         >
           <p>This tool is attended to make editing of complex string easier</p>
         </b-collapse>
-        <form
-          action=""
-          method="post"
-          enctype="multipart/form-data"
-          class="alina-form"
-        >
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="singleLine"
-              label="Single line"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="5"
-              componentDisplay="block"
-            />
-          </div>
-          <StandardButtons
-            :onGo="toDetails"
-            submitTxt="Parse"
-            :submitSuffix="$t('i_down')"
-          />
-        </form>
+        <CmpTextarea
+          v-model="singleLine"
+          label="Single line"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="5"
+          componentDisplay="block"
+        />
+        <CmpBtnYesNo
+          :onGo="toDetails"
+          submitTxt="Parse"
+          :submitSuffix="$t('i_down')"
+        />
         <!-- ################################################## -->
 
-        <div
-          class="row"
-        >
-          <div
-            class="col"
-          >
-            <div
-              class="form-group mt-3"
-            >
-              <CmpInput
-                v-model="delimiter"
-                type="text"
-                :modeEdit="true"
-                label="DELIMITER"
-                componentDisplay="block"
-                labelWidth="11vw"
-                labelAlign="right"
-              />
-            </div>
-          </div>
-        </div>
+        <div class="a-mrgn-9"></div>
+
+        <CmpInput
+          v-model="delimiter"
+          type="text"
+          :modeEdit="true"
+          label="DELIMITER"
+          componentDisplay="block"
+          labelWidth="11vw"
+          labelAlign="right"
+        />
 
         <!-- ################################################## -->
-        <div
-          class="bg-dark p-1 mt-3"
-        >
-          <StandardButtons
-            :onGo="fromDetails"
-            submitTxt="Un-Parse"
-            :submitSuffix="$t('i_up')"
-          />
+        <div class="a-mrgn-9"></div>
+        <CmpBtnYesNo
+          :onGo="fromDetails"
+          submitTxt="Un-Parse"
+          :submitSuffix="$t('i_up')"
+        />
 
-          <!--pathnameMultiline-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="multiLine"
-              label="Multi-line"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="15"
-              componentDisplay="block"
-            />
-          </div>
-        </div>
+        <div class="a-mrgn-3"></div>
+
+        <!--pathnameMultiline-->
+        <CmpTextarea
+          v-model="multiLine"
+          label="Multi-line"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="15"
+          componentDisplay="block"
+        />
       </div>
     </div>
   </div>
@@ -104,13 +78,13 @@
 </template>
 
 <script>
-import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import CmpInput        from "@/components/_elements/CmpInput.vue";
-import CmpTextarea     from "@/components/_elements/CmpTextarea.vue";
+import CmpBtnYesNo from "../components/_elements/CmpBtnYesNo.vue";
+import CmpInput    from "@/components/_elements/CmpInput.vue";
+import CmpTextarea from "@/components/_elements/CmpTextarea.vue";
 export default {
   name:       "CliParser",
   components: {
-    StandardButtons,
+    CmpBtnYesNo,
     CmpInput,
     CmpTextarea,
   },
