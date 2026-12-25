@@ -8,263 +8,214 @@
       <div
         class="col-6"
       >
-        <form
-          action=""
-          method="post"
-          enctype="multipart/form-data"
-        >
-          <h2>
-            Request <span><button
-              type="button"
-              @click="log"
-            >LOG</button></span>
-          </h2>
-          <CmpBtnYesNo
-            :onGo="runAJax"
-          />
-          <div
-            class="m-3"
+        <h2>
+          Request <span><button
+            type="button"
+            @click="log"
+          >LOG</button></span>
+        </h2>
+        <CmpBtnYesNo
+          :onGo="runAJax"
+        />
+        <div class="a-mrgn-3">
+          <button
+            class="a-shared-btn a-shared-btn-primary"
+            type="button"
+            @click="cleanUpPreDefinedSets"
           >
-            <b-button
-              variant="primary"
-              @click="cleanUpPreDefinedSets"
-            >
-              Clean-up Query Parameters
-            </b-button>
-          </div>
+            Clean-up Query Parameters
+          </button>
+        </div>
+        <div class="a-mrgn-3"></div>
+        <CmpInput
+          v-model="reqUri"
+          idNameKey="reqUri"
+          type="text"
+          :modeEdit="true"
+          label="URI"
+          componentDisplay="block"
+        />
+        <!--##################################################-->
+        <!--##################################################-->
+        <!--##################################################-->
+        <div class="row a-mrgn-5">
           <div
-            class="form-group mt-3"
+            class="col-3"
           >
-            <CmpInput
-              v-model="reqUri"
-              idNameKey="reqUri"
-              type="text"
-              :modeEdit="true"
-              label="URI"
-              componentDisplay="block"
-            />
-          </div>
-          <!--##################################################-->
-          <!--##################################################-->
-          <!--##################################################-->
-          <div
-            class="row mt-5 mb-5"
-          >
-            <div
-              class="col-3"
-            >
-              <CmpSelect
-                v-model="reqMethod"
-                idNameKey="reqMethod"
-                :options="reqMethods"
-                label="Method"
-                :labelAbove="true"
-                :modeEdit="true"
-                :searchable="false"
-                componentDisplay="block"
-              />
-            </div>
-
-            <div
-              class="col-3"
-            >
-              <CmpSelect
-                v-model="mode"
-                idNameKey="reqMode"
-                :options="modes"
-                label="Mode"
-                :labelAbove="true"
-                :modeEdit="true"
-                :searchable="false"
-                componentDisplay="block"
-              />
-            </div>
-
-            <div
-              class="col-3"
-            >
-              <CmpSelect
-                v-model="credentials"
-                idNameKey="reqCredentials"
-                :options="credentialsList"
-                label="Credential"
-                :labelAbove="true"
-                :modeEdit="true"
-                :searchable="false"
-                componentDisplay="block"
-              />
-            </div>
-
-            <div
-              class="col-3"
-            >
-              <CmpSelect
-                v-model="enctype"
-                idNameKey="reqEnctype"
-                :options="enctypes"
-                label="Enctype"
-                :labelAbove="true"
-                :modeEdit="true"
-                :searchable="false"
-                componentDisplay="block"
-              />
-            </div>
-          </div>
-          <!--##################################################-->
-          <!--##################################################-->
-          <!--##################################################-->
-          <div
-            class="row"
-          >
-            <div
-              class="col-sm"
-            >
-              <CmpInput
-                type="file"
-                :modeEdit="true"
-                label="Select an image"
-                accept="image/*"
-                :multiple="true"
-                idNameKey="userfile"
-                @change="onChangeFileField"
-              />
-            </div>
-          </div>
-          <!--##################################################-->
-          <!--##################################################-->
-          <!--##################################################-->
-          <div
-            class="row"
-          >
-            <div
-              class="col-sm"
-            >
-              <div
-                class="form-group mt-3"
-              >
-                <CmpTextarea
-                  v-model="reqGetTxt"
-                  idNameKey="reqGet"
-                  label="GET"
-                  :labelAbove="true"
-                  :modeEdit="true"
-                  :rows="11"
-                  componentDisplay="block"
-                />
-              </div>
-            </div>
-            <div
-              class="col-sm"
-            >
-              <div
-                class="form-group mt-3"
-              >
-                <CmpTextarea
-                  v-model="reqPostTxt"
-                  idNameKey="reqPost"
-                  label="POST"
-                  :labelAbove="true"
-                  :modeEdit="true"
-                  :rows="11"
-                  componentDisplay="block"
-                />
-                <div
-                  class="form-check"
-                >
-                  <CmpInput
-                    id="reqFlagPostRaw"
-                    v-model="reqFlagPostRaw"
-                    type="checkbox"
-                    :modeEdit="true"
-                    label="reqFlagPostRaw"
-                    :trueValue="true"
-                    :falseValue="false"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="reqHeadersTxt"
-              idNameKey="reqHeaders"
-              label="Headers"
+            <CmpSelect
+              v-model="reqMethod"
+              idNameKey="reqMethod"
+              :options="reqMethods"
+              label="Method"
               :labelAbove="true"
               :modeEdit="true"
-              :rows="5"
-              componentDisplay="block"
-            />
-          </div>
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="reqCookieTxt"
-              idNameKey="reqCookieTxt"
-              label="Cookies"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="5"
-              componentDisplay="block"
-            />
-          </div>
-          <CmpBtnYesNo
-            :onGo="runAJax"
-          />
-        </form>
-      </div>
-      <!--##################################################-->
-      <!--##################################################-->
-      <!--##################################################-->
-      <div
-        class="col-6 bg-dark"
-      >
-        <div
-          class="mt-3"
-        >
-          <h2>Response</h2>
-          <div
-            class="mt-3"
-          >
-            <CmpInput
-              v-model="urlRes"
-              idNameKey="urlRes"
-              type="text"
-              :modeEdit="true"
-              label="URI"
+              :searchable="false"
               componentDisplay="block"
             />
           </div>
 
           <div
-            class="mt-3"
+            class="col-3"
           >
-            <CmpTextarea
-              v-model="respBodyTxt"
-              idNameKey="respBodyTxt"
-              label="Body"
+            <CmpSelect
+              v-model="mode"
+              idNameKey="reqMode"
+              :options="modes"
+              label="Mode"
               :labelAbove="true"
               :modeEdit="true"
-              :rows="11"
+              :searchable="false"
               componentDisplay="block"
             />
           </div>
+
           <div
-            class="mt-3"
+            class="col-3"
           >
-            <CmpTextarea
-              v-model="respHeaderTxt"
-              idNameKey="respHeaderTxt"
-              label="Headers"
+            <CmpSelect
+              v-model="credentials"
+              idNameKey="reqCredentials"
+              :options="credentialsList"
+              label="Credential"
               :labelAbove="true"
               :modeEdit="true"
-              :rows="11"
+              :searchable="false"
+              componentDisplay="block"
+            />
+          </div>
+
+          <div
+            class="col-3"
+          >
+            <CmpSelect
+              v-model="enctype"
+              idNameKey="reqEnctype"
+              :options="enctypes"
+              label="Enctype"
+              :labelAbove="true"
+              :modeEdit="true"
+              :searchable="false"
               componentDisplay="block"
             />
           </div>
         </div>
+        <!--##################################################-->
+        <!--##################################################-->
+        <!--##################################################-->
+        <div class="row a-mrgn-3">
+          <div
+            class="col-sm"
+          >
+            <CmpInput
+              type="file"
+              :modeEdit="true"
+              label="Select an image"
+              accept="image/*"
+              :multiple="true"
+              idNameKey="userfile"
+              @change="onChangeFileField"
+            />
+          </div>
+        </div>
+        <!--##################################################-->
+        <!--##################################################-->
+        <!--##################################################-->
+        <div class="row a-mrgn-3">
+          <div
+            class="col-sm"
+          >
+            <CmpTextarea
+              v-model="reqGetTxt"
+              idNameKey="reqGet"
+              label="GET"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="11"
+              componentDisplay="block"
+            />
+          </div>
+          <div
+            class="col-sm"
+          >
+            <CmpTextarea
+              v-model="reqPostTxt"
+              idNameKey="reqPost"
+              label="POST"
+              :labelAbove="true"
+              :modeEdit="true"
+              :rows="11"
+              componentDisplay="block"
+            />
+            <div class="a-mrgn-3"></div>
+            <CmpInput
+              id="reqFlagPostRaw"
+              v-model="reqFlagPostRaw"
+              type="checkbox"
+              :modeEdit="true"
+              label="reqFlagPostRaw"
+              :trueValue="true"
+              :falseValue="false"
+            />
+          </div>
+        </div>
+        <div class="a-mrgn-3"></div>
+        <CmpTextarea
+          v-model="reqHeadersTxt"
+          idNameKey="reqHeaders"
+          label="Headers"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="5"
+          componentDisplay="block"
+        />
+        <div class="a-mrgn-3"></div>
+        <CmpTextarea
+          v-model="reqCookieTxt"
+          idNameKey="reqCookieTxt"
+          label="Cookies"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="5"
+          componentDisplay="block"
+        />
+        <div class="a-mrgn-3"></div>
+        <CmpBtnYesNo
+          :onGo="runAJax"
+        />
+      </div>
+      <!--##################################################-->
+      <!--##################################################-->
+      <!--##################################################-->
+      <div class="col-6">
+        <h2>Response</h2>
+        <CmpInput
+          v-model="urlRes"
+          idNameKey="urlRes"
+          type="text"
+          :modeEdit="true"
+          label="URI"
+          componentDisplay="block"
+        />
+        <div class="a-mrgn-3"></div>
+        <CmpTextarea
+          v-model="respBodyTxt"
+          idNameKey="respBodyTxt"
+          label="Body"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="11"
+          componentDisplay="block"
+        />
+        <div class="a-mrgn-3"></div>
+        <CmpTextarea
+          v-model="respHeaderTxt"
+          idNameKey="respHeaderTxt"
+          label="Headers"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="11"
+          componentDisplay="block"
+        />
       </div>
     </div>
     <div
@@ -273,9 +224,7 @@
       <div
         class="col-sm"
       >
-        <div
-          class="m-5"
-        >
+        <div class="a-mrgn-5">
           <label>iframe</label>
         </div>
       </div>
