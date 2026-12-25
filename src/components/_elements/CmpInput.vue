@@ -2,13 +2,13 @@
   <div
     class="a-shared-form-unit notranslate"
     :class="{
-      'a-shared-form-unit-edit': modeEdit,
-      'a-shared-form-unit-fixed-width': inputWidth,
-      'a-shared-form-unit-fit-content': fitContent,
-      'a-shared-form-unit-grow': grow,
-      'a-shared-form-unit-block': componentDisplay === 'block' && !typeButton.includes(type),
-      'a-shared-form-unit-choice': type === 'checkbox' || type === 'radio',
-      'a-shared-form-unit-file': type === 'file',
+      'a-private-input-edit': modeEdit,
+      'a-private-input-fixed-width': inputWidth,
+      'a-private-input-fit-content': fitContent,
+      'a-private-input-grow': grow,
+      'a-private-input-block': componentDisplay === 'block' && !typeButton.includes(type),
+      'a-private-input-choice': type === 'checkbox' || type === 'radio',
+      'a-private-input-file': type === 'file',
     }"
     :style="{ display: componentDisplay }"
   >
@@ -544,7 +544,7 @@ export default {
   min-width: 0;
   margin: 0;
 
-  &.a-shared-form-unit-file {
+  &.a-private-input-file {
     width: 100%;
     max-width: 100%;
     flex: 1 1 100%;
@@ -555,28 +555,28 @@ export default {
     }
   }
 
-  &.a-shared-form-unit-edit:not(.a-shared-form-unit-fixed-width) {
+  &.a-private-input-edit:not(.a-private-input-fixed-width) {
     flex: 1 1 10rem;
   }
 
-  &.a-shared-form-unit-edit.a-shared-form-unit-fit-content {
+  &.a-private-input-edit.a-private-input-fit-content {
     flex: 0 0 auto;
     width: max-content;
   }
 
-  &.a-shared-form-unit-grow {
+  &.a-private-input-grow {
     flex: 1 1 0;
     max-width: 100%;
     min-width: 0;
   }
 
-  &.a-shared-form-unit-edit.a-shared-form-unit-block {
+  &.a-private-input-edit.a-private-input-block {
     flex: 0 0 auto;
     width: 100%;
     max-width: 100%;
   }
 
-  &.a-shared-form-unit-choice {
+  &.a-private-input-choice {
     width: max-content;
     max-width: 100%;
 
@@ -640,7 +640,7 @@ export default {
     max-width: 100%;
   }
 
-  &.a-shared-form-unit-block .a-flex-no-caption {
+  &.a-private-input-block .a-flex-no-caption {
     width: 100%;
   }
 
