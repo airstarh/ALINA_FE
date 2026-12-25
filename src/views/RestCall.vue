@@ -9,23 +9,26 @@
         class="col-6"
       >
         <h2>
-          Request <span><button
-            type="button"
-            @click="log"
-          >LOG</button></span>
+          Request
         </h2>
+        <CmpInput
+          modelValue="LOG"
+          type="button"
+          :modeEdit="true"
+          fitContent
+          @click="log"
+        />
         <CmpBtnYesNo
           :onGo="runAJax"
         />
-        <div class="a-mrgn-3">
-          <button
-            class="a-shared-btn a-shared-btn-primary"
-            type="button"
-            @click="cleanUpPreDefinedSets"
-          >
-            Clean-up Query Parameters
-          </button>
-        </div>
+        <div class="a-mrgn-3"></div>
+        <CmpInput
+          modelValue="Clean-up Query Parameters"
+          type="button"
+          :modeEdit="true"
+          fitContent
+          @click="cleanUpPreDefinedSets"
+        />
         <div class="a-mrgn-3"></div>
         <CmpInput
           v-model="reqUri"
@@ -38,7 +41,8 @@
         <!--##################################################-->
         <!--##################################################-->
         <!--##################################################-->
-        <div class="row a-mrgn-5">
+        <div class="a-mrgn-5"></div>
+        <div class="row">
           <div
             class="col-3"
           >
@@ -102,7 +106,8 @@
         <!--##################################################-->
         <!--##################################################-->
         <!--##################################################-->
-        <div class="row a-mrgn-3">
+        <div class="a-mrgn-3"></div>
+        <div class="row">
           <div
             class="col-sm"
           >
@@ -120,7 +125,8 @@
         <!--##################################################-->
         <!--##################################################-->
         <!--##################################################-->
-        <div class="row a-mrgn-3">
+        <div class="a-mrgn-3"></div>
+        <div class="row">
           <div
             class="col-sm"
           >
@@ -187,6 +193,7 @@
       <!--##################################################-->
       <!--##################################################-->
       <div class="col-6">
+        <div class="a-mrgn-5"></div>
         <h2>Response</h2>
         <CmpInput
           v-model="urlRes"
@@ -224,9 +231,8 @@
       <div
         class="col-sm"
       >
-        <div class="a-mrgn-5">
-          <label>iframe</label>
-        </div>
+        <div class="a-mrgn-5"></div>
+        <label>iframe</label>
       </div>
     </div>
   </div>
