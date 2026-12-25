@@ -636,7 +636,6 @@ export default {
         return;
       }
 
-      const _t        = this;
       comment.form_id = "actionUpsert";
       AjaxAlina.newInst({
         method:     "POST",
