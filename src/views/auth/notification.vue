@@ -318,7 +318,7 @@ export default {
 <!--##################################################-->
 <style>
 .notification-page {
-  width: min(96vw, 1200px);
+  width: min(96vw, 1000px);
   margin: 3mm auto;
 }
 
@@ -361,7 +361,7 @@ export default {
   padding: 3mm;
   border: 1px solid #666;
   border-radius: 20px;
-  background: #222 !important;
+  background: #222;
 }
 
 .notification-avatar {
@@ -434,5 +434,6 @@ export default {
 
 .ishown {
   color: gray;
+  background-color: #444;
 }
 </style>
