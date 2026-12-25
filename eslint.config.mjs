@@ -330,6 +330,11 @@ const alignStatementsPlugin = {
 
             if (!attrs || attrs.length === 0) return;
 
+            // Keep compact opening tags on one line.
+            const startTagText = sourceCode.text.slice(node.range[0], node.range[1]);
+
+            if (startTagText.length < 50) return;
+
             const tagIndent  = " ".repeat(node.loc.start.column);
             const attrIndent = tagIndent + "  ";
 

@@ -41,13 +41,15 @@
           :submitSuffix="$t('i_down')"
         />
         <!-- ################################################## -->
-        <!-- ################################################## -->
+        <div class="a-mrgn-9"></div>
         <!-- ################################################## -->
         <CmpBtnYesNo
           :onGo="fromDetailsToUrl"
           submitTxt="Un-Parse"
           :submitSuffix="$t('i_up')"
         />
+
+        <div class="a-mrgn-3"></div>
 
         <CmpInput
           v-model="urlClean"
@@ -60,6 +62,8 @@
           disabled
         />
 
+        <div class="a-mrgn-3"></div>
+
         <!--protocol-->
         <CmpInput
           v-model="protocol"
@@ -70,6 +74,8 @@
           labelWidth="11vw"
           labelAlign="right"
         />
+
+        <div class="a-mrgn-3"></div>
 
         <!--username-->
         <CmpInput
@@ -82,6 +88,8 @@
           labelAlign="right"
         />
 
+        <div class="a-mrgn-3"></div>
+
         <!--password-->
         <CmpInput
           v-model="password"
@@ -92,6 +100,8 @@
           labelWidth="11vw"
           labelAlign="right"
         />
+
+        <div class="a-mrgn-3"></div>
 
         <!--domain-->
         <CmpInput
@@ -104,6 +114,8 @@
           labelAlign="right"
         />
 
+        <div class="a-mrgn-3"></div>
+
         <!--port-->
         <CmpInput
           v-model="port"
@@ -115,6 +127,8 @@
           labelAlign="right"
         />
 
+        <div class="a-mrgn-5"></div>
+
         <!--pathname-->
         <CmpInput
           v-model="pathname"
@@ -122,10 +136,10 @@
           type="text"
           :modeEdit="true"
           componentDisplay="block"
-          labelWidth="11vw"
-          labelAlign="right"
           disabled
         />
+
+        <div class="a-mrgn-3"></div>
 
         <!--pathnameMultiline-->
         <CmpTextarea
@@ -138,6 +152,8 @@
           componentDisplay="block"
         />
 
+        <div class="a-mrgn-5"></div>
+
         <!--getTxt-->
         <CmpInput
           v-model="getTxt"
@@ -147,6 +163,8 @@
           componentDisplay="block"
           disabled
         />
+
+        <div class="a-mrgn-3"></div>
 
         <!--region getJsonString -->
         <CmpTextarea
@@ -160,6 +178,8 @@
         />
         <!--endregion GET JSON-->
 
+        <div class="a-mrgn-5"></div>
+
         <!--hashTxt-->
         <CmpInput
           v-model="hashTxt"
@@ -169,6 +189,8 @@
           componentDisplay="block"
           disabled
         />
+
+        <div class="a-mrgn-3"></div>
 
         <!--hashJsonString-->
         <CmpTextarea
