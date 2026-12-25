@@ -5,7 +5,7 @@
     <b-navbar
       toggleable="lg"
       type="dark"
-      class="corporate-bg-and-text"
+      class="corporate-bg-and-text sss-top-menu"
     >
       <!--################################################## -->
       <!--region ALWAYS-->
@@ -19,7 +19,7 @@
       >
         <b-nav-item
           to="/chat"
-          class="m-2"
+          class="m-2 sss-menu-icon-item"
           :title="$t('Chat')"
           :aria-label="$t('Chat')"
         >
@@ -30,14 +30,14 @@
         <b-nav-item
           v-if="CU.isLoggedIn()"
           to="/tale/upsert"
-          class="m-2"
+          class="m-2 sss-menu-icon-item"
         >
           <span>{{ $t('i_plus_circle_fill') }}</span>
         </b-nav-item>
         <b-nav-item
           v-if="CU.isLoggedIn()"
           to="/notification"
-          class="m-2"
+          class="m-2 sss-menu-icon-item"
         >
           <span>{{ $t('i_info_circle_fill') }}</span>
           <sup
@@ -315,6 +315,13 @@ export default {
 
 <style scoped lang="scss">
 @media (max-width: 991.98px) {
+  .sss-top-menu { align-items: center; padding: 2px !important; }
+  .sss-top-menu :deep(.navbar-nav) { align-items: center; }
+  .sss-top-menu :deep(.nav-item.m-2) { margin: 0 !important; }
+  .sss-top-menu :deep(.nav-link) { display: flex; align-items: center; padding: 2px !important; }
+  .sss-menu-icon-item :deep(.nav-link) { justify-content: center; min-height: 32px; font-size: clamp(.85rem, 4vw, 1.3rem); line-height: 1; }
+  .sss-menu-icon-item :deep(.nav-link span) { display: block; font-size: inherit; line-height: 1; }
+  .sss-top-menu :deep(.navbar-brand), .sss-top-menu :deep(.navbar-toggler), .sss-top-menu :deep(.dropdown-toggle) { display: flex; align-items: center; padding: 2px !important; }
   .zero-menu-user-name { display: none; }
 }
 </style>
