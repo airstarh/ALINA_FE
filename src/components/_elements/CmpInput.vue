@@ -5,6 +5,7 @@
       'a-shared-form-unit-edit': modeEdit,
       'a-shared-form-unit-fixed-width': inputWidth,
       'a-shared-form-unit-fit-content': fitContent,
+      'a-shared-form-unit-grow': grow,
       'a-shared-form-unit-block': componentDisplay === 'block' && !typeButton.includes(type),
       'a-shared-form-unit-choice': type === 'checkbox' || type === 'radio',
       'a-shared-form-unit-file': type === 'file',
@@ -22,6 +23,7 @@
           'a-shared-form-unit': label !== '',
           'a-flex-label-above': labelAbove,
           'a-flex-no-caption': label === '',
+          'a-flex-no-caption-grow': grow && label === '',
         }"
       >
         <!-- Label Left -->
@@ -290,6 +292,11 @@ export default {
       default: null,
     },
 
+    grow: {
+      type:    Boolean,
+      default: false,
+    },
+
     fitContent: {
       type:    Boolean,
       default: false,
@@ -422,7 +429,12 @@ export default {
     {
       const style = {};
 
-      if (this.fitContent)
+      if (this.grow)
+      {
+        style["flex"]  = "1 1 auto";
+        style["width"] = "100%";
+      }
+      else if (this.fitContent)
       {
         style["flex"]  = "0 0 auto";
         style["width"] = "max-content";
@@ -552,6 +564,12 @@ export default {
     width: max-content;
   }
 
+  &.a-shared-form-unit-grow {
+    flex: 1 1 0;
+    max-width: 100%;
+    min-width: 0;
+  }
+
   &.a-shared-form-unit-edit.a-shared-form-unit-block {
     flex: 0 0 auto;
     width: 100%;
@@ -615,6 +633,11 @@ export default {
       flex: 0 0 auto;
       width: max-content;
     }
+  }
+
+  & .a-flex-no-caption-grow {
+    width: 100%;
+    max-width: 100%;
   }
 
   &.a-shared-form-unit-block .a-flex-no-caption {

@@ -249,26 +249,20 @@
               <div
                 style="display: flex; gap: 2mm; width: 100%;"
               >
-                <div style="flex: 0 0 auto;">
-                  <CmpInput
-                    :modelValue="$t('i_clear')"
-                    type="button"
-                    :modeEdit="true"
-                    fitContent
-                    @click="body = ''"
-                  />
-                </div>
-                <div style="flex: 1 1 0; min-width: 0;">
-                  <CmpInput
-                    class="comment-submit"
-                    :modelValue="$t('i_ok')"
-                    type="button"
-                    :modeEdit="true"
-                    inputWidth="100%"
-                    style="width: 100%;"
-                    @click="ajaCommentAdd"
-                  />
-                </div>
+                <CmpInput
+                  :modelValue="$t('i_clear')"
+                  type="button"
+                  :modeEdit="true"
+                  fitContent
+                  @click="body = ''"
+                />
+                <CmpInput
+                  :modelValue="$t('i_ok')"
+                  type="button"
+                  :modeEdit="true"
+                  grow
+                  @click="ajaCommentAdd"
+                />
               </div>
             </div>
           </div>
@@ -821,13 +815,4 @@ export default {
   color: black;
 }
 
-.comment-submit {
-  flex: 1 1 0;
-  min-width: 0;
-
-  :deep(.a-flex-no-caption) {
-    width: 100%;
-    max-width: 100%;
-  }
-}
 </style>
