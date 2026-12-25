@@ -119,44 +119,48 @@
                 <template
                   v-if="CU.ownsOrAdminOrModerator(tale.owner_id)"
                 >
-                  <button
-                    class="btn btn-sm a-shared-btn"
+                  <CmpInput
+                    :modelValue="$t('i_delete')"
+                    type="button"
+                    :modeEdit="true"
+                    fitContent
                     @click="ajaDeleteComment(tale)"
-                  >
-                    {{ $t("i_delete") }}
-                  </button>
-                  <button
+                  />
+                  <CmpInput
                     v-if="!state.feedsInEdit.includes(tale.id)"
-                    class="btn btn-sm a-shared-btn"
+                    :modelValue="$t('i_edit')"
+                    type="button"
+                    :modeEdit="true"
+                    fitContent
                     @click="toggleCommentEditMode(tale)"
-                  >
-                    {{ $t("i_edit") }}
-                  </button>
-                  <button
+                  />
+                  <CmpInput
                     v-if="state.feedsInEdit.includes(tale.id)"
-                    class="btn btn-sm a-shared-btn"
+                    :modelValue="$t('i_undo')"
+                    type="button"
+                    :modeEdit="true"
+                    fitContent
                     @click="commentCancelEdit(tale)"
-                  >
-                    {{ $t("i_undo") }}
-                  </button>
-                  <button
+                  />
+                  <CmpInput
                     v-if="state.feedsInEdit.includes(tale.id)"
-                    class="btn btn-sm a-shared-btn"
+                    :modelValue="$t('i_ok')"
+                    type="button"
+                    :modeEdit="true"
+                    fitContent
                     @click="ajaCommentSave(tale)"
-                  >
-                    {{ $t("i_ok") }}
-                  </button>
+                  />
                 </template>
-                <button
+                <CmpInput
                   v-if="canPinComments"
+                  :modelValue="Number(tale.is_sticked) === 1 ? $t('i_unpin') : $t('i_pin')"
                   type="button"
-                  class="btn btn-sm a-shared-btn"
+                  :modeEdit="true"
+                  fitContent
                   :title="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
-                  :aria-label="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
+                  :placeholder="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
                   @click="ajaSetCommentPinned(tale, Number(tale.is_sticked) === 1 ? 0 : 1)"
-                >
-                  {{ Number(tale.is_sticked) === 1 ? $t("i_unpin") : $t("i_pin") }}
-                </button>
+                />
               </div>
             </div>
             <!--endregion Buttons EDIT CANCEL SUBMIT-->
@@ -238,28 +242,23 @@
             <div
               class="col"
             >
-              <button
-                class="btn btn-sm a-shared-btn"
-                @click="
-                  () =>
-                  {
-                    body = '';
-                  }
-                "
-              >
-                {{ $t("i_clear") }}
-              </button>
             </div>
             <div
               class="col"
             >
-              <button
+              <CmpInput
+                :modelValue="$t('i_clear')"
                 type="button"
-                class="btn btn-lg w-100 a-shared-btn"
+                :modeEdit="true"
+                fitContent
+                @click="body = ''"
+              />
+              <CmpInput
+                :modelValue="$t('i_ok')"
+                type="button"
+                :modeEdit="true"
                 @click="ajaCommentAdd"
-              >
-                {{ $t("i_ok") }}
-              </button>
+              />
             </div>
           </div>
         </div>
@@ -318,6 +317,7 @@ import AlinaStorage            from "@/services/AlinaStorage";
 import UserAvatar              from "@/components/_elements/CmpUserAvatar.vue";
 import AlinaPageGlobalAnalyzer from "@/services/AlinaPageGlobalAnalyzer";
 import BorgEditor              from "@/components/_elements/BorgEditor/index.vue";
+import CmpInput                from "@/components/_elements/CmpInput.vue";
 
 export default {
   name:       "CmpComment",
@@ -326,6 +326,7 @@ export default {
     Paginator,
     Like,
     BorgEditor,
+    CmpInput,
   },
 
   props: {
