@@ -11,13 +11,7 @@
         <h2>
           Request
         </h2>
-        <CmpInput
-          modelValue="LOG"
-          type="button"
-          :modeEdit="true"
-          fitContent
-          @click="log"
-        />
+
         <CmpBtnYesNo
           :onGo="runAJax"
         />
@@ -488,9 +482,6 @@ export default {
       this.objsToTxt();
     },
 
-    log()
-    {
-    }
   }
 };
 </script>
