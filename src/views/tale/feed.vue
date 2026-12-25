@@ -18,12 +18,13 @@
         <div
           class="feed-search-row mb-3"
         >
-          <button
-            class="btn btn-secondary"
+          <CmpInput
+            :modelValue="$t('i_search')"
+            type="button"
+            :modeEdit="true"
+            fitContent
             @click="search"
-          >
-            <span>{{ $t('i_search') }}</span>
-          </button>
+          />
           <CmpInput
             v-model="dataGetParams.txt"
             type="text"
@@ -32,12 +33,13 @@
             placeholder=""
             :modeEdit="true"
           />
-          <button
-            class="btn btn-secondary"
+          <CmpInput
+            :modelValue="$t('i_backspace_fill')"
+            type="button"
+            :modeEdit="true"
+            fitContent
             @click="searchClear"
-          >
-            <span>{{ $t('i_backspace_fill') }}</span>
-          </button>
+          />
         </div>
       </div>
     </div>
@@ -732,6 +734,14 @@ export default {
   align-items: center;
   width: 100%;
   min-width: 0;
+  background-color: #222;
+  padding: 1mm;
+  border-radius: 5px;
+
+  & *
+  {
+    border: none !important;
+  }
 }
 
 .feed-search-row > button {
