@@ -534,7 +534,7 @@ export default {
 
 @container (max-width: 57.999rem) {
   .item-about-info.profile-view {
-    text-align: center;
+    text-align: left;
   }
 
   .profile-name:not(.profile-name-edit) {
