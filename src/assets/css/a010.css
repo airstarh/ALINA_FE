@@ -1,4 +1,4 @@
-// region Common Form Principals
+/* // region Common Form Principals */
 :root {
   --a-shared-control-height: 9mm;
 }
@@ -69,10 +69,9 @@ textarea.a-shared-form-interactive {
   pointer-events: none;
 }
 
-// endregion Common Form Principals
-// # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-// region BUTTONS
-.btn {}
+/* // endregion Common Form Principals */
+/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* // region BUTTONS */
 
 .btn:focus {
   box-shadow: none !important;
@@ -100,7 +99,18 @@ textarea.a-shared-form-interactive {
 }
 
 .a-shared-btn {
-  @extend .a-shared-form-interactive;
+  box-sizing: border-box;
+  width: auto;
+  height: var(--a-shared-control-height);
+  min-height: var(--a-shared-control-height);
+  border: .5px solid #666;
+  border-radius: 8px;
+  padding: 0 2mm;
+  color: inherit;
+  background: #303030;
+  font: inherit;
+  line-height: normal;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,9 +178,9 @@ textarea.a-shared-form-interactive {
   padding-left: 2mm !important;
 }
 
-// endregion BUTTONS
-// # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-// region MODAL
+/* // endregion BUTTONS */
+/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* // region MODAL */
 .modal-dialog {
   .modal-content {
     background-color: #444444;
@@ -191,9 +201,9 @@ textarea.a-shared-form-interactive {
   }
 }
 
-// endregion MODAL
-// # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-// region TEXT UTILS
+/* // endregion MODAL */
+/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* // region TEXT UTILS */
 .wrap-extreme {
   word-wrap: break-all;
   word-break: break-all;
@@ -202,17 +212,39 @@ textarea.a-shared-form-interactive {
   white-space: normal;
 }
 
-.a-mrgn-1 { clear: both; display: block; padding-top: 1mm; }
-.a-mrgn-3 { clear: both; display: block; padding-top: 3mm; }
-.a-mrgn-5 { clear: both; display: block; padding-top: 5mm; }
-.a-mrgn-7 { clear: both; display: block; padding-top: 7mm; }
-.a-mrgn-9 { clear: both; display: block; padding-top: 9mm; }
+.a-mrgn-1 {
+  clear: both;
+  display: block;
+  padding-top: 1mm;
+}
 
-// endregion TEXT UTILS
+.a-mrgn-3 {
+  clear: both;
+  display: block;
+  padding-top: 3mm;
+}
 
-// # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+.a-mrgn-5 {
+  clear: both;
+  display: block;
+  padding-top: 5mm;
+}
 
-// region IMG VIDEO FILES
+.a-mrgn-7 {
+  clear: both;
+  display: block;
+  padding-top: 7mm;
+}
+
+.a-mrgn-9 {
+  clear: both;
+  display: block;
+  padding-top: 9mm;
+}
+
+/* // endregion TEXT UTILS */
+/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* // region IMG VIDEO FILES */
 .alina-file {
   display: flex;
   flex-direction: column;
@@ -225,21 +257,21 @@ textarea.a-shared-form-interactive {
   border-radius: 10px;
   padding-top: 2px;
 
-  a,
-  a:hover,
-  a:focus {
+  & a,
+  & a:hover,
+  & a:focus {
     text-decoration: none;
     color: white;
   }
 
-  .text {
+  & .text {
     flex: 0 1 auto;
 
     border-radius: 10px;
     padding: 2px;
   }
 
-  .icon {
+  & .icon {
     /* Takes remaining vertical space */
     flex: 1 1 auto;
 
@@ -253,10 +285,10 @@ textarea.a-shared-form-interactive {
     justify-content: center;
     /* Horizontal centering */
 
-    .thumbnail,
-    svg,
-    img,
-    video {
+    & .thumbnail,
+    & svg,
+    & img,
+    & video {
       border-radius: 10px;
       /* Fill the container's height */
       height: 100%;
@@ -276,7 +308,7 @@ textarea.a-shared-form-interactive {
       object-position: top;
     }
 
-    audio {
+    & audio {
       display: block;
       width: 99%;
     }
@@ -284,10 +316,10 @@ textarea.a-shared-form-interactive {
 }
 
 .alina-file.audio {
-  .text {
+  & .text {
     flex: 1 1 100%;
   }
 }
 
-// endregion IMG VIDEO FILES
-// # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+/* // endregion IMG VIDEO FILES */
+/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */

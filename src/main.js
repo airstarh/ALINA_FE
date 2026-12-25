@@ -1,6 +1,6 @@
 import "whatwg-fetch";
 import "bootstrap-vue-next/dist/bootstrap-vue-next.css";
-import "@/assets/css/a010.scss";
+import "@/assets/css/a010.css";
 
 import {createApp}      from "vue";
 import {
