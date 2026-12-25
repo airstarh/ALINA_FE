@@ -1,4 +1,4 @@
-/* // region Common Form Principals */
+/* region Common Form Principals */
 :root {
   --a-shared-control-height: 9mm;
 }
@@ -69,9 +69,9 @@ textarea.a-shared-form-interactive {
   pointer-events: none;
 }
 
-/* // endregion Common Form Principals */
-/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
-/* // region BUTTONS */
+/* endregion Common Form Principals */
+/* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* region BUTTONS */
 
 .btn:focus {
   box-shadow: none !important;
@@ -178,9 +178,9 @@ textarea.a-shared-form-interactive {
   padding-left: 2mm !important;
 }
 
-/* // endregion BUTTONS */
-/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
-/* // region MODAL */
+/* endregion BUTTONS */
+/* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* region MODAL */
 .modal-dialog {
   .modal-content {
     background-color: #444444;
@@ -201,9 +201,9 @@ textarea.a-shared-form-interactive {
   }
 }
 
-/* // endregion MODAL */
-/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
-/* // region TEXT UTILS */
+/* endregion MODAL */
+/* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* region TEXT UTILS */
 .wrap-extreme {
   word-wrap: break-all;
   word-break: break-all;
@@ -242,9 +242,9 @@ textarea.a-shared-form-interactive {
   padding-top: 9mm;
 }
 
-/* // endregion TEXT UTILS */
-/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
-/* // region IMG VIDEO FILES */
+/* endregion TEXT UTILS */
+/* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* region IMG VIDEO FILES */
 .alina-file {
   display: flex;
   flex-direction: column;
@@ -321,5 +321,5 @@ textarea.a-shared-form-interactive {
   }
 }
 
-/* // endregion IMG VIDEO FILES */
-/* // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
+/* endregion IMG VIDEO FILES */
+/* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
