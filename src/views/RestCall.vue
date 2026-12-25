@@ -15,7 +15,9 @@
         <CmpBtnYesNo
           :onGo="runAJax"
         />
+
         <div class="a-mrgn-3"></div>
+
         <CmpInput
           modelValue="Clean-up Query Parameters"
           type="button"
@@ -23,7 +25,9 @@
           fitContent
           @click="cleanUpPreDefinedSets"
         />
+
         <div class="a-mrgn-3"></div>
+
         <CmpInput
           v-model="reqUri"
           idNameKey="reqUri"
@@ -33,9 +37,9 @@
           componentDisplay="block"
         />
         <!--##################################################-->
-        <!--##################################################-->
-        <!--##################################################-->
         <div class="a-mrgn-5"></div>
+        <!--##################################################-->
+
         <div class="row">
           <div
             class="col-3"
@@ -98,9 +102,9 @@
           </div>
         </div>
         <!--##################################################-->
-        <!--##################################################-->
-        <!--##################################################-->
         <div class="a-mrgn-3"></div>
+        <!--##################################################-->
+
         <div class="row">
           <div
             class="col-sm"
@@ -117,9 +121,9 @@
           </div>
         </div>
         <!--##################################################-->
-        <!--##################################################-->
-        <!--##################################################-->
         <div class="a-mrgn-3"></div>
+        <!--##################################################-->
+
         <div class="row">
           <div
             class="col-sm"
@@ -146,7 +150,9 @@
               :rows="11"
               componentDisplay="block"
             />
+
             <div class="a-mrgn-3"></div>
+
             <CmpInput
               id="reqFlagPostRaw"
               v-model="reqFlagPostRaw"
@@ -158,7 +164,9 @@
             />
           </div>
         </div>
+
         <div class="a-mrgn-3"></div>
+
         <CmpTextarea
           v-model="reqHeadersTxt"
           idNameKey="reqHeaders"
@@ -168,7 +176,9 @@
           :rows="5"
           componentDisplay="block"
         />
+
         <div class="a-mrgn-3"></div>
+
         <CmpTextarea
           v-model="reqCookieTxt"
           idNameKey="reqCookieTxt"
@@ -178,7 +188,9 @@
           :rows="5"
           componentDisplay="block"
         />
+
         <div class="a-mrgn-3"></div>
+
         <CmpBtnYesNo
           :onGo="runAJax"
         />
@@ -187,7 +199,6 @@
       <!--##################################################-->
       <!--##################################################-->
       <div class="col-6">
-        <div class="a-mrgn-5"></div>
         <h2>Response</h2>
         <CmpInput
           v-model="urlRes"
@@ -197,7 +208,9 @@
           label="URI"
           componentDisplay="block"
         />
+
         <div class="a-mrgn-3"></div>
+
         <CmpTextarea
           v-model="respBodyTxt"
           idNameKey="respBodyTxt"
@@ -207,7 +220,9 @@
           :rows="11"
           componentDisplay="block"
         />
+
         <div class="a-mrgn-3"></div>
+
         <CmpTextarea
           v-model="respHeaderTxt"
           idNameKey="respHeaderTxt"
@@ -225,8 +240,6 @@
       <div
         class="col-sm"
       >
-        <div class="a-mrgn-5"></div>
-        <label>iframe</label>
       </div>
     </div>
   </div>
