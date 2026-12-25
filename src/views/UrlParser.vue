@@ -121,7 +121,7 @@
           <!--pathname-->
           <CmpInput
             v-model="pathname"
-            label="Path"
+            label="/Path/"
             type="text"
             :modeEdit="true"
             componentDisplay="block"
@@ -148,8 +148,6 @@
             type="text"
             :modeEdit="true"
             componentDisplay="block"
-            labelWidth="11vw"
-            labelAlign="right"
             disabled
           />
 
@@ -172,8 +170,6 @@
             type="text"
             :modeEdit="true"
             componentDisplay="block"
-            labelWidth="11vw"
-            labelAlign="left"
             disabled
           />
 

@@ -9,13 +9,9 @@
 }
 
 .a-shared-form-caption {
-  display: inline-flex;
+  display: inline-block;
   align-items: center;
   box-sizing: border-box;
-}
-
-.a-shared-form-caption.label-left {
-  justify-content: flex-end;
 }
 
 .a-shared-form-interactive {
@@ -72,12 +68,11 @@ textarea.a-shared-form-interactive {
   visibility: hidden;
   pointer-events: none;
 }
+
 // endregion Common Form Principals
 
 // region BUTTONS
-.btn {
-
-}
+.btn {}
 
 .btn:focus {
   box-shadow: none !important;
@@ -125,7 +120,8 @@ textarea.a-shared-form-interactive {
   text-align: center !important;
 
   /* Rounded corners */
-  border-radius: 4px !important; /* or any value you prefer */
+  border-radius: 4px !important;
+  /* or any value you prefer */
 
   /* Font styling */
   font-weight: normal !important;
@@ -171,6 +167,7 @@ textarea.a-shared-form-interactive {
   padding-right: 2mm !important;
   padding-left: 2mm !important;
 }
+
 // endregion BUTTONS
 // region MODAL
 .modal-dialog {
@@ -192,6 +189,7 @@ textarea.a-shared-form-interactive {
     margin-left: auto;
   }
 }
+
 // endregion MODAL
 // region TEXT UTILS
 .wrap-extreme {
@@ -201,6 +199,7 @@ textarea.a-shared-form-interactive {
   hyphens: none;
   white-space: normal;
 }
+
 // endregion TEXT UTILS
 
 // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,12 +235,15 @@ textarea.a-shared-form-interactive {
     /* Takes remaining vertical space */
     flex: 1 1 auto;
 
-    min-height: 0; /* Critical for shrinkage */
+    min-height: 0;
+    /* Critical for shrinkage */
 
     /* Center the SVG */
     display: flex;
-    align-items: flex-start; /* Vertical centering */
-    justify-content: center; /* Horizontal centering */
+    align-items: flex-start;
+    /* Vertical centering */
+    justify-content: center;
+    /* Horizontal centering */
 
     .thumbnail,
     svg,
@@ -278,5 +280,6 @@ textarea.a-shared-form-interactive {
     flex: 1 1 100%;
   }
 }
+
 // endregion IMG VIDEO FILES
 // # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
