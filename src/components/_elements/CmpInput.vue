@@ -22,7 +22,7 @@
         :class="{
           'a-shared-form-unit': label !== '',
           'a-flex-label-above': labelAbove,
-          'a-private-input-no-caption': label === '',
+          'a-flex-no-caption': label === '',
           'a-private-input-no-caption-grow': grow && label === '',
         }"
       >
@@ -624,7 +624,7 @@ export default {
     align-items: stretch;
   }
 
-  & .a-private-input-no-caption {
+  & .a-flex-no-caption {
     flex: 0 0 auto;
     width: max-content;
     max-width: 100%;
@@ -640,7 +640,7 @@ export default {
     max-width: 100%;
   }
 
-  &.a-private-input-block .a-private-input-no-caption {
+  &.a-private-input-block .a-flex-no-caption {
     width: 100%;
   }
 

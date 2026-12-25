@@ -28,10 +28,10 @@
           <CmpInput
             v-model="dataGetParams.txt"
             type="text"
-            class="feed-search-input"
             aria-label="Search"
             placeholder=""
             :modeEdit="true"
+            grow
           />
           <CmpInput
             :modelValue="$t('i_backspace_fill')"
@@ -744,21 +744,4 @@ export default {
   }
 }
 
-.feed-search-row > button {
-  flex: 0 0 auto;
-}
-
-.feed-search-row > .feed-search-input {
-  flex: 1 1 0 !important;
-  width: auto;
-  max-width: none;
-  min-width: 0;
-}
-
-.feed-search-input :deep(.a-flex-no-caption),
-.feed-search-input :deep(.a-shared-form-interactive-wrapper) {
-  width: 100% !important;
-  max-width: 100%;
-  flex: 1 1 auto;
-}
 </style>
