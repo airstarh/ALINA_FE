@@ -25,246 +25,168 @@
         >
           <p>This tool helps read complicated URLs and makes editing of URLs easier.</p>
         </b-collapse>
-        <form
-          action=""
-          method="post"
-          enctype="multipart/form-data"
-          class="alina-form"
-        >
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="url"
-              idNameKey="url"
-              label="URL"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="5"
-              componentDisplay="block"
-            />
-          </div>
-          <StandardButtons
-            :onGo="fromUrlToDetails"
-            submitTxt="Parse"
-            :submitSuffix="$t('i_down')"
-          />
-        </form>
+
+        <CmpTextarea
+          v-model="url"
+          idNameKey="url"
+          label="URL"
+          :labelAbove="true"
+          :modeEdit="true"
+          :rows="5"
+          componentDisplay="block"
+        />
+        <CmpBtnYesNo
+          :onGo="fromUrlToDetails"
+          submitTxt="Parse"
+          :submitSuffix="$t('i_down')"
+        />
         <!-- ################################################## -->
         <!-- ################################################## -->
         <!-- ################################################## -->
         <div
           class="bg-dark p-1 mt-3"
         >
-          <StandardButtons
+          <CmpBtnYesNo
             :onGo="fromDetailsToUrl"
             submitTxt="Un-Parse"
             :submitSuffix="$t('i_up')"
           />
-          <div
-            class="form-group mt-3"
-          >
-            <CmpInput
-              v-model="urlClean"
-              label="Clean URL"
-              type="text"
-              :modeEdit="true"
-              componentDisplay="block"
-              labelWidth="11vw"
-              labelAlign="right"
-              disabled
-            />
-          </div>
+
+          <CmpInput
+            v-model="urlClean"
+            label="Clean URL"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+            disabled
+          />
 
           <!--protocol-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpInput
-              v-model="protocol"
-              label="Protocol"
-              type="text"
-              :modeEdit="true"
-              componentDisplay="block"
-              labelWidth="11vw"
-              labelAlign="right"
-            />
-          </div>
+          <CmpInput
+            v-model="protocol"
+            label="Protocol"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+          />
 
           <!--username-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpInput
-              v-model="username"
-              label="User Name"
-              type="text"
-              :modeEdit="true"
-              componentDisplay="block"
-              labelWidth="11vw"
-              labelAlign="right"
-            />
-          </div>
+          <CmpInput
+            v-model="username"
+            label="User Name"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+          />
 
           <!--password-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpInput
-              v-model="password"
-              label="Password"
-              type="text"
-              :modeEdit="true"
-              componentDisplay="block"
-              labelWidth="11vw"
-              labelAlign="right"
-            />
-          </div>
+          <CmpInput
+            v-model="password"
+            label="Password"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+          />
 
           <!--domain-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpInput
-              v-model="domain"
-              label="Domain"
-              type="text"
-              :modeEdit="true"
-              componentDisplay="block"
-              labelWidth="11vw"
-              labelAlign="right"
-            />
-          </div>
+          <CmpInput
+            v-model="domain"
+            label="Domain"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+          />
 
           <!--port-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpInput
-              v-model="port"
-              label="Port"
-              type="text"
-              :modeEdit="true"
-              componentDisplay="block"
-              labelWidth="11vw"
-              labelAlign="right"
-            />
-          </div>
+          <CmpInput
+            v-model="port"
+            label="Port"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+          />
 
           <!--pathname-->
-          <div
-            class="form-group mt-3"
-          >
-            <div
-              class="input-group"
-            >
-              <span
-                class="input-group-addon btn btn-secondary"
-              >/</span>
-              <CmpInput
-                v-model="pathname"
-                label="Path"
-                type="text"
-                :modeEdit="true"
-                componentDisplay="block"
-                labelWidth="11vw"
-                labelAlign="right"
-                disabled
-              />
-            </div>
-          </div>
+          <CmpInput
+            v-model="pathname"
+            label="Path"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+            disabled
+          />
 
           <!--pathnameMultiline-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="pathnameMultiline"
-              idNameKey="pathnameMultiline"
-              label="Path multilined"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="15"
-              componentDisplay="block"
-            />
-          </div>
+          <CmpTextarea
+            v-model="pathnameMultiline"
+            idNameKey="pathnameMultiline"
+            label="Path multilined"
+            :labelAbove="true"
+            :modeEdit="true"
+            :rows="15"
+            componentDisplay="block"
+          />
 
           <!--getTxt-->
-          <div
-            class="form-group mt-3"
-          >
-            <div
-              class="input-group"
-            >
-              <span
-                class="input-group-addon btn btn-secondary"
-              >?</span>
-              <CmpInput
-                v-model="getTxt"
-                label="Get string"
-                type="text"
-                :modeEdit="true"
-                componentDisplay="block"
-                labelWidth="11vw"
-                labelAlign="right"
-                disabled
-              />
-            </div>
-          </div>
+          <CmpInput
+            v-model="getTxt"
+            label="?Getas string"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="right"
+            disabled
+          />
 
           <!--region getJsonString -->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="getJsonString"
-              idNameKey="getJsonString"
-              label="Get as JSON"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="15"
-              componentDisplay="block"
-            />
-          </div>
+          <CmpTextarea
+            v-model="getJsonString"
+            idNameKey="getJsonString"
+            label="?Get as JSON"
+            :labelAbove="true"
+            :modeEdit="true"
+            :rows="15"
+            componentDisplay="block"
+          />
           <!--endregion GET JSON-->
 
           <!--hashTxt-->
-          <div
-            class="form-group mt-3"
-          >
-            <div
-              class="input-group"
-            >
-              <span
-                class="input-group-addon btn btn-secondary"
-              >#</span>
-              <CmpInput
-                v-model="hashTxt"
-                label="Hash as string"
-                type="text"
-                :modeEdit="true"
-                componentDisplay="block"
-                labelWidth="11vw"
-                labelAlign="right"
-                disabled
-              />
-            </div>
-          </div>
+          <CmpInput
+            v-model="hashTxt"
+            label="#Fragment as string"
+            type="text"
+            :modeEdit="true"
+            componentDisplay="block"
+            labelWidth="11vw"
+            labelAlign="left"
+            disabled
+          />
 
           <!--hashJsonString-->
-          <div
-            class="form-group mt-3"
-          >
-            <CmpTextarea
-              v-model="hashJsonString"
-              idNameKey="hashJsonString"
-              label="Hash as JSON"
-              :labelAbove="true"
-              :modeEdit="true"
-              :rows="15"
-              componentDisplay="block"
-            />
-          </div>
+          <CmpTextarea
+            v-model="hashJsonString"
+            idNameKey="hashJsonString"
+            label="#Fragment as JSON"
+            :labelAbove="true"
+            :modeEdit="true"
+            :rows="15"
+            componentDisplay="block"
+          />
         </div>
       </div>
     </div>
@@ -273,16 +195,16 @@
 </template>
 
 <script>
-import StandardButtons from "../components/_elements/CmpBtnYesNo.vue";
-import CmpInput        from "@/components/_elements/CmpInput.vue";
-import CmpTextarea     from "@/components/_elements/CmpTextarea.vue";
-import UtilsURL        from "@/Utils/UtilsURL";
-import UtilsData       from "@/Utils/UtilsData";
-import UtilsStr        from "@/Utils/UtilsStr";
+import CmpBtnYesNo from "../components/_elements/CmpBtnYesNo.vue";
+import CmpInput    from "@/components/_elements/CmpInput.vue";
+import CmpTextarea from "@/components/_elements/CmpTextarea.vue";
+import UtilsURL    from "@/Utils/UtilsURL";
+import UtilsData   from "@/Utils/UtilsData";
+import UtilsStr    from "@/Utils/UtilsStr";
 export default {
   name:       "UrlParser",
   components: {
-    StandardButtons,
+    CmpBtnYesNo: CmpBtnYesNo,
     CmpInput,
     CmpTextarea,
   },
@@ -381,5 +303,3 @@ export default {
   }
 };
 </script>
-
-<style scoped></style>

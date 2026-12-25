@@ -434,8 +434,8 @@ export default {
       }
       else if (this.componentDisplay === "block" && !this.typeButton.includes(this.type))
       {
-        style["flex"]  = "none";
-        style["width"] = "100%";
+        style["flex"]  = this.label !== "" && !this.labelAbove ? "1 1 0" : "none";
+        style["width"] = this.label !== "" && !this.labelAbove ? "0" : "100%";
       }
 
       return style;
