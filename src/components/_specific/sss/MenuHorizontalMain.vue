@@ -316,11 +316,12 @@ export default {
 <style scoped lang="scss">
 @media (max-width: 991.98px) {
   .sss-top-menu { align-items: center; padding: 2px !important; }
+  .sss-top-menu :deep(.container), .sss-top-menu :deep(.container-fluid) { max-width: none; padding-left: 2px !important; padding-right: 2px !important; }
   .sss-top-menu :deep(.navbar-nav) { align-items: center; }
   .sss-top-menu :deep(.nav-item.m-2) { margin: 0 !important; }
   .sss-top-menu :deep(.nav-link) { display: flex; align-items: center; padding: 2px !important; }
   .sss-menu-icon-item :deep(.nav-link) { justify-content: center; min-height: 32px; font-size: clamp(.85rem, 4vw, 1.3rem); line-height: 1; }
-  .sss-menu-icon-item :deep(.nav-link span) { display: block; font-size: inherit; line-height: 1; }
+  .sss-menu-icon-item :deep(.nav-link span) { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: inherit; line-height: 1; }
   .sss-top-menu :deep(.navbar-brand), .sss-top-menu :deep(.navbar-toggler), .sss-top-menu :deep(.dropdown-toggle) { display: flex; align-items: center; padding: 2px !important; }
   .zero-menu-user-name { display: none; }
 }

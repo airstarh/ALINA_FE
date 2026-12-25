@@ -396,10 +396,12 @@ export default {
 
 @media (max-width: 991.98px) {
   .zero-menu { align-items: center; gap: 2px; padding: 2px; }
+  .zero-menu :deep(.container), .zero-menu :deep(.container-fluid) { max-width: none; padding-left: 2px !important; padding-right: 2px !important; }
   .zero-menu-always, .zero-menu-account { gap: 2px; align-items: center; }
   .zero-menu-icon-item :deep(.nav-link) { display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 2px; font-size: clamp(.85rem, 4vw, 1.3rem); line-height: 1; }
-  .zero-menu-icon-item :deep(.nav-link span) { display: block; font-size: inherit; line-height: 1; }
-  .zero-menu-toggle { margin-right: 2px; padding: 2px; }
+  .zero-menu-icon-item :deep(.nav-link span) { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: inherit; line-height: 1; }
+  .zero-menu :deep(.dropdown-toggle) { display: flex; align-items: center; }
+  .zero-menu-toggle { display: flex; align-items: center; justify-content: center; margin-right: 2px; padding: 2px; }
   .zero-menu-collapse { padding: 2px; }
   .zero-menu :deep(.zero-menu-label), .zero-menu :deep(.zero-menu-user-toggle) { padding: 2px; }
   .zero-menu-user-name { display: none; }
@@ -407,7 +409,7 @@ export default {
   .zero-menu-name-short { display: inline; }
   .zero-menu-brand { display: none; }
   .zero-menu-toggle { order: -1; display: block; flex: 0 0 auto; min-width: 0; border: 0; color: inherit; background: transparent; }
-  .zero-menu-toggle-name { display: block; font-size: .75rem; line-height: 1; }
+  .zero-menu-toggle-name { display: block; font-size: clamp(.75rem, 3.8vw, 1rem); line-height: 1; }
   .zero-menu-collapse { position: absolute; z-index: 1050; top: calc(100% + 3mm); left: 0; right: 0; display: none; border-radius: 0 0 8px 8px; background: var(--corporate-bg); box-shadow: 0 8px 18px #0006; }
   .zero-menu-collapse.is-mobile-open { display: block; }
   .zero-menu-groups { flex-direction: column !important; align-items: stretch; }
