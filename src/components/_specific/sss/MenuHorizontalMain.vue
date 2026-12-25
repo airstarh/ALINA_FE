@@ -146,6 +146,7 @@
               v-model="languageSelected"
               size="sm"
               :options="languageList"
+              style="width: auto;"
             />
           </li>
         </b-navbar-nav>

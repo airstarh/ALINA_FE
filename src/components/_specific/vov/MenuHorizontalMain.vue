@@ -301,7 +301,7 @@ import CmpSelect     from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "MenuHorizontalMain",
-  components: {CmpSelect},
+  components: {CmpSelect: CmpSelect},
 
   setup: useMobileMenu,
 
