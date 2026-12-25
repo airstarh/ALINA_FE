@@ -179,7 +179,7 @@
                 class="a-circle"
               />
               <span
-                class="me-1 ms-1"
+                class="zero-menu-user-name me-1 ms-1"
               >{{ CU.attributes.firstname || CU.attributes.mail || 'ツ' }}</span>
             </template>
             <b-dropdown-item
@@ -312,3 +312,9 @@ export default {
   }
 };
 </script>
+
+<style scoped lang="scss">
+@media (max-width: 991.98px) {
+  .zero-menu-user-name { display: none; }
+}
+</style>

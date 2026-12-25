@@ -395,6 +395,7 @@ export default {
 .zero-menu-user-name { min-width: 0; white-space: nowrap; }
 
 @media (max-width: 991.98px) {
+  .zero-menu-user-name { display: none; }
   .zero-menu-name-full { display: none; }
   .zero-menu-name-short { display: inline; }
   .zero-menu-brand { display: none; }
