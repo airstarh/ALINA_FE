@@ -1,19 +1,19 @@
 <template>
   <div
-    class="aTextarea a-shared-form-unit"
-    :class="{ 'aTextarea-edit': modeEdit, 'aTextarea-fixed-width': inputWidth }"
+    class="a-private-textarea a-shared-form-unit"
+    :class="{ 'a-private-textarea-edit': modeEdit, 'a-private-textarea-fixed-width': inputWidth }"
     :style="{ display: componentDisplay }"
   >
     <label
       v-if="modeEdit"
-      class="aTextarea-flex a-shared-form-unit"
-      :class="{ 'aTextarea-label-above': labelAbove }"
+      class="a-private-textarea-flex a-shared-form-unit"
+      :class="{ 'a-private-textarea-label-above': labelAbove }"
       :for="idNameKey"
       :style="{ flexDirection: labelAbove ? 'column' : (flagLabelFirst ? 'row' : 'row-reverse') }"
     >
       <span
         v-if="label"
-        class="aTextarea-label a-shared-form-caption"
+        class="a-private-textarea-label a-shared-form-caption"
         :style="computedStyleLabel"
       >{{ label }}</span>
       <textarea
@@ -37,17 +37,17 @@
     </label>
     <div
       v-else
-      class="aTextarea-readonly-row"
-      :class="{ 'aTextarea-label-above': labelAbove }"
+      class="a-private-textarea-readonly-row"
+      :class="{ 'a-private-textarea-label-above': labelAbove }"
       :style="{ flexDirection: labelAbove ? 'column' : (flagLabelFirst ? 'row' : 'row-reverse') }"
     >
       <span
         v-if="label"
-        class="aTextarea-label"
+        class="a-private-textarea-label"
         :style="computedStyleLabel"
       >{{ label }}</span>
       <span
-        class="aTextarea-readonly"
+        class="a-private-textarea-readonly"
         :style="computedStyleInput"
       >{{ formatter(modelValue) }}</span>
     </div>
@@ -147,18 +147,18 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.aTextarea {
+.a-private-textarea {
   flex: 0 1 auto;
   max-width: 99%;
   min-width: 0;
   margin: 0;
 }
 
-.aTextarea-edit:not(.aTextarea-fixed-width) {
+.a-private-textarea-edit:not(.a-private-textarea-fixed-width) {
   flex: 1 1 10rem;
 }
 
-.aTextarea-flex {
+.a-private-textarea-flex {
   display: flex;
   flex-wrap: nowrap;
   align-items: flex-start;
@@ -166,30 +166,30 @@ export default {
   width: 100%;
 }
 
-.aTextarea-label-above {
+.a-private-textarea-label-above {
   flex-wrap: nowrap;
   align-items: stretch;
 }
 
-.aTextarea-readonly-row {
+.a-private-textarea-readonly-row {
   display: flex;
   align-items: flex-start;
   gap: 2px;
   width: 100%;
 }
 
-.aTextarea-label,
-.aTextarea-readonly {
+.a-private-textarea-label,
+.a-private-textarea-readonly {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.aTextarea-label {
+.a-private-textarea-label {
   flex: 0 1 auto;
 }
 
 textarea,
-.aTextarea-readonly {
+.a-private-textarea-readonly {
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -207,7 +207,7 @@ textarea {
   resize: vertical;
 }
 
-.aTextarea-label-above textarea {
+.a-private-textarea-label-above textarea {
   flex: 0 0 auto;
   width: 100%;
   min-height: 3em;

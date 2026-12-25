@@ -1,7 +1,7 @@
 <template>
   <div
     ref="root"
-    class="aSelect a-shared-form-unit"
+    class="a-private-select a-shared-form-unit"
     :style="{ display: componentDisplay }"
   >
     <div
@@ -11,29 +11,29 @@
     >
       <label
         v-if="label"
-        class="a-shared-form-caption aSelect-label"
+        class="a-shared-form-caption a-private-select-label"
         :for="idNameKey"
         :style="{ textAlign: labelAbove ? 'left' : labelAlign, width: labelAbove ? '100%' : labelWidth }"
       >{{ label }}</label>
       <span
         v-if="!modeEdit"
-        class="aSelect-readonly"
+        class="a-private-select-readonly"
       >{{ selectedLabels || placeholder }}</span>
       <span
         v-else
-        class="aSelect-field a-shared-form-interactive"
-        :class="{ disabled }"
+        class="a-private-select-field a-shared-form-interactive"
+        :class="{ 'a-private-select-disabled': disabled }"
         :style="{ width: inputWidth }"
         @click="open"
       >
         <span
           v-if="multiple"
-          class="aSelect-chips"
+          class="a-private-select-chips"
         >
           <span
             v-for="option in selectedOptions"
             :key="option.key"
-            class="aSelect-chip"
+            class="a-private-select-chip"
           >
             {{ option.label }}
             <button
@@ -46,7 +46,7 @@
         </span>
         <span
           v-else-if="selectedOptions.length && !query"
-          class="aSelect-single"
+          class="a-private-select-single"
         >{{ selectedOptions[0].label }}</span>
         <input
           :id="idNameKey"
@@ -64,22 +64,22 @@
         <button
           v-if="allowEmpty && clearable && selectedOptions.length && !disabled"
           type="button"
-          class="aSelect-clear"
+          class="a-private-select-clear"
           aria-label="Clear"
           @click.stop="clear"
         >×</button>
         <span
-          class="aSelect-arrow"
+          class="a-private-select-arrow"
         >▾</span>
         <div
           v-if="isOpen"
-          class="aSelect-menu"
+          class="a-private-select-menu"
           role="listbox"
           :aria-multiselectable="multiple"
         >
           <div
             v-if="allowEmpty"
-            class="aSelect-option aSelect-empty"
+            class="a-private-select-option a-private-select-empty"
             role="option"
             :aria-selected="selectedOptions.length === 0"
             @click.stop="chooseEmpty"
@@ -90,7 +90,7 @@
           </div>
           <div
             v-if="loading"
-            class="aSelect-status"
+            class="a-private-select-status"
           >{{ loadingText }}</div>
           <template
             v-else-if="rows.length"
@@ -98,7 +98,7 @@
             <div
               v-for="(row, index) in rows"
               :key="row.key"
-              :class="row.type === 'group' ? 'aSelect-group' : ['aSelect-option', { active: index === activeIndex, selected: isSelected(row), disabled: row.disabled }]"
+              :class="row.type === 'group' ? 'a-private-select-group' : ['a-private-select-option', { 'a-private-select-active': index === activeIndex, 'a-private-select-selected': isSelected(row), 'a-private-select-disabled': row.disabled }]"
               :style="{ paddingLeft: `${6 + row.depth * 14}px` }"
               :role="row.type === 'option' ? 'option' : 'presentation'"
               :aria-selected="row.type === 'option' ? isSelected(row) : undefined"
@@ -111,7 +111,7 @@
           </template>
           <div
             v-else
-            class="aSelect-status"
+            class="a-private-select-status"
           >{{ noOptionsText }}</div>
         </div>
       </span>
@@ -231,23 +231,23 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.aSelect { position:relative; flex:0 1 auto; max-width:99%; min-width:0; margin:0; vertical-align:middle; }
+.a-private-select { position:relative; flex:0 1 auto; max-width:99%; min-width:0; margin:0; vertical-align:middle; }
 .a-flex { display:flex; flex-flow:row nowrap; align-items:center; gap:2px; width:100%; }
 .a-flex-label-above { flex-flow:column nowrap; align-items:stretch; }
-.a-flex-label-above .aSelect-field { flex:0 0 auto; width:100%; box-sizing:border-box; }
-.aSelect-label { flex:0 0 auto; }
-.aSelect-readonly { padding:2px 2mm; }
-.aSelect-field { position:relative; display:flex; flex:1 1 10rem; align-items:center; flex-wrap:wrap; min-width:8rem; width:100%; padding-right:7mm; background:#303030; cursor:pointer; }
-.aSelect-field.disabled { opacity:.6; cursor:not-allowed; }
-.aSelect-field input { flex:1 1 5rem; min-width:3rem; border:0; outline:0; padding:2px; color:inherit; background:transparent; cursor:pointer; }
-.aSelect-field.disabled input { cursor:not-allowed; }
-.aSelect-chips { display:flex; flex-wrap:wrap; gap:2px; }
-.aSelect-chip { border:1px solid #666; border-radius:6px; padding:0 1.5mm; background:#120133; }
-.aSelect-single { position:absolute; left:2mm; right:5mm; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; border:1px solid #666; border-radius:6px; padding:0 8mm 0 1.5mm; background:#120133; }
-.aSelect-chip button,.aSelect-clear { border:0; color:inherit; background:transparent; }
-.aSelect-clear,.aSelect-arrow { position:absolute; right:4mm; cursor:pointer; }.aSelect-clear { right:7mm; z-index:1; }.aSelect-arrow { right:1mm; pointer-events:none; }
-.aSelect-menu { position:absolute; z-index:2000; top:calc(100% + 2px); left:0; right:0; max-height:18rem; overflow:auto; border:1px solid #666; border-radius:8px; background:#222; box-shadow:0 8px 20px #0008; }
-.aSelect-group { padding-top:5px; padding-bottom:3px; font-weight:bold; color:#bbb; }
-.aSelect-option,.aSelect-status { padding:5px 6px; }.aSelect-option { cursor:pointer; }.aSelect-option.active,.aSelect-option:hover { background:#333; }.aSelect-option.selected { background:#120133; }.aSelect-option.disabled { opacity:.45; cursor:not-allowed; }
-.aSelect-empty { border-bottom:1px solid #555; font-style:italic; }
+.a-flex-label-above .a-private-select-field { flex:0 0 auto; width:100%; box-sizing:border-box; }
+.a-private-select-label { flex:0 0 auto; }
+.a-private-select-readonly { padding:2px 2mm; }
+.a-private-select-field { position:relative; display:flex; flex:1 1 10rem; align-items:center; flex-wrap:wrap; min-width:8rem; width:100%; padding-right:7mm; background:#303030; cursor:pointer; }
+.a-private-select-field.a-private-select-disabled { opacity:.6; cursor:not-allowed; }
+.a-private-select-field input { flex:1 1 5rem; min-width:3rem; border:0; outline:0; padding:2px; color:inherit; background:transparent; cursor:pointer; }
+.a-private-select-field.a-private-select-disabled input { cursor:not-allowed; }
+.a-private-select-chips { display:flex; flex-wrap:wrap; gap:2px; }
+.a-private-select-chip { border:1px solid #666; border-radius:6px; padding:0 1.5mm; background:#120133; }
+.a-private-select-chip button,.a-private-select-clear { border:0; color:inherit; background:transparent; }
+.a-private-select-single { position:absolute; left:2mm; right:5mm; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; border:1px solid #666; border-radius:6px; padding:0 8mm 0 1.5mm; background:#120133; }
+.a-private-select-clear,.a-private-select-arrow { position:absolute; right:4mm; cursor:pointer; }.a-private-select-clear { right:7mm; z-index:1; }.a-private-select-arrow { right:1mm; pointer-events:none; }
+.a-private-select-menu { position:absolute; z-index:2000; top:calc(100% + 2px); left:0; right:0; max-height:18rem; overflow:auto; border:1px solid #666; border-radius:8px; background:#222; box-shadow:0 8px 20px #0008; }
+.a-private-select-group { padding-top:5px; padding-bottom:3px; font-weight:bold; color:#bbb; }
+.a-private-select-option,.a-private-select-status { padding:5px 6px; }.a-private-select-option { cursor:pointer; }.a-private-select-option.a-private-select-active,.a-private-select-option:hover { background:#333; }.a-private-select-option.a-private-select-selected { background:#120133; }.a-private-select-option.a-private-select-disabled { opacity:.45; cursor:not-allowed; }
+.a-private-select-empty { border-bottom:1px solid #555; font-style:italic; }
 </style>

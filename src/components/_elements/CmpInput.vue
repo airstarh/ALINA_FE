@@ -22,15 +22,15 @@
         :class="{
           'a-shared-form-unit': label !== '',
           'a-flex-label-above': labelAbove,
-          'a-flex-no-caption': label === '',
-          'a-flex-no-caption-grow': grow && label === '',
+          'a-private-input-no-caption': label === '',
+          'a-private-input-no-caption-grow': grow && label === '',
         }"
       >
         <!-- Label Left -->
         <div
           v-if="label !== '' && flagLabelFirst"
           :class="[
-            'a-shared-form-caption label-left',
+            'a-shared-form-caption a-private-input-label-left',
             { 'a-shared-form-interactive a-shared-btn': type === 'file' }
           ]"
           :style="computedStyleLabel"
@@ -64,7 +64,7 @@
             :readonly="readonly"
             :class="[
               'a-shared-form-interactive',
-              { 'displayNone': computedFlagDisplayNone },
+              { 'a-private-input-hidden': computedFlagDisplayNone },
               { 'a-shared-btn': typeButton.includes(type) },
             ]"
             :aria-label="placeholder"
@@ -75,7 +75,7 @@
 
           <div
             v-if="type === 'checkbox'"
-            class="checkMark"
+            class="a-private-input-check-mark"
           >
             <span
               v-if="internalChecked"
@@ -88,7 +88,7 @@
         <!-- Label Right -->
         <div
           v-if="label !== '' && !flagLabelFirst"
-          class="a-shared-form-caption label-right"
+          class="a-shared-form-caption a-private-input-label-right"
           :style="computedStyleLabel"
         >
           <span>{{ label }}</span>
@@ -624,7 +624,7 @@ export default {
     align-items: stretch;
   }
 
-  & .a-flex-no-caption {
+  & .a-private-input-no-caption {
     flex: 0 0 auto;
     width: max-content;
     max-width: 100%;
@@ -635,12 +635,12 @@ export default {
     }
   }
 
-  & .a-flex-no-caption-grow {
+  & .a-private-input-no-caption-grow {
     width: 100%;
     max-width: 100%;
   }
 
-  &.a-private-input-block .a-flex-no-caption {
+  &.a-private-input-block .a-private-input-no-caption {
     width: 100%;
   }
 
@@ -671,7 +671,7 @@ export default {
     display: block;
   }
 
-  & .checkMark {
+  & .a-private-input-check-mark {
     height: 9mm;
     min-height: 9mm;
   }
@@ -683,7 +683,7 @@ export default {
     display: none;
   }
 
-  & input[type="checkbox"]+.checkMark {
+  & input[type="checkbox"]+.a-private-input-check-mark {
     display: inline-block;
     // position: relative;
     // top: 15px;
@@ -697,13 +697,13 @@ export default {
     background-color: #ff0000;
   }
 
-  & input[type="checkbox"]:checked+.checkMark {
+  & input[type="checkbox"]:checked+.a-private-input-check-mark {
     background-color: #00ff00;
   }
 
   // endregion CHECKBOX
 
-  & .displayNone {
+  & .a-private-input-hidden {
     display: none;
   }
 }
