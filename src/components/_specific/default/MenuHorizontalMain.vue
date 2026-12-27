@@ -421,6 +421,7 @@ export default {
   .zero-menu :deep(.zero-menu-label) { justify-content: flex-start; max-width: none; width: 100%; font-size: .9rem; text-align: left; }
   .zero-menu-account { margin-left: auto !important; }
   .zero-menu :deep(.zero-menu-user-toggle) { max-width: none; }
+  .zero-menu :deep(.zero-menu-user-toggle)::after { display: none; }
   .zero-menu-user-name { font-size: clamp(.62rem, 3vw, .9rem); }
 }
 

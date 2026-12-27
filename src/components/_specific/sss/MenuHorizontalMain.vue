@@ -158,7 +158,7 @@
         >
           <b-nav-item-dropdown
             end
-            toggle-class="corporate-bg-and-text text-decoration-none"
+            toggle-class="corporate-bg-and-text text-decoration-none zero-menu-user-toggle"
           >
             <!-- Using 'button-content' slot -->
             <template
@@ -325,5 +325,6 @@ export default {
   .sss-menu-icon-item :deep(.nav-link span) { display: flex; align-items: center; justify-content: center; width: 32px; height: 36px; font-size: inherit; line-height: 1; }
   .sss-top-menu :deep(.navbar-brand), .sss-top-menu :deep(.navbar-toggler), .sss-top-menu :deep(.dropdown-toggle) { display: flex; align-items: center; padding: 2px !important; }
   .zero-menu-user-name { display: none; }
+  .sss-top-menu :deep(.zero-menu-user-toggle)::after { display: none; }
 }
 </style>
