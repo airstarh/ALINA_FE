@@ -54,7 +54,7 @@
           <button
             class="btn-sm btn-dark"
           >
-            <span>{{ $t('i_check_square_fill') }}</span>
+            <span>{{ $t('i_login') }}</span>
             {{ $t("TXT_LOGIN") }}
           </button>
         </b-nav-item>
@@ -314,6 +314,8 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.sss-top-menu :deep(.zero-menu-user-toggle)::after { display: none; }
+
 @media (max-width: 991.98px) {
   .sss-top-menu { align-items: center; padding: 2px !important; }
   .sss-top-menu :deep(.container), .sss-top-menu :deep(.container-fluid) { max-width: none; padding-left: 2px !important; padding-right: 2px !important; }
@@ -325,6 +327,5 @@ export default {
   .sss-menu-icon-item :deep(.nav-link span) { display: flex; align-items: center; justify-content: center; width: 32px; height: 36px; font-size: inherit; line-height: 1; }
   .sss-top-menu :deep(.navbar-brand), .sss-top-menu :deep(.navbar-toggler), .sss-top-menu :deep(.dropdown-toggle) { display: flex; align-items: center; padding: 2px !important; }
   .zero-menu-user-name { display: none; }
-  .sss-top-menu :deep(.zero-menu-user-toggle)::after { display: none; }
 }
 </style>
