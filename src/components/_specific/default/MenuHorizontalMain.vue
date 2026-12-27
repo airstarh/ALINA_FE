@@ -363,14 +363,14 @@ export default {
 
 <style scoped>
 .a-menu-shell, .a-menu { width: 100%; }
-.a-menu-shell { margin-bottom: 50px !important; }
+.a-menu-shell { container-type: inline-size; margin-bottom: 50px !important; }
 .a-menu { position: relative; display: flex; flex-wrap: nowrap; gap: 3mm; min-width: 0; padding: .25rem clamp(.35rem, 1vw, 1rem); }
 .a-menu-brand, .a-menu-always, .a-menu-account, .a-menu-groups { flex-wrap: nowrap !important; align-items: center; }
 .a-menu-brand { flex: 0 1 auto; min-width: 0; margin-right: 5mm; color: inherit; font-size: clamp(.72rem, 1.5vw, 1rem); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; text-align: left; }
 .a-menu-name-short { display: none; }
 .a-menu-always { flex: 0 0 auto; gap: 3mm; }
 .a-menu-collapse { display: flex; min-width: 0; }
-.a-menu-groups { min-width: 0; gap: 3mm; }
+.a-menu-groups { flex-direction: row; min-width: 0; gap: 3mm; }
 .a-menu-group, .a-menu-icon-item, .a-menu-language { min-width: 0; margin: 0; }
 .a-menu-account { flex: 0 0 auto; min-width: 0; gap: 3mm; }
 .a-menu-account-dropdown { min-width: 0; }
@@ -400,7 +400,8 @@ export default {
 .a-menu-avatar { width: 32px; height: 32px; flex: 0 0 32px; object-fit: cover; }
 .a-menu-user-name { min-width: 0; white-space: nowrap; }
 
-@media (max-width: 991.98px) {
+/* Breakpoint matches Bootstrap lg (991.98px) so the menu stays in sync with navbar-expand-lg. */
+@container (max-width: 991.98px) {
   .a-menu { align-items: center; gap: 2px; padding: 2px; }
   .a-menu :deep(.container), .a-menu :deep(.container-fluid) { max-width: none; padding-left: 2px !important; padding-right: 2px !important; }
   .a-menu-always, .a-menu-account { gap: 2px; align-items: center; }
@@ -428,14 +429,6 @@ export default {
   .a-menu-account { margin-left: auto !important; }
   .a-menu :deep(.a-menu-user-toggle) { max-width: none; }
   .a-menu-user-name { font-size: clamp(.62rem, 3vw, .9rem); }
-}
-
-@media (max-width: 430px) {
-  .a-menu { padding-inline: .2rem; }
-  .a-menu-brand { flex-basis: 1.8rem; font-size: .75rem; }
-  .a-menu-language :deep(.aSelect-field) { padding: 0; }
-  .a-menu-icon-item :deep(.nav-link) { padding: 2px; }
-  .a-menu :deep(.a-menu-user-toggle), .a-menu :deep(.a-menu-label) { padding: 2px; }
   .a-menu-avatar { width: 28px; height: 28px; flex-basis: 28px; }
 }
 </style>
