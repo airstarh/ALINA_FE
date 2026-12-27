@@ -377,7 +377,6 @@ export default {
 .zero-menu :deep(.zero-menu-account-dropdown .dropdown-toggle)::after { display: none; }
 /* bootstrap-icons glyph ink sits high vs text-font strut; own strut centers it, nudge meets the adjacent text */
 .zero-menu-icon-glyph { font-family: "bootstrap-icons", sans-serif; line-height: 1; }
-.zero-menu-account-dropdown .zero-menu-icon-glyph { position: relative; top: .045em; }
 .zero-menu-mobile-home { display: none; margin-right: 5mm; font-weight: 700; }
 .zero-menu-toggle { display: none; margin-right: 5mm; font-weight: 700; }
 .zero-menu-toggle-name { font: inherit; }
