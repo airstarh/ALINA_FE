@@ -31,6 +31,7 @@
         >
           <span
             aria-hidden="true"
+            class="zero-menu-icon-glyph"
           >{{ $t('i_plus_circle_fill') }}</span>
         </b-nav-item>
         <b-nav-item
@@ -42,6 +43,7 @@
         >
           <span
             aria-hidden="true"
+            class="zero-menu-icon-glyph"
           >{{ $t('i_info_circle_fill') }}</span>
           <sup
             v-if="CU.attributes.count_notifications"
@@ -207,6 +209,7 @@
           >
             <span
               aria-hidden="true"
+              class="zero-menu-icon-glyph"
             >{{ $t('i_login') }}</span>
             <span>{{ $t('TXT_LOGIN') }}</span>
           </template>
@@ -372,6 +375,9 @@ export default {
 .zero-menu-account { flex: 0 0 auto; min-width: 0; gap: 3mm; }
 .zero-menu-account-dropdown { min-width: 0; }
 .zero-menu :deep(.zero-menu-account-dropdown .dropdown-toggle)::after { display: none; }
+/* bootstrap-icons glyph ink sits high vs text-font strut; own strut centers it, nudge meets the adjacent text */
+.zero-menu-icon-glyph { font-family: "bootstrap-icons", sans-serif; line-height: 1; }
+.zero-menu-account-dropdown .zero-menu-icon-glyph { position: relative; top: .045em; }
 .zero-menu-mobile-home { display: none; margin-right: 5mm; font-weight: 700; }
 .zero-menu-toggle { display: none; margin-right: 5mm; font-weight: 700; }
 .zero-menu-toggle-name { font: inherit; }
