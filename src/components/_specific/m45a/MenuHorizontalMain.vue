@@ -398,10 +398,12 @@ export default {
   .zero-menu { align-items: center; gap: 2px; padding: 2px; }
   .zero-menu :deep(.container), .zero-menu :deep(.container-fluid) { max-width: none; padding-left: 2px !important; padding-right: 2px !important; }
   .zero-menu-always, .zero-menu-account { gap: 2px; align-items: center; }
-  .zero-menu-icon-item :deep(.nav-link) { display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 2px; font-size: clamp(.85rem, 4vw, 1.3rem); line-height: 1; }
-  .zero-menu-icon-item :deep(.nav-link span) { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: inherit; line-height: 1; }
+  .zero-menu-always { height: 36px; }
+  .zero-menu-icon-item { display: flex; align-items: center; align-self: center; height: 36px; }
+  .zero-menu-icon-item :deep(.nav-link) { display: flex; align-items: center; justify-content: center; align-self: center; height: 36px; min-height: 36px; padding: 2px; font-size: clamp(.85rem, 4vw, 1.3rem); line-height: 1; }
+  .zero-menu-icon-item :deep(.nav-link span) { display: flex; align-items: center; justify-content: center; width: 32px; height: 36px; font-size: inherit; line-height: 1; }
   .zero-menu :deep(.dropdown-toggle) { display: flex; align-items: center; }
-  .zero-menu-toggle { display: flex; align-items: center; justify-content: center; margin-right: 2px; padding: 2px; }
+  .zero-menu-toggle { display: flex; align-items: center; justify-content: center; min-height: 36px; margin-right: 2px; padding: 2px; }
   .zero-menu-collapse { padding: 2px; }
   .zero-menu :deep(.zero-menu-label), .zero-menu :deep(.zero-menu-user-toggle) { padding: 2px; }
   .zero-menu-user-name { display: none; }
