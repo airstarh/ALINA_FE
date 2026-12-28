@@ -38,8 +38,8 @@
           v-if="CU.isLoggedIn()"
           to="/notification"
           class="a-menu-icon-item a-menu-notifications"
-          :title="notificationsLabel"
-          :aria-label="notificationsLabel"
+          :title="$t('Notifications')"
+          :aria-label="$t('Notifications')"
         >
           <span
             aria-hidden="true"
@@ -85,7 +85,7 @@
 
           <b-nav-item-dropdown
             v-if="CU.isLoggedIn()"
-            :text="teamLabel"
+            :text="$t('Team')"
             toggle-class="corporate-bg-and-text text-decoration-none a-menu-label"
             menu-class="corporate-bg-and-text"
             class="a-menu-group"
@@ -93,29 +93,29 @@
             <b-dropdown-item
               to="/auth/users"
             >
-              {{ peopleLabel }}
+              {{ $t('People') }}
             </b-dropdown-item>
             <b-dropdown-item
               :to="{path: '/chat', query: {channel: 1}}"
             >
-              {{ textChatLabel }}
+              {{ $t('Text Chat') }}
             </b-dropdown-item>
             <b-dropdown-item
               href="/apps/vue3video/call?cRoomId=1"
             >
-              {{ videoChatLabel }}
+              {{ $t('Video Chat') }}
             </b-dropdown-item>
             <b-dropdown-item
               v-if="CU.isAdmin()"
               :href="`${ConfigApi.url_base}/admin/users`"
             >
-              User Management
+              {{ $t('User Management') }}
             </b-dropdown-item>
           </b-nav-item-dropdown>
 
           <b-nav-item-dropdown
             v-if="showSoftTools"
-            :text="softToolsLabel"
+            :text="$t('Tools')"
             toggle-class="corporate-bg-and-text text-decoration-none a-menu-label"
             menu-class="corporate-bg-and-text"
             class="a-menu-group"
@@ -123,22 +123,22 @@
             <b-dropdown-item
               :href="`${ConfigApi.url_base}/tools/SerializedDataEditor`"
             >
-              PHP-Serialized Data Editor online
+              {{ $t('PHP Serializer') }}
             </b-dropdown-item>
             <b-dropdown-item
               :href="`${ConfigApi.url_base}/tools/JsonSearchReplaceBeautify`"
             >
-              JSON Search-Replace-Beautify online
+              {{ $t('JSON Parser') }}
             </b-dropdown-item>
             <b-dropdown-item
               to="/UrlParser"
             >
-              URL Parser + URL un-Parser (2 in 1)
+              {{ $t('URL Parser') }}
             </b-dropdown-item>
             <b-dropdown-item
               to="/CliParser"
             >
-              CLI Parser
+              {{ $t('CLI Parser') }}
             </b-dropdown-item>
             <b-dropdown-item
               to="/Informer"
@@ -149,7 +149,7 @@
 
           <b-nav-item-dropdown
             v-if="CU.isAdmin()"
-            :text="hardToolsLabel"
+            :text="$t('Applications')"
             toggle-class="corporate-bg-and-text text-decoration-none a-menu-label"
             menu-class="corporate-bg-and-text"
             class="a-menu-group"
@@ -157,22 +157,22 @@
             <b-dropdown-item
               to="/RestCall"
             >
-              HTTP calls with browser
+              {{ $t('HTTP Browser') }}
             </b-dropdown-item>
             <b-dropdown-item
               :href="`${ConfigApi.url_base}/SendRestApiQueries/BaseCurlCalls`"
             >
-              HTTP calls with server
+              {{ $t('HTTP Server') }}
             </b-dropdown-item>
             <b-dropdown-item
               :href="`${ConfigApi.url_base}/AdminDbManager/DbTablesColumnsInfo`"
             >
-              DB Manager
+              {{ $t('DB Manager') }}
             </b-dropdown-item>
             <b-dropdown-item
               :href="`${ConfigApi.url_base}/addon/cam/`"
             >
-              Borg WebCam
+              {{ $t('Borg WebCam') }}
             </b-dropdown-item>
           </b-nav-item-dropdown>
         </b-navbar-nav>
@@ -270,12 +270,12 @@
           <b-dropdown-item
             to="/tale/upsert"
           >
-            {{ newPostLabel }}
+            {{ $t('Add Tale') }}
           </b-dropdown-item>
           <b-dropdown-item
             to="/notification"
           >
-            {{ notificationsLabel }}
+            {{ $t('Notifications') }}
           </b-dropdown-item>
           <b-dropdown-item
             to="/auth/change_password"
@@ -323,27 +323,9 @@ export default {
   },
 
   computed: {
-    isRussian() { return String(this.languageSelected).toLowerCase().startsWith("ru"); },
-
     showSoftTools() { return this.toolsAllowed || this.CU.isAdmin(); },
 
     userName() { return this.CU.attributes.firstname || this.CU.attributes.mail || "ツ"; },
-
-    teamLabel() { return this.isRussian ? "Команда" : "Team"; },
-
-    peopleLabel() { return this.isRussian ? "Люди" : "People"; },
-
-    textChatLabel() { return this.isRussian ? "Текстовый чат" : "Text chat"; },
-
-    videoChatLabel() { return this.isRussian ? "Видео чат" : "Video chat"; },
-
-    softToolsLabel() { return this.isRussian ? "Инструменты" : "Soft Tools"; },
-
-    hardToolsLabel() { return this.isRussian ? "Приложения" : "Hard Tools"; },
-
-    newPostLabel() { return this.isRussian ? "Новая публикация" : "New post"; },
-
-    notificationsLabel() { return this.isRussian ? "Уведомления" : "Notifications"; },
   },
 
   watch: {
