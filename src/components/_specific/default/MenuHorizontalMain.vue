@@ -105,12 +105,6 @@
             >
               {{ $t('Video Chat') }}
             </b-dropdown-item>
-            <b-dropdown-item
-              v-if="CU.isAdmin()"
-              :href="`${ConfigApi.url_base}/admin/users`"
-            >
-              {{ $t('User Management') }}
-            </b-dropdown-item>
           </b-nav-item-dropdown>
 
           <b-nav-item-dropdown
@@ -168,6 +162,12 @@
               :href="`${ConfigApi.url_base}/AdminDbManager/DbTablesColumnsInfo`"
             >
               {{ $t('DB Manager') }}
+            </b-dropdown-item>
+            <b-dropdown-item
+              v-if="CU.isAdmin()"
+              :href="`${ConfigApi.url_base}/admin/users`"
+            >
+              {{ $t('User Management') }}
             </b-dropdown-item>
             <b-dropdown-item
               :href="`${ConfigApi.url_base}/addon/cam/`"
@@ -296,11 +296,10 @@
 <script>
 import useMobileMenu  from "@/services/useMobileMenu";
 import ConfigFrontend from "@/configs/ConfigFrontend";
-
-import CurrentUser   from "@/services/CurrentUser";
-import ConfigApi     from "@/configs/ConfigApi";
-import CurrentLocale from "@/services/CurrentLocale";
-import CmpSelect     from "@/components/_elements/CmpSelect/index.vue";
+import CurrentUser    from "@/services/CurrentUser";
+import ConfigApi      from "@/configs/ConfigApi";
+import CurrentLocale  from "@/services/CurrentLocale";
+import CmpSelect      from "@/components/_elements/CmpSelect/index.vue";
 
 export default {
   name:       "MenuHorizontalMain",
