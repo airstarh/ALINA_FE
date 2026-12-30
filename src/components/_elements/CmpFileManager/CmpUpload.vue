@@ -363,6 +363,7 @@ export default {
         return;
       }
 
+      this.markJustUploaded([this.dArrFiles[index]]);
       UtilsArray.elsSwap(this.dArrFiles, index, targetIndex);
       this.normalizeFileOrders();
       this.$nextTick(this.pageRecalcIframeHeight);
@@ -381,6 +382,8 @@ export default {
       }
 
       const step = targetIndex < index ? -1 : 1;
+
+      this.markJustUploaded([this.dArrFiles[index]]);
 
       for (let currentIndex = index; currentIndex !== targetIndex; currentIndex += step)
       {
