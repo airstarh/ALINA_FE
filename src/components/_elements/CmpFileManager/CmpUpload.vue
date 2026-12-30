@@ -363,6 +363,7 @@ export default {
         return;
       }
 
+      this.clearJustUploaded();
       this.markJustUploaded([this.dArrFiles[index]]);
       UtilsArray.elsSwap(this.dArrFiles, index, targetIndex);
       this.normalizeFileOrders();
@@ -383,6 +384,7 @@ export default {
 
       const step = targetIndex < index ? -1 : 1;
 
+      this.clearJustUploaded();
       this.markJustUploaded([this.dArrFiles[index]]);
 
       for (let currentIndex = index; currentIndex !== targetIndex; currentIndex += step)
