@@ -242,6 +242,7 @@ export default {
 
       ConfigApi,
       dArrFiles:         [],
+      dJustUploadedIds:  new Set(),
       dOwnLength:        this.ownLength,
       dModeEdit:         this.modeEdit,
       dExpanded:         this.expanded,
@@ -425,6 +426,7 @@ export default {
             UtilsArray.vueSensitiveConcat(_t.dArrFiles, aja.respBody.data);
             _t.dOwnLength = _t.dArrFiles.length;
             _t.loopFiles();
+            _t.refreshJustUploadedFlags();
             _t.pageRecalcIframeHeight();
           }
         },
@@ -454,11 +456,41 @@ export default {
     applyOrdinaryUpload(aja)
     {
       if (aja?.respBody?.meta?.alina_response_success != 1) return;
+      this.markJustUploaded(aja.respBody.data);
       UtilsArray.vueSensitivePrepend(this.dArrFiles, aja.respBody.data);
       this.dOwnLength = this.dArrFiles.length;
 
       if (this.smartOrderingEnabled) this.normalizeFileOrders();
       this.loopFiles();
+    },
+
+    markJustUploaded(rows)
+    {
+      if (!Array.isArray(rows)) return;
+
+      rows.forEach(row =>
+      {
+        if (row?.id == null) return;
+        this.dJustUploadedIds.add(row.id);
+        row.justUploaded = true;
+      });
+    },
+
+    refreshJustUploadedFlags()
+    {
+      this.dArrFiles.forEach(file =>
+      {
+        file.justUploaded = this.dJustUploadedIds.has(file.id);
+      });
+    },
+
+    clearJustUploaded()
+    {
+      this.dJustUploadedIds.clear();
+      this.dArrFiles.forEach(file =>
+      {
+        delete file.justUploaded;
+      });
     },
 
     async onChangeFileField(fileList)
@@ -587,6 +619,7 @@ export default {
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
+            _t.clearJustUploaded();
             UtilsArray.clear(_t.dArrFiles);
             _t.dOwnLength = 0;
             _t.dModeEdit  = false;
@@ -652,6 +685,7 @@ export default {
           {
             if (!remainEditing)
             {
+              _t.clearJustUploaded();
               _t.loadFileList();
               _t.dModeEdit = _t.modeEdit;
             }

@@ -69,6 +69,10 @@ textarea.a-shared-form-interactive {
   pointer-events: none;
 }
 
+.a-shared-just-uploaded {
+  box-shadow: 0 0 30px 1px #00ff00;
+}
+
 /* endregion Common Form Principals */
 /* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
 /* region BUTTONS */
