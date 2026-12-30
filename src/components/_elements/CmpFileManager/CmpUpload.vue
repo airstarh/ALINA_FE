@@ -456,8 +456,27 @@ export default {
     applyOrdinaryUpload(aja)
     {
       if (aja?.respBody?.meta?.alina_response_success != 1) return;
-      this.markJustUploaded(aja.respBody.data);
-      UtilsArray.vueSensitivePrepend(this.dArrFiles, aja.respBody.data);
+
+      // Re-uploading a file already attached to this Entity returns the existing
+      // row (upload contract: one DB.file row per content + Entity, no second row).
+      // Replace the old list entry with the uploaded row instead of duplicating it,
+      // otherwise the stale entry re-overwrites renames on the next bulk save.
+      const uploadedRows = (Array.isArray(aja.respBody.data) ? aja.respBody.data : [])
+        .filter(row => row?.id != null);
+      const uploadedById = new Map(uploadedRows.map(row => [row.id, row]));
+      const uniqueRows   = [...uploadedById.values()];
+      const uploadedIds  = new Set(uploadedById.keys());
+
+      for (let i = this.dArrFiles.length - 1; i >= 0; i--)
+      {
+        if (uploadedIds.has(this.dArrFiles[i]?.id))
+        {
+          this.dArrFiles.splice(i, 1);
+        }
+      }
+
+      this.markJustUploaded(uniqueRows);
+      UtilsArray.vueSensitivePrepend(this.dArrFiles, uniqueRows);
       this.dOwnLength = this.dArrFiles.length;
 
       if (this.smartOrderingEnabled) this.normalizeFileOrders();
