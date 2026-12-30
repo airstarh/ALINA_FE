@@ -131,6 +131,7 @@ export default {
   padding: 3mm;
   border-radius: 30px;
   background-color: #111;
+  box-shadow: inset 0 0 70px 1px #666;
 }
 
 .vertical-file-preview {
