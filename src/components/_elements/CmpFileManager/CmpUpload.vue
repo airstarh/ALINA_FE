@@ -243,6 +243,7 @@ export default {
       ConfigApi,
       dArrFiles:         [],
       dJustUploadedIds:  new Set(),
+      dJustRenewedIds:   new Set(),
       dOwnLength:        this.ownLength,
       dModeEdit:         this.modeEdit,
       dExpanded:         this.expanded,
@@ -363,7 +364,7 @@ export default {
         return;
       }
 
-      this.clearJustUploaded();
+      this.clearJustMarks();
       this.markJustUploaded([this.dArrFiles[index]]);
       UtilsArray.elsSwap(this.dArrFiles, index, targetIndex);
       this.normalizeFileOrders();
@@ -384,7 +385,7 @@ export default {
 
       const step = targetIndex < index ? -1 : 1;
 
-      this.clearJustUploaded();
+      this.clearJustMarks();
       this.markJustUploaded([this.dArrFiles[index]]);
 
       for (let currentIndex = index; currentIndex !== targetIndex; currentIndex += step)
@@ -431,7 +432,7 @@ export default {
             UtilsArray.vueSensitiveConcat(_t.dArrFiles, aja.respBody.data);
             _t.dOwnLength = _t.dArrFiles.length;
             _t.loopFiles();
-            _t.refreshJustUploadedFlags();
+            _t.refreshJustMarks();
             _t.pageRecalcIframeHeight();
           }
         },
@@ -470,17 +471,34 @@ export default {
         .filter(row => row?.id != null);
       const uploadedById = new Map(uploadedRows.map(row => [row.id, row]));
       const uniqueRows   = [...uploadedById.values()];
-      const uploadedIds  = new Set(uploadedById.keys());
+      const existedIds   = new Set(
+        this.dArrFiles.map(file => file?.id).filter(id => id != null)
+      );
 
       for (let i = this.dArrFiles.length - 1; i >= 0; i--)
       {
-        if (uploadedIds.has(this.dArrFiles[i]?.id))
+        if (uploadedById.has(this.dArrFiles[i]?.id))
         {
           this.dArrFiles.splice(i, 1);
         }
       }
 
-      this.markJustUploaded(uniqueRows);
+      uniqueRows.forEach(row =>
+      {
+        row.justUploaded = !existedIds.has(row.id);
+        row.justRenewed  = existedIds.has(row.id);
+
+        if (existedIds.has(row.id))
+        {
+          this.dJustRenewedIds.add(row.id);
+          this.dJustUploadedIds.delete(row.id);
+        }
+        else
+        {
+          this.dJustUploadedIds.add(row.id);
+        }
+      });
+
       UtilsArray.vueSensitivePrepend(this.dArrFiles, uniqueRows);
       this.dOwnLength = this.dArrFiles.length;
 
@@ -500,20 +518,23 @@ export default {
       });
     },
 
-    refreshJustUploadedFlags()
+    refreshJustMarks()
     {
       this.dArrFiles.forEach(file =>
       {
         file.justUploaded = this.dJustUploadedIds.has(file.id);
+        file.justRenewed  = this.dJustRenewedIds.has(file.id);
       });
     },
 
-    clearJustUploaded()
+    clearJustMarks()
     {
       this.dJustUploadedIds.clear();
+      this.dJustRenewedIds.clear();
       this.dArrFiles.forEach(file =>
       {
         delete file.justUploaded;
+        delete file.justRenewed;
       });
     },
 
@@ -643,7 +664,7 @@ export default {
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
-            _t.clearJustUploaded();
+            _t.clearJustMarks();
             UtilsArray.clear(_t.dArrFiles);
             _t.dOwnLength = 0;
             _t.dModeEdit  = false;
@@ -709,7 +730,7 @@ export default {
           {
             if (!remainEditing)
             {
-              _t.clearJustUploaded();
+              _t.clearJustMarks();
               _t.loadFileList();
               _t.dModeEdit = _t.modeEdit;
             }

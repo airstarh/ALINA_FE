@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="['alina-file', pFileJson.fType, displayMode, {'a-shared-just-uploaded': pFileJson.justUploaded}]"
+    :class="['alina-file', pFileJson.fType, displayMode, {'a-shared-just-uploaded': pFileJson.justUploaded, 'a-shared-just-renewed': pFileJson.justRenewed}]"
   >
     <div
       class="icon"
