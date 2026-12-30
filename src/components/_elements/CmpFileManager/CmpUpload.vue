@@ -60,6 +60,17 @@
         />
 
         <CmpInput
+          v-if="dArrFiles.length > 1"
+          :modelValue="$t(sortByName ? 'i_sort_numeric_down' : 'i_sort_alpha_down')"
+          modeEdit
+          type="button"
+          fitContent
+          :title="$t(sortByName ? 'Sort by file order' : 'Sort by name')"
+          :aria-label="$t(sortByName ? 'Sort by file order' : 'Sort by name')"
+          @click="toggleSortByName"
+        />
+
+        <CmpInput
           v-if="dOwnLength && dArrFiles.length > 0"
           :modelValue="viewMode === 'horizontal' ? $t('i_list_ul') : $t('i_layout_three_columns')"
           modeEdit
@@ -95,9 +106,9 @@
         </div>
         <CmpScrollHorizon
           v-if="viewMode === 'horizontal'"
-          :pJson="dArrFiles"
+          :pJson="dArrFilesDisplay"
           :modeEdit="dModeEdit"
-          :smartOrdering="smartOrderingEnabled"
+          :smartOrdering="smartOrderingEnabled && !sortByName"
           @on-delete="onDelete"
           @on-change="onChange"
           @on-move="onMove"
@@ -105,9 +116,9 @@
         />
         <CmpScrollVertical
           v-else
-          :pJson="dArrFiles"
+          :pJson="dArrFilesDisplay"
           :modeEdit="dModeEdit"
-          :smartOrdering="smartOrderingEnabled"
+          :smartOrdering="smartOrderingEnabled && !sortByName"
           @on-delete="onDelete"
           @on-change="onChange"
           @on-move="onMove"
@@ -248,6 +259,7 @@ export default {
       dModeEdit:         this.modeEdit,
       dExpanded:         this.expanded,
       viewMode:          "vertical",
+      sortByName:        false,
       videoUploadActive: false,
       videoJobProgress:  0,
       fileJobSocket:     null,
@@ -259,6 +271,20 @@ export default {
     smartOrderingEnabled()
     {
       return !this.loadByOwner && Boolean(this.smartOrdering);
+    },
+
+    dArrFilesDisplay()
+    {
+      if (!this.sortByName)
+      {
+        return this.dArrFiles;
+      }
+
+      // View-only arrangement: dArrFiles keeps the real file.order sequence,
+      // so saving while name-sorted cannot rewrite the stored order.
+      return [...this.dArrFiles].sort((a, b) =>
+        String(a?.name_human ?? "").localeCompare(String(b?.name_human ?? ""))
+      );
     },
 
     attachedFilesLabel()
@@ -317,6 +343,12 @@ export default {
     toggleViewMode()
     {
       this.viewMode = this.viewMode === "horizontal" ? "vertical" : "horizontal";
+      this.$nextTick(this.pageRecalcIframeHeight);
+    },
+
+    toggleSortByName()
+    {
+      this.sortByName = !this.sortByName;
       this.$nextTick(this.pageRecalcIframeHeight);
     },
 
@@ -617,8 +649,11 @@ export default {
         return;
       }
 
-      const _t    = this;
-      obj.form_id = "actionDelete";
+      const _t        = this;
+      // Emitted indexes follow the displayed arrangement, which may be sorted
+      // by name_human; resolve the real dArrFiles position by identity.
+      const realIndex = this.dArrFiles.indexOf(obj);
+      obj.form_id     = "actionDelete";
       AjaxAlina.newInst({
         method:     "DELETE",
         url:        `${this.dConf.urlFileDelete}/${obj.id}`,
@@ -627,7 +662,7 @@ export default {
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
-            UtilsArray.elRemoveByIndex(_t.dArrFiles, index);
+            UtilsArray.elRemoveByIndex(_t.dArrFiles, realIndex);
             _t.dOwnLength = _t.dArrFiles.length;
 
             if (_t.smartOrderingEnabled && _t.dArrFiles.length > 0)

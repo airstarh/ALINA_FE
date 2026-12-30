@@ -2,9 +2,13 @@ import ConfigFrontend from "@/configs/ConfigFrontend";
 
 const Translations = {
   en: {
-    i_home:  ConfigFrontend.ALINA_FE_NAME_SHORT || document.title,
+    i_home:              ConfigFrontend.ALINA_FE_NAME_SHORT || document.title,
     // bootstrap-icons "box-arrow-in-right" glyph; temporary English-only until voc provides it.
-    i_login: "&#xf1be;",
+    i_login:             "&#xf1be;",
+    // bootstrap-icons "sort-alpha-down" glyph.
+    i_sort_alpha_down:   "&#xf571;",
+    // bootstrap-icons "sort-numeric-down" glyph.
+    i_sort_numeric_down: "&#xf577;",
   },
 
   ru: {
