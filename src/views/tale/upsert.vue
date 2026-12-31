@@ -499,6 +499,7 @@
             :modeEdit="dConf.modeEdit"
             :videoUploadAllowed="tale.is_submitted == 1"
             :ownLength="tale.count_files"
+            :maxFiles="amountFilePerTale"
             :expanded="taleUiState.filesExpanded"
             @update:expanded="handleFilesExpandedChanged"
           />
@@ -587,6 +588,7 @@
 <script>
 import UtilsData                from "@/Utils/UtilsData";
 import ConfigApi                from "@/configs/ConfigApi";
+import ConfigFrontend           from "@/configs/ConfigFrontend";
 import AjaxAlina                from "@/services/AjaxAlina";
 import CurrentUser              from "@/services/CurrentUser";
 import CmpComment               from "@/components/_elements/CmpComment.vue";
@@ -658,6 +660,7 @@ export default {
       UtilsStr,
       CU:                CurrentUser.obj(),
       ConfigApi,
+      amountFilePerTale: ConfigFrontend.ALINA_FE_AMOUNT_FILE_PER_TALE ?? -1,
       expandedEditBlock: null,
       dConf:             {
         url:       `${ConfigApi.url_base}/tale/upsert`,

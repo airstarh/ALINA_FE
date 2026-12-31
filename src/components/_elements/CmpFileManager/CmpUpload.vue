@@ -94,7 +94,7 @@
           class="d-flex justify-content-center"
         >
           <CmpInput
-            v-if="!loadByOwner"
+            v-if="!loadByOwner && !fileLimitReached"
             type="file"
             :modeEdit="dModeEdit"
             accept="*/*"
@@ -214,6 +214,12 @@ export default {
       default: 0,
     },
 
+    // Maximum attached files for the Entity. -1 means unlimited.
+    maxFiles: {
+      type:    Number,
+      default: -1,
+    },
+
     expanded: {
       type:    Boolean,
       default: false,
@@ -291,6 +297,11 @@ export default {
     {
       const count = this.dOwnLength > 0 ? ` ${this.dOwnLength}` : "";
       return `${this.$t("i_file")} ${this.$t("Attached files")}${count}`;
+    },
+
+    fileLimitReached()
+    {
+      return this.maxFiles >= 0 && this.dArrFiles.length >= this.maxFiles;
     },
   },
 
@@ -623,8 +634,37 @@ export default {
       });
     },
 
+    clipFilesToFileLimit(fileList)
+    {
+      const files = Array.from(fileList || []);
+
+      if (this.maxFiles < 0)
+      {
+        return files;
+      }
+
+      const remaining = this.maxFiles - this.dArrFiles.length;
+
+      if (files.length <= remaining)
+      {
+        return files;
+      }
+
+      alert(`File limit reached: maximum ${this.maxFiles} attached files, only ${remaining} of ${files.length} selected files are accepted.`);
+
+      return files.slice(0, remaining);
+    },
+
     async onChangeFileField(fileList)
     {
+      fileList = this.clipFilesToFileLimit(fileList);
+
+      if (!fileList.length)
+      {
+        this.pageRecalcIframeHeight();
+        return;
+      }
+
       const {ordinary, videos} = partitionUploadFiles(fileList);
 
       if (ordinary.length)

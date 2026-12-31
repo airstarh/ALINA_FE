@@ -416,7 +416,7 @@ export default {
         // Level 1 shows newest first (feed style, page 1);
         // deeper levels are chronological threads opened on their last page.
         pageCurrentNumber: this.level == 1 ? "1" : "last",
-        pageSize:          this.level == 1 ? 10 : 10,
+        pageSize:          Number(ConfigFrontend.ALINA_FE_AMOUNT_COMMENT_PER_LEVEL) || 10,
         rowsTotal:         0,
         pagesTotal:        0,
       },

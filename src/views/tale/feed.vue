@@ -282,6 +282,7 @@
 </template>
 <script>
 import ConfigApi                        from "@/configs/ConfigApi";
+import ConfigFrontend                   from "@/configs/ConfigFrontend";
 import AjaxAlina                        from "@/services/AjaxAlina";
 import CmpPaginator                     from "@/components/_elements/CmpPaginator.vue";
 import tale_upsert                      from "@/views/tale/upsert.vue";
@@ -349,7 +350,7 @@ export default {
       feed:           [],
       feedPagination: {
         pageCurrentNumber: 1,
-        pageSize:          10,
+        pageSize:          Number(ConfigFrontend.ALINA_FE_AMOUNT_TALE_PER_PAGE) || 10,
         rowsTotal:         0,
         pagesTotal:        0,
       },
@@ -531,7 +532,10 @@ export default {
         ? 1
         : parseInt(this.$route.query?.pageCurrentNumber || 1, 10);
 
-      this.feedPagination.pageSize = this.$route.query?.pageSize || 10;
+      this.feedPagination.pageSize =
+        this.$route.query?.pageSize
+        || Number(ConfigFrontend.ALINA_FE_AMOUNT_TALE_PER_PAGE)
+        || 10;
       this.ajaGetFeed(options);
     },
 
