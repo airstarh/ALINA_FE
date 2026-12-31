@@ -79,6 +79,7 @@ textarea.a-shared-form-interactive {
 
 .a-shared-highlight {
   background-color: #533a01 !important;
+  /* box-shadow: 0 0 30px 1px #533a01; */
 }
 /* endregion Common Form Principals */
 /* # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # */
