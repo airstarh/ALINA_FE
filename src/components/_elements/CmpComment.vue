@@ -44,7 +44,7 @@
           <div
             class="single-comment mt-5"
             :class="{
-              highlight: $route.query.highlight == tale.id,
+              'a-shared-highlight': $route.query.highlight == tale.id,
               'pinned-comment': Number(tale.is_sticked) === 1,
             }"
           >
@@ -453,6 +453,18 @@ export default {
       return this.level == 3 || this.expandedCollapseIds.includes(this.collapseId);
     },
 
+    // Expand id from the route with Case#1 suppression applied:
+    // when highlight targets the root tale itself, expand is ignored.
+    qExpand()
+    {
+      if (this.$route.query.highlight == this.root_tale_id)
+      {
+        return null;
+      }
+
+      return this.$route.query.expand ?? null;
+    },
+
     // a computed getter
     commentsTotal: function()
     {
@@ -531,21 +543,12 @@ export default {
     ajaGetComments(more = false)
     {
       // #####
-      const q = this.$route.query;
       let GET = {};
 
       // Thread style: chronological replies inside one comment.
       if (this.level > 1)
       {
         GET.thread = 1;
-      }
-
-      if (q.expand && q.expand != this.answer_to_tale_id)
-      {
-        if (this.level == 1)
-        {
-          GET.expand = q.expand;
-        }
       }
 
       // #####
@@ -739,13 +742,11 @@ export default {
 
     processQuery()
     {
-      const q    = this.$route.query;
-      let idRoot = null;
-      let idAnsw = null;
+      const expandId = this.qExpand;
 
-      if (q.expand)
+      if (expandId)
       {
-        idRoot = `comment-collapse-${this.root_tale_id}`;
+        const idRoot = `comment-collapse-${this.root_tale_id}`;
 
         if (!this.AlinaStorage.Comment.expanded.includes(idRoot))
         {
@@ -755,9 +756,9 @@ export default {
         //#####
         this.displayedFeed.forEach((e) =>
         {
-          if (e.id == q.expand)
+          if (e.id == expandId)
           {
-            idAnsw = `comment-collapse-${q.expand}`;
+            const idAnsw = `comment-collapse-${expandId}`;
 
             if (!this.AlinaStorage.Comment.expanded.includes(idAnsw))
             {
@@ -829,10 +830,6 @@ export default {
 
 .pinned-comment {
   background-color: #120133;
-}
-
-.highlight {
-  background-color: #533a01;
 }
 
 // Feed style (level 1): the new-comment editor goes on top of the list.

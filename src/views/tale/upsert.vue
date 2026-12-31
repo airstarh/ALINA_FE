@@ -13,7 +13,13 @@
     ]"
   >
     <div
-      :class="['row', 'g-0', `alina-tale-id-${tale.id}`, pageIsInIframe || pFlagInFeed ? '' : 'divine-shadow']"
+      :class="[
+        'row',
+        'g-0',
+        `alina-tale-id-${tale.id}`,
+        pageIsInIframe || pFlagInFeed ? '' : 'divine-shadow',
+        {'a-shared-highlight': $route.query.highlight == tale.id},
+      ]"
     >
       <div
         class="col-12"
