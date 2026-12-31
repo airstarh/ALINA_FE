@@ -811,8 +811,7 @@ export default {
 }
 
 .highlight {
-  background-color: #ffb200;
-  color: black;
+  background-color: #533a01;
 }
 
 </style>

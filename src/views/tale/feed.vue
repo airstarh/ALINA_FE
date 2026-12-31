@@ -99,6 +99,7 @@
                     class="col btn btn-sm cursor-pointer"
                     @click="scrollToClassName('alina-feed-start')"
                   >
+                    {{ tale.is_draft ? $t("i_private") : '' }}
                     {{ tale.is_sticked ? $t("i_pin") : $t("i_up") + $t("i_up") }}
                   </div>
                   &nbsp;

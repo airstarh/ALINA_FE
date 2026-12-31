@@ -491,18 +491,60 @@ export default {
       }).go();
     },
 
-    applyOrdinaryUpload(aja)
+    async uploadOrdinaryInBatches(ordinary)
     {
-      if (aja?.respBody?.meta?.alina_response_success != 1) return;
+      const batchSize = 10;
+      const pauseMs   = 3000;
+      let anchorRow   = null;
+
+      for (let offset = 0; offset < ordinary.length; offset += batchSize)
+      {
+        const batch = ordinary.slice(offset, offset + batchSize);
+        let rows    = [];
+
+        try
+        {
+          rows = this.extractUploadedRows(await this.uploadRequest(batch));
+          this.applyOrdinaryUploadBatch(rows, anchorRow);
+        }
+        catch
+        {
+          // A failed batch adds nothing; keep uploading the remaining ones.
+        }
+
+        if (!anchorRow && rows.length)
+        {
+          anchorRow = rows[0];
+        }
+
+        if (offset + batchSize < ordinary.length)
+        {
+          await new Promise(resolve => setTimeout(resolve, pauseMs));
+        }
+      }
+    },
+
+    extractUploadedRows(aja)
+    {
+      if (aja?.respBody?.meta?.alina_response_success != 1) return [];
+
+      const rows = (Array.isArray(aja.respBody.data) ? aja.respBody.data : [])
+        .filter(row => row?.id != null);
+
+      // One row per id: selecting the same file twice in one batch returns
+      // the same DB row for both entries.
+      return [...new Map(rows.map(row => [row.id, row])).values()];
+    },
+
+    applyOrdinaryUploadBatch(rows, anchorRow)
+    {
+      if (!rows.length) return;
 
       // Re-uploading a file already attached to this Entity returns the existing
       // row (upload contract: one DB.file row per content + Entity, no second row).
       // Replace the old list entry with the uploaded row instead of duplicating it,
       // otherwise the stale entry re-overwrites renames on the next bulk save.
-      const uploadedRows = (Array.isArray(aja.respBody.data) ? aja.respBody.data : [])
-        .filter(row => row?.id != null);
-      const uploadedById = new Map(uploadedRows.map(row => [row.id, row]));
-      const uniqueRows   = [...uploadedById.values()];
+      const uploadedById = new Map(rows.map(row => [row.id, row]));
       const existedIds   = new Set(
         this.dArrFiles.map(file => file?.id).filter(id => id != null)
       );
@@ -515,7 +557,7 @@ export default {
         }
       }
 
-      uniqueRows.forEach(row =>
+      rows.forEach(row =>
       {
         row.justUploaded = !existedIds.has(row.id);
         row.justRenewed  = existedIds.has(row.id);
@@ -531,7 +573,18 @@ export default {
         }
       });
 
-      UtilsArray.vueSensitivePrepend(this.dArrFiles, uniqueRows);
+      const anchorIndex = anchorRow ? this.dArrFiles.indexOf(anchorRow) : -1;
+
+      if (anchorIndex >= 0)
+      {
+        // Preserve the selection order: later batches slot in below earlier ones.
+        this.dArrFiles.splice(anchorIndex, 0, ...rows);
+      }
+      else
+      {
+        UtilsArray.vueSensitivePrepend(this.dArrFiles, rows);
+      }
+
       this.dOwnLength = this.dArrFiles.length;
 
       if (this.smartOrderingEnabled) this.normalizeFileOrders();
@@ -576,8 +629,7 @@ export default {
 
       if (ordinary.length)
       {
-        const ordinaryResponse = await this.uploadRequest(ordinary);
-        this.applyOrdinaryUpload(ordinaryResponse);
+        await this.uploadOrdinaryInBatches(ordinary);
       }
 
       if (!videos.length)
