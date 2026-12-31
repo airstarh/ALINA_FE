@@ -407,10 +407,12 @@ export default {
         feedsInEdit: [],
       },
 
-      body:           "",
-      feed:           [],
-      pinnedComment:  null,
-      feedPagination: {
+      body:                   "",
+      feed:                   [],
+      pinnedComment:          null,
+      dAppliedExpandId:       null,
+      dAutoOpenedCollapseIds: [],
+      feedPagination:         {
         // Level 1 shows newest first (feed style, page 1);
         // deeper levels are chronological threads opened on their last page.
         pageCurrentNumber: this.level == 1 ? "1" : "last",
@@ -744,29 +746,44 @@ export default {
     {
       const expandId = this.qExpand;
 
-      if (expandId)
+      // The route query applies once per target: manual collapsing afterwards
+      // must win over the automatic opening. A changed expand target re-arms it.
+      if (this.dAppliedExpandId !== expandId)
       {
-        const idRoot = `comment-collapse-${this.root_tale_id}`;
-
-        if (!this.AlinaStorage.Comment.expanded.includes(idRoot))
-        {
-          this.$root.$emit("bv::toggle::collapse", idRoot);
-        }
-
-        //#####
-        this.displayedFeed.forEach((e) =>
-        {
-          if (e.id == expandId)
-          {
-            const idAnsw = `comment-collapse-${expandId}`;
-
-            if (!this.AlinaStorage.Comment.expanded.includes(idAnsw))
-            {
-              this.$root.$emit("bv::toggle::collapse", idAnsw);
-            }
-          }
-        });
+        this.dAppliedExpandId       = expandId;
+        this.dAutoOpenedCollapseIds = [];
       }
+
+      if (!expandId)
+      {
+        return;
+      }
+
+      this.openCollapse(`comment-collapse-${this.root_tale_id}`);
+
+      //#####
+      this.displayedFeed.forEach((e) =>
+      {
+        if (e.id == expandId)
+        {
+          this.openCollapse(`comment-collapse-${expandId}`);
+        }
+      });
+    },
+
+    // bootstrap-vue-next knows no global bv::toggle events: a collapse opens
+    // through its model-value, so widen the expanded state and let reactivity
+    // open it; the modelValue change fires @show which loads the feed.
+    openCollapse(collapseId)
+    {
+      if (this.dAutoOpenedCollapseIds.includes(collapseId))
+      {
+        return;
+      }
+
+      this.dAutoOpenedCollapseIds.push(collapseId);
+      this.$emit("expandedChanged", { collapseId, expanded: true });
+      UtilsArray.pushIfNotAlready(this.AlinaStorage.Comment.expanded, collapseId);
     },
 
     pageRecalcIframeHeight()
