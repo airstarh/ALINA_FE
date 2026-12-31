@@ -546,6 +546,8 @@ const forwardQuery              = ref('');
 const forwardUsers              = ref([]);
 const forwardRooms              = ref([]);
 const forwardOptionIndex        = ref(0);
+const amountMessagePerChat      = Number(ConfigFrontend.ALINA_FE_AMOUNT_MESSAGE_PER_CHAT);
+const maxMessagesInMemory       = amountMessagePerChat > 0 ? amountMessagePerChat : 1000;
 const forwardSearchPending      = ref(false);
 const forwardSuggestions        = computed(() => [
   ...forwardUsers.value.map(person => ({targetType: 'user', targetId: String(person.senderId), label: `👤 ${person.senderName}`})),
@@ -881,7 +883,7 @@ function receive(event)
     messages.value.push(event.message);
 
     // Bound DOM growth during long-lived sessions.
-    if (messages.value.length > 1000) 
+    if (messages.value.length > maxMessagesInMemory)
     {
       messages.value.shift();
       clearMissingReplySelection();
