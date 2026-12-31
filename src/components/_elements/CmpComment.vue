@@ -28,282 +28,287 @@
       @shown="pageRecalcIframeHeight"
       @hidden="pageRecalcIframeHeight"
     >
-      <!--##################################################-->
-      <!--region SUBMITTED COMMENTS-->
       <div
-        v-for="tale in displayedFeed"
-        :key="tale.id"
-        class=""
-        :data-id="tale.id"
-        :data-to="tale.answer_to_tale_id"
-        :data-root="root_tale_id"
+        :class="['comment-collapse-content', {'comment-collapse-content-feed': level == 1}]"
       >
+        <!--##################################################-->
+        <!--region SUBMITTED COMMENTS-->
         <div
-          class="single-comment mt-5"
-          :class="{
-            highlight: $route.query.highlight == tale.id,
-            'pinned-comment': Number(tale.is_sticked) === 1,
-          }"
+          v-for="tale in displayedFeed"
+          :key="tale.id"
+          class=""
+          :data-id="tale.id"
+          :data-to="tale.answer_to_tale_id"
+          :data-root="root_tale_id"
+        >
+          <div
+            class="single-comment mt-5"
+            :class="{
+              highlight: $route.query.highlight == tale.id,
+              'pinned-comment': Number(tale.is_sticked) === 1,
+            }"
+          >
+            <!--##################################################-->
+            <!--region User Info-->
+
+            <UserAvatar
+              :userId="tale.owner_id"
+              :userFirstName="tale.owner_firstname"
+              :userLastName="tale.owner_lastname"
+              :emblemUrl="tale.owner_emblem"
+              emblemWidth="min(50px, 5vmax)"
+              :someDate="tale.publish_at"
+              :isComment="true"
+            />
+            <!--endregion User Info-->
+            <!--##################################################-->
+            <!--region Comment body          -->
+            <div
+              class="mt-1"
+            >
+            &nbsp;
+            </div>
+            <div
+              v-if="!state.feedsInEdit.includes(tale.id)"
+              class="row g-0"
+            >
+              <div
+                class="col"
+              >
+                <div
+                  class="mt-1 mb-3"
+                >
+                  <BorgEditor
+                    v-model="tale.body"
+                    :modeEdit="false"
+                  />
+                </div>
+              </div>
+            </div>
+            <!--################################################## -->
+            <div
+              v-else
+              class="row g-0"
+            >
+              <div
+                class="col"
+              >
+                <BorgEditor
+                  v-model="tale.body"
+                  @ready="pageRecalcIframeHeight()"
+                />
+              </div>
+            </div>
+            <div
+              class="mt-3"
+            >
+            &nbsp;
+            </div>
+            <!--endregion Comment body          -->
+            <!--##################################################-->
+            <!--region Buttons, Likes-->
+            <div
+              class="row g-0 m-buttons-1"
+            >
+              <!--region Buttons EDIT CANCEL SUBMIT-->
+              <div
+                class="col"
+              >
+                <div
+                  v-if="CU.ownsOrAdminOrModerator(tale.owner_id) || canPinComments"
+                  class="d-flex"
+                  style="gap: 3mm;"
+                >
+                  <template
+                    v-if="CU.ownsOrAdminOrModerator(tale.owner_id)"
+                  >
+                    <CmpInput
+                      :modelValue="$t('i_delete')"
+                      type="button"
+                      :modeEdit="true"
+                      fitContent
+                      @click="ajaDeleteComment(tale)"
+                    />
+                    <CmpInput
+                      v-if="!state.feedsInEdit.includes(tale.id)"
+                      :modelValue="$t('i_edit')"
+                      type="button"
+                      :modeEdit="true"
+                      fitContent
+                      @click="toggleCommentEditMode(tale)"
+                    />
+                    <CmpInput
+                      v-if="state.feedsInEdit.includes(tale.id)"
+                      :modelValue="$t('i_undo')"
+                      type="button"
+                      :modeEdit="true"
+                      fitContent
+                      @click="commentCancelEdit(tale)"
+                    />
+                    <CmpInput
+                      v-if="state.feedsInEdit.includes(tale.id)"
+                      :modelValue="$t('i_ok')"
+                      type="button"
+                      :modeEdit="true"
+                      fitContent
+                      @click="ajaCommentSave(tale)"
+                    />
+                  </template>
+                  <CmpInput
+                    v-if="canPinComments"
+                    :modelValue="Number(tale.is_sticked) === 1 ? $t('i_unpin') : $t('i_pin')"
+                    type="button"
+                    :modeEdit="true"
+                    fitContent
+                    :title="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
+                    :placeholder="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
+                    @click="ajaSetCommentPinned(tale, Number(tale.is_sticked) === 1 ? 0 : 1)"
+                  />
+                </div>
+              </div>
+              <!--endregion Buttons EDIT CANCEL SUBMIT-->
+              <!--region Likes-->
+              <div
+                class="col"
+              >
+                <div
+                  class="text-end"
+                >
+                  <Like
+                    :pAmountLikes="tale.count_like"
+                    :pCurrentUserLiked="tale.current_user_liked"
+                    :pAmountDislikes="tale.count_dislike"
+                    :pCurrentUserDisliked="tale.current_user_disliked"
+                    ref_table="tale"
+                    :ref_id="tale.id"
+                  />
+                </div>
+              </div>
+            <!--endregion Likes-->
+            </div>
+          <!--endregion Buttons, Likes-->
+          <!--##################################################-->
+          </div>
+          <div
+            class="mt-2"
+          >
+          &nbsp;
+          </div>
+          <CmpComment
+            v-if="tale.level < 2"
+            :level="tale.level + 1"
+            type="COMMENT"
+            :root_tale_id="tale.root_tale_id"
+            :answer_to_tale_id="tale.id"
+            :count_by_answer_to_tale_id="tale.count_answer_to_tale_id"
+            :root_tale_object="root_tale_object"
+            :expanded-collapse-ids="expandedCollapseIds"
+            @expanded-changed="$emit('expandedChanged', $event)"
+          />
+        </div>
+        <Paginator
+          :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
+          :pageSize="parseInt(feedPagination.pageSize)"
+          :rowsTotal="parseInt(feedPagination.rowsTotal)"
+          :pagesTotal="parseInt(feedPagination.pagesTotal)"
+          :onClickPage="pageChange"
+          :onClickMore="onClickMore"
+          :onClickAll="onClickAll"
+        />
+        <!--endregion SUBMITTED COMMENTS-->
+        <!--##################################################-->
+        <!--region NEW COMMENT-->
+        <div
+          v-if="flagNewCommentAvailable()"
+          class="new-comment-region"
         >
           <!--##################################################-->
           <!--region User Info-->
 
-          <UserAvatar
-            :userId="tale.owner_id"
-            :userFirstName="tale.owner_firstname"
-            :userLastName="tale.owner_lastname"
-            :emblemUrl="tale.owner_emblem"
-            emblemWidth="min(50px, 5vmax)"
-            :someDate="tale.publish_at"
-            :isComment="true"
-          />
           <!--endregion User Info-->
           <!--##################################################-->
-          <!--region Comment body          -->
+          <!--region EDITOR-->
           <div
-            class="mt-1"
+            class="mt-5"
           >
-            &nbsp;
+          &nbsp;
           </div>
           <div
-            v-if="!state.feedsInEdit.includes(tale.id)"
-            class="row g-0"
+            :class="['alina-comment-editor', {'mt-5': level == 1}]"
           >
+            <BorgEditor
+              v-model="body"
+              @ready="pageRecalcIframeHeight()"
+            />
             <div
-              class="col"
+              class="row g-0"
             >
               <div
-                class="mt-1 mb-3"
+                class="col"
               >
-                <BorgEditor
-                  v-model="tale.body"
-                  :modeEdit="false"
-                />
               </div>
-            </div>
-          </div>
-          <!--################################################## -->
-          <div
-            v-else
-            class="row g-0"
-          >
-            <div
-              class="col"
-            >
-              <BorgEditor
-                v-model="tale.body"
-                @ready="pageRecalcIframeHeight()"
-              />
-            </div>
-          </div>
-          <div
-            class="mt-3"
-          >
-            &nbsp;
-          </div>
-          <!--endregion Comment body          -->
-          <!--##################################################-->
-          <!--region Buttons, Likes-->
-          <div
-            class="row g-0 m-buttons-1"
-          >
-            <!--region Buttons EDIT CANCEL SUBMIT-->
-            <div
-              class="col"
-            >
               <div
-                v-if="CU.ownsOrAdminOrModerator(tale.owner_id) || canPinComments"
-                class="d-flex"
-                style="gap: 3mm;"
+                class="col "
               >
-                <template
-                  v-if="CU.ownsOrAdminOrModerator(tale.owner_id)"
+                <div
+                  style="display: flex; gap: 2mm; width: 100%;"
                 >
                   <CmpInput
-                    :modelValue="$t('i_delete')"
+                    :modelValue="$t('i_clear')"
                     type="button"
                     :modeEdit="true"
                     fitContent
-                    @click="ajaDeleteComment(tale)"
+                    @click="body = ''"
                   />
                   <CmpInput
-                    v-if="!state.feedsInEdit.includes(tale.id)"
-                    :modelValue="$t('i_edit')"
-                    type="button"
-                    :modeEdit="true"
-                    fitContent
-                    @click="toggleCommentEditMode(tale)"
-                  />
-                  <CmpInput
-                    v-if="state.feedsInEdit.includes(tale.id)"
-                    :modelValue="$t('i_undo')"
-                    type="button"
-                    :modeEdit="true"
-                    fitContent
-                    @click="commentCancelEdit(tale)"
-                  />
-                  <CmpInput
-                    v-if="state.feedsInEdit.includes(tale.id)"
                     :modelValue="$t('i_ok')"
                     type="button"
                     :modeEdit="true"
-                    fitContent
-                    @click="ajaCommentSave(tale)"
+                    grow
+                    @click="ajaCommentAdd"
                   />
-                </template>
-                <CmpInput
-                  v-if="canPinComments"
-                  :modelValue="Number(tale.is_sticked) === 1 ? $t('i_unpin') : $t('i_pin')"
-                  type="button"
-                  :modeEdit="true"
-                  fitContent
-                  :title="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
-                  :placeholder="$t(Number(tale.is_sticked) === 1 ? 'Unpin comment' : 'Pin comment')"
-                  @click="ajaSetCommentPinned(tale, Number(tale.is_sticked) === 1 ? 0 : 1)"
-                />
-              </div>
-            </div>
-            <!--endregion Buttons EDIT CANCEL SUBMIT-->
-            <!--region Likes-->
-            <div
-              class="col"
-            >
-              <div
-                class="text-end"
-              >
-                <Like
-                  :pAmountLikes="tale.count_like"
-                  :pCurrentUserLiked="tale.current_user_liked"
-                  :pAmountDislikes="tale.count_dislike"
-                  :pCurrentUserDisliked="tale.current_user_disliked"
-                  ref_table="tale"
-                  :ref_id="tale.id"
-                />
-              </div>
-            </div>
-            <!--endregion Likes-->
-          </div>
-          <!--endregion Buttons, Likes-->
-          <!--##################################################-->
-        </div>
-        <div
-          class="mt-2"
-        >
-          &nbsp;
-        </div>
-        <CmpComment
-          v-if="tale.level < 2"
-          :level="tale.level + 1"
-          type="COMMENT"
-          :root_tale_id="tale.root_tale_id"
-          :answer_to_tale_id="tale.id"
-          :count_by_answer_to_tale_id="tale.count_answer_to_tale_id"
-          :root_tale_object="root_tale_object"
-          :expanded-collapse-ids="expandedCollapseIds"
-          @expanded-changed="$emit('expandedChanged', $event)"
-        />
-      </div>
-      <Paginator
-        :pageCurrentNumber="parseInt(feedPagination.pageCurrentNumber)"
-        :pageSize="parseInt(feedPagination.pageSize)"
-        :rowsTotal="parseInt(feedPagination.rowsTotal)"
-        :pagesTotal="parseInt(feedPagination.pagesTotal)"
-        :onClickPage="pageChange"
-        :onClickMore="onClickMore"
-        :onClickAll="onClickAll"
-      />
-      <!--endregion SUBMITTED COMMENTS-->
-      <!--##################################################-->
-      <!--region NEW COMMENT-->
-      <div
-        v-if="flagNewCommentAvailable()"
-      >
-        <!--##################################################-->
-        <!--region User Info-->
-
-        <!--endregion User Info-->
-        <!--##################################################-->
-        <!--region EDITOR-->
-        <div
-          class="mt-5"
-        >
-          &nbsp;
-        </div>
-        <div
-          :class="['alina-comment-editor', {'mt-5': level == 1}]"
-        >
-          <BorgEditor
-            v-model="body"
-            @ready="pageRecalcIframeHeight()"
-          />
-          <div
-            class="row g-0"
-          >
-            <div
-              class="col"
-            >
-            </div>
-            <div
-              class="col "
-            >
-              <div
-                style="display: flex; gap: 2mm; width: 100%;"
-              >
-                <CmpInput
-                  :modelValue="$t('i_clear')"
-                  type="button"
-                  :modeEdit="true"
-                  fitContent
-                  @click="body = ''"
-                />
-                <CmpInput
-                  :modelValue="$t('i_ok')"
-                  type="button"
-                  :modeEdit="true"
-                  grow
-                  @click="ajaCommentAdd"
-                />
+                </div>
               </div>
             </div>
           </div>
-        </div>
         <!--endregion EDITOR-->
-      </div>
-      <!--endregion NEW COMMENT-->
-      <!--##################################################-->
-      <div
-        v-if="root_tale_object.is_comment_for_owner == 1"
-        class="m-3"
-      >
-        {{ $t("Comments only for owner") }}
-      </div>
-      <!--##################################################-->
-      <!--region Login or Register-->
+        </div>
+        <!--endregion NEW COMMENT-->
+        <!--##################################################-->
+        <div
+          v-if="root_tale_object.is_comment_for_owner == 1"
+          class="m-3"
+        >
+          {{ $t("Comments only for owner") }}
+        </div>
+        <!--##################################################-->
+        <!--region Login or Register-->
 
-      <div
-        v-if="!CU.isLoggedIn()"
-        class="col mt-5"
-      >
-        <a
-          href="#/auth/login"
-          class="btn btn-sm btn-primary"
-          target="_top"
-        >{{ $t("IMP_LOGIN") }}
-        </a>
-        <span
-          v-if="registrationAllowed"
-        >{{ $t("i_ok") }}</span>
-        <a
-          v-if="registrationAllowed"
-          href="#/auth/register"
-          class="btn btn-sm btn-primary"
-          target="_top"
-        >{{ $t("IMP_REGISTER") }}
-        </a>
-        {{ $t("to post comments") }}
-      </div>
+        <div
+          v-if="!CU.isLoggedIn()"
+          class="col mt-5"
+        >
+          <a
+            href="#/auth/login"
+            class="btn btn-sm btn-primary"
+            target="_top"
+          >{{ $t("IMP_LOGIN") }}
+          </a>
+          <span
+            v-if="registrationAllowed"
+          >{{ $t("i_ok") }}</span>
+          <a
+            v-if="registrationAllowed"
+            href="#/auth/register"
+            class="btn btn-sm btn-primary"
+            target="_top"
+          >{{ $t("IMP_REGISTER") }}
+          </a>
+          {{ $t("to post comments") }}
+        </div>
       <!--endregion Login or Register-->
       <!--##################################################-->
+      </div>
     </b-collapse>
   </div>
 </template>
@@ -406,7 +411,9 @@ export default {
       feed:           [],
       pinnedComment:  null,
       feedPagination: {
-        pageCurrentNumber: "last",
+        // Level 1 shows newest first (feed style, page 1);
+        // deeper levels are chronological threads opened on their last page.
+        pageCurrentNumber: this.level == 1 ? "1" : "last",
         pageSize:          this.level == 1 ? 10 : 10,
         rowsTotal:         0,
         pagesTotal:        0,
@@ -527,6 +534,12 @@ export default {
       const q = this.$route.query;
       let GET = {};
 
+      // Thread style: chronological replies inside one comment.
+      if (this.level > 1)
+      {
+        GET.thread = 1;
+      }
+
       if (q.expand && q.expand != this.answer_to_tale_id)
       {
         if (this.level == 1)
@@ -591,7 +604,15 @@ export default {
         {
           if (aja.respBody.meta.alina_response_success == 1)
           {
-            _t.feed.push(aja.respBody.data);
+            if (this.level == 1)
+            {
+              _t.feed.unshift(aja.respBody.data);
+            }
+            else
+            {
+              _t.feed.push(aja.respBody.data);
+            }
+
             ++_t.feedPagination.rowsTotal;
             this.body = "";
           }
@@ -812,6 +833,19 @@ export default {
 
 .highlight {
   background-color: #533a01;
+}
+
+// Feed style (level 1): the new-comment editor goes on top of the list.
+// The wrapper div is CmpComment's own element: bootstrap-vue-next's BCollapse
+// drops externally bound classes and scope ids from its root, so styles
+// cannot hang on that element.
+.comment-collapse-content-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-collapse-content-feed .new-comment-region {
+  order: -1;
 }
 
 </style>
