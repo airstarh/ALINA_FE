@@ -245,6 +245,25 @@ export default class Adjustment
               );
             }
           },
+          {
+            name: 'rutubeVideo',
+            url:  [
+              // Matches Rutube watch-page URLs -> embed iframe of the same video id
+              /^https?:\/\/rutube\.ru\/video\/([a-f0-9]+)\/?(?:\?.*)?$/i
+            ],
+            html: match =>
+            {
+              const id = match[1];
+              return (
+                '<iframe ' +
+                `src="https://rutube.ru/play/embed/${id}/" ` +
+                'style="border: none; width: 100%; display: block; margin: 0 auto; min-height: 45vh" ' +
+                'allow="clipboard-write; autoplay" ' +
+                'allowFullScreen ' +
+                '></iframe>'
+              );
+            }
+          },
         ]
       },
 
